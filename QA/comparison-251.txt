@@ -1,0 +1,13 @@
+Windows x64, .NET Framework, one synthetic chat per case, same CompareDelay.cs compiled with each version of Events.cs and SessionMonitor.cs.
+Elapsed time starts immediately before the append and ends when the worker publishes its new Current snapshot. Times exclude Codex-side buffering and UI rendering.
+Title test appends one new index label 50 ms after the first label is available; it does not change any rollout.
+Normal test appends 6 pairs of start and end events to one 70-day-old file with file notifications enabled.
+Fallback test disables notifications, then resumes a one-hour-idle chat in a 50-day-old folder, completes it, and creates a new conversation in a new date directory. Timeout on discovery = 3600 ms.
+2.5.0
+title_rename_ms=29919.5  revision_advanced=False  change_signaled=False
+writes=12  median_ms=62.2  min_ms=60.7  max_ms=63.8  watcher_events=12
+notifications_disabled  warm_reopen_ms=3215.9  end_ms=363.2  new_directory_ms=>3600
+2.5.1
+title_rename_ms=30.4  revision_advanced=True  change_signaled=True
+writes=12  median_ms=30.6  min_ms=30.2  max_ms=31.7  watcher_events=12
+notifications_disabled  warm_reopen_ms=653.9  end_ms=170.2  new_directory_ms=513.4

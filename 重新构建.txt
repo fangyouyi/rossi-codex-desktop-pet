@@ -1,0 +1,59 @@
+﻿洛茜 · Rossi 2.5.2
+Windows 桌面增强版
+
+构建环境
+
+  在可写目录中解压完整包，用 Windows 11 x64 的 PowerShell 7 打开含 Build.ps1 的目录。项目使用本机 .NET Framework 4.8 的 x64 csc、WinForms、WPF 和系统 WinMetadata。下列命令均在此目录执行。
+  运行应用本身无须安装编译工具、Python、Node.js 或 FFmpeg。
+
+日常构建
+
+  .\Build.ps1
+  .\Build.ps1 -Test
+
+  首条命令只编译，第二条编译后运行事件解析、动作、资料、计时与提醒等检查。build 目录包含 Rossi.exe、Rossi.sha256、Install.ps1、使用说明.txt 和用于核对构建输入的 Rossi.inputs.json。构建不会安装程序。
+  本地开发树使用 bin 下的说明和安装脚本。解压的完整包使用 Windows 下的同名文件。更改代码、清单、图标、素材包、安装脚本或说明后请重新构建。传统编译器会给程序集分配新标识，独立重建的 EXE 摘要可以不同。
+
+版本验收
+
+  .\Build.ps1 -Test -WindowTests | Tee-Object -FilePath build\local-tests.txt
+  .\Build.ps1 -RealTimeTest
+  .\Build.ps1 -ProfileTests
+
+  每次执行 Build.ps1 都会重新编译。要在同一轮执行所有项目，可合并以上开关。窗口测试需要交互式桌面、Windows 合成服务，样例窗口放在真实屏幕之外。测试使用独立文件夹中的模拟资料、会话和链接接收器。
+  -RepackArt 从 Art 生成素材包和图标。透明部件使用已确认的裁剪坐标。替换原画时需要复核遮罩、视线和关节位置。
+  -WindowTests 检查对话卡片从事件写入到像素更新的耗时、长列表滚动、已读收起、按需历史、前台遮挡识别、全屏完成提醒与视频延后、桌面卡、工具窗、设置、退出保护、自动轮换、窗口层级、资源和动效，还会生成按钮与标签栏的原始画面。默认测试在随机临时目录运行，完成后仅清理本次测试的临时文件。若需查看截图或逐帧比对，追加 -KeepTestOutput 开关，脚本会打印保留目录。常规测试不更新仓库里的参考图。
+  -RealTimeTest 用实际桌宠主循环运行四个 1 分钟阶段，核对时长、自动切换、轮数、每段保存和结束状态。测试时请保持会话解锁。
+  -ProfileTests 使用独立资料，依次测试 1,200 条提示词与 160 个会话、首次绘制、180 秒离屏切换，以及普通与节能模式。结果受电脑负载影响。
+
+预览与素材
+
+  .\Restore-Media.ps1
+  .\Restore-Media.ps1 -CheckOnly
+  .\Build.ps1 -WindowTests -ExportWith 'C:\Tools\ffmpeg.exe'
+  python -B .\tools\CheckPreviews.py
+  python -B .\tools\HandsAudit.py
+  python -B .\tools\ButtonReview.py
+
+  Git 克隆包含普通编译和窗口测试所需的文件。首次浏览画廊或完整打包时，用 Restore-Media.ps1 补齐可选媒体。它只在本地缺文件时联网，下载版本对应的完整包，按 media.json 校验和提取图片及视频。如已有 Rossi-Full.zip，可以使用 .\Restore-Media.ps1 -Archive '完整包路径' 离线恢复。脚本不会替换已有的改动。-CheckOnly 只检查本机文件。
+  需要重绘时才执行带 -ExportWith 的命令，这会更新清单中的相关成品。确认新版预览无误后可运行 python -B .\tools\PackRelease.py --refresh-media 更新摘要。更新版本时同时更新 media.json 的 version 与发布标签，上传匹配的完整包。
+  请改用本机支持 libwebp_anim 和 libvpx-vp9 的 FFmpeg 路径。若要重新生成动效，请在同一命令中加上 -WindowTests。三项 Python 检查需要 Pillow，后两项还需要 NumPy。完整包只附按钮动效的第一张 PNG，重新运行窗口测试后可比对全部 240 张 PNG。若更换编码器，标签栏参考文件的字节可能改变，请人工复核。手势对照与历史窗口记录是单独保存的基线。
+
+  在有 Node.js、Playwright 和本地 Chromium 浏览器的环境中，可按下列方式运行离线页面测试。
+
+  $browser = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+  foreach ($name in 'ButtonGallery','PreviewTest','StyleTest','TypingTest','LayoutTest') {
+      node "tools/$name.cjs" $browser
+      if ($LASTEXITCODE) { throw $name }
+  }
+
+安装演练与发布
+
+  .\tools\InstallTest.ps1
+  .\tools\InstallTest.ps1 -Previous '上一版 Rossi.exe 的路径'
+  python -B .\tools\ReleaseTest.py
+  python -B .\tools\PackRelease.py
+
+  如果没有旧版，可省略带 -Previous 的命令。该参数指向用于演练的旧程序副本，不会启动或替换该程序。演练在 build 内使用模拟进程列表，拦截退出指令，检查缺失和错误校验码、全新安装、重复安装、运行中旧版的草稿保护，以及便携副本冲突。提供旧版时还会实际恢复旧程序和五份模拟资料。不会创建快捷方式。
+  打包需要完整的 Art、Preview 和验收资料。发布新版本前请更新 QA 记录，确保说明与实测的二进制相符。打包器只从 build 取四个运行文件，核对构建输入、程序摘要、安装模板及说明。源码和正式附件按允许列表收录，逐项检查链接、隐私路径、重名、压缩包完整性和文件内容。请使用普通 Python 模式，勿使用 -O。
+  工程目录同级的 Rossi-Releases\版本号 下生成 Rossi-Windows.zip、Rossi-Full.zip 和 SHA256SUMS.txt。完整包内部也有一份逐文件摘要。只分享正式发布文件。build、个人资料和本地迁移备份应保留在本机。

@@ -1,0 +1,98 @@
+PASS 90 neutral premultiplied tiles. Clear corners and readable centers from 90% to 400%
+PASS settings play and launch targets
+PASS pointer motion and pressure drive native redraw
+PASS settings navigation and sub-segments settle
+PASS paused settings targets do not overlap
+PASS long break snapshot uses real current time
+PASS auto break uses an explicit skip control
+PASS energy-saving native press and tab snap
+Native 128x34 single hover draw incl. flush, 240 frames, p50=0.121 ms p95=0.150 ms
+PASS 400 new widths stay within the native cache limit
+PASS offscreen fixture starts in economy mode
+PASS shared glass hierarchy across filters, launch, actions, icons, prompt cards
+PASS ChatGPT label fits narrow sidebar
+PASS eco press snaps without a rendering listener
+PASS eco release resets immediately
+PASS continuous press, move, release and detach
+PASS stationary hover is not redrawn
+PASS leave stops WPF composition
+PASS pin state and tint update together
+PASS unpin returns to quiet
+PASS unload cancels animation
+PASS notes use a single outer rim
+PASS selected calendar date
+PASS daily default on one continuous surface
+PASS one-off/daily reversal settles with no listener
+PASS repeat control returns to daily
+PASS hidden workspace retains no button listeners
+PASS WPF cache bounded
+Theme=ink shared WPF tiles=28 tile bytes=2473580
+PASS today actions and single-rim timer
+PASS default timer highlight
+PASS timer one-click works through the new material
+PASS dialog shows all saved durations and interval
+PASS invalid focus stays editable
+PASS reset draft only
+PASS increment and decrement custom minutes
+PASS stepper respects the duration bounds
+PASS invalid break blocks start
+PASS pasted four digits do not silently truncate
+PASS invalid cycle size cannot be saved
+PASS cycle interval stepper bounded
+PASS auto switch visible
+PASS commit or cancel saveTimer
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startFocus
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startLongBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel closeTimer
+PASS island buttons match live hit regions
+PASS island light detaches
+PASS offscreen fixture starts in economy mode
+PASS shared glass hierarchy across filters, launch, actions, icons, prompt cards
+PASS ChatGPT label fits narrow sidebar
+PASS eco press snaps without a rendering listener
+PASS eco release resets immediately
+PASS continuous press, move, release and detach
+PASS stationary hover is not redrawn
+PASS leave stops WPF composition
+PASS pin state and tint update together
+PASS unpin returns to quiet
+PASS unload cancels animation
+PASS notes use a single outer rim
+PASS selected calendar date
+PASS daily default on one continuous surface
+PASS one-off/daily reversal settles with no listener
+PASS repeat control returns to daily
+PASS hidden workspace retains no button listeners
+PASS WPF cache bounded
+Theme=mist shared WPF tiles=62 tile bytes=4795284
+PASS today actions and single-rim timer
+PASS default timer highlight
+PASS timer one-click works through the new material
+PASS dialog shows all saved durations and interval
+PASS invalid focus stays editable
+PASS reset draft only
+PASS increment and decrement custom minutes
+PASS stepper respects the duration bounds
+PASS invalid break blocks start
+PASS pasted four digits do not silently truncate
+PASS invalid cycle size cannot be saved
+PASS cycle interval stepper bounded
+PASS auto switch visible
+PASS commit or cancel saveTimer
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startFocus
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startLongBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel closeTimer
+PASS island buttons match live hit regions
+PASS island light detaches
+PASS settings film completes at rest
+Button checks=94 failures=0

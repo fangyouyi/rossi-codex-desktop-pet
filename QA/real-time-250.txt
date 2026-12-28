@@ -1,0 +1,6 @@
+t=0.000 phase=Focus duration=60s, long break every two focuses
+t=60.037 phase=Break elapsed=60.037 completed=1 alerts=1
+t=120.031 phase=Focus elapsed=59.994 completed=1 alerts=2
+t=180.044 phase=LongBreak elapsed=60.014 completed=2 alerts=3
+t=240.066 phase=Focus elapsed=60.022 completed=0 alerts=4
+PASS full real-time cycle, saved transitions and clean stop

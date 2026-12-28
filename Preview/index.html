@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>洛茜 2.5.2 · Codex 桌面搭档</title>
+<style>
+:root{color-scheme:light;--p:#f4f4f3;--t:#272725;--sub:#666664;--line:#00000014;--sel:#fff;--hover:#00000008;--ghost:#999997;--dot:#e64748;--shade:#2222220a;--key:#333}
+:root[data-mode="ink"]{color-scheme:dark;--p:#1c1c1c;--t:#f1f1f0;--sub:#bbb;--line:#ffffff21;--sel:#363636;--hover:#ffffff0c;--ghost:#a5a5a5;--dot:#ff6666;--shade:#17171721;--key:#ddd}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI Variable Text","PingFang SC","Microsoft YaHei UI",sans-serif;background:var(--p);color:var(--t);margin:0;transition:background-color .26s,color .26s}
+button{font:inherit;color:inherit;border:none;background:transparent;cursor:pointer;padding:0;transition:background .2s,color .2s,transform .24s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:2px solid var(--key);outline-offset:4px}
+main{max-width:1050px;margin:auto;padding:clamp(22px,5.7vh,66px) 48px 22px}
+header,footer,.pill,nav,.stageCtl,.counter,.label{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+.mark{font-size:18px;font-weight:650;letter-spacing:.08em}
+.mark span{font-size:14px;letter-spacing:.02em;font-weight:400;color:var(--sub);padding-left:11px}
+.mark i{display:inline-block;width:7px;height:7px;background:var(--dot);border-radius:50%;vertical-align:middle;margin-right:12px}
+.pill{gap:2px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--line);padding:4px}
+.pill button{display:flex;align-items:center;gap:8px;padding:8px 15px;font-size:13px;border-radius:24px;color:var(--sub)}
+.pill button[aria-pressed=true]{background:var(--sel);color:var(--t);box-shadow:0 1px 5px var(--shade)}
+svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+section{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;min-height:clamp(550px,76vh,790px)}
+aside{padding-right:8px}
+nav{gap:30px;border-bottom:1px solid var(--line);margin-bottom:32px}
+nav button{font-size:14px;color:var(--sub);height:48px;padding:0 3px;border-bottom:1.5px solid transparent;position:relative;top:1px}
+nav button[aria-pressed=true]{color:var(--t);border-color:var(--t);font-weight:600}
+h1{font-size:clamp(29px,3vw,39px);font-weight:630;letter-spacing:.02em;margin:0}
+p{font-size:14px;line-height:1.9;color:var(--sub);margin:13px 0 28px;min-height:54px;max-width:360px}
+.stage{display:flex;flex-direction:column;align-items:center}
+.frame{width:min(100%,425px);height:clamp(445px,59vh,548px);display:flex;justify-content:center;align-items:center;position:relative}
+#actor{max-width:100%;max-height:100%;user-select:none;pointer-events:none;object-fit:contain}
+#actor.panel{width:100%}
+#actor.motion{width:clamp(220px,24vw,270px)}
+#actor.prefs{width:auto;height:100%;pointer-events:auto}
+#pages{margin:0 0 20px;gap:4px;width:fit-content}
+#pages[hidden]{display:none}
+#pages button{padding:7px 17px}
+main:has(#pages:not([hidden])) .labels{gap:5px 10px}
+#description{margin-bottom:20px}
+#handsURL{display:inline-flex;margin:0 0 16px;font-size:13.5px;color:var(--t);text-underline-offset:5px}#handsURL[hidden]{display:none}
+#actor.panel{height:100%}
+.mark b{font-weight:500;font-size:12px;color:var(--sub);margin-left:7px}
+@media(max-width:390px){.mark b{display:none}}
+.stageCtl{justify-content:center;gap:21px;font-size:13px;margin:17px auto 0}
+.stageCtl button{border:1px solid var(--line);height:38px;width:38px;border-radius:50%;display:grid;place-items:center}
+.stageCtl button:hover,.pill button:hover,.labels button:hover{background:var(--hover)}
+.counter{color:var(--sub);min-width:57px;justify-content:center;gap:7px;font-variant-numeric:tabular-nums}
+.counter span{color:var(--t)}
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+.labels button{text-align:left;padding:13px 15px;font-size:14px;border-radius:17px;color:var(--sub);display:flex;gap:11px;align-items:center}
+.labels button:before{content:"";display:block;width:5px;height:5px;border-radius:100%;background:transparent}
+.labels button[aria-pressed=true]{background:var(--sel);color:var(--t);box-shadow:0 2px 9px var(--shade);font-weight:600}
+.labels button[aria-pressed=true]:before{background:var(--dot)}
+footer{font-size:12px;color:var(--sub);padding:20px 0;border-top:1px solid var(--line);gap:15px;line-height:1.6}
+.footerKey{white-space:nowrap}
+@media(max-width:800px){
+ main{max-width:520px;padding:21px 20px}
+ section{display:flex;flex-direction:column;gap:21px;min-height:0}
+ .frame{height:380px;width:305px}
+ .stage{padding-top:8px}
+ .stageCtl{margin-top:4px}
+ aside{padding:0;width:100%}
+ .pill button{padding:8px 10px;gap:6px}
+ nav{margin-bottom:20px;justify-content:space-around}
+ .labels{margin-bottom:28px;gap:6px}
+ .labels button{padding:12px 9px}
+ .mark{font-size:16px}
+ .mark span{font-size:13px}
+ .mark i{margin-right:8px}
+ .footerKey{display:none}
+ h1{font-size:25px}
+ p{margin-top:9px;margin-bottom:14px;font-size:13px}
+}
+@media(max-width:355px){.frame{max-width:272px}.mark span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:is(.toolsLink,.galleryLink){margin-top:18px;color:var(--t);text-decoration:none;display:flex;align-items:center;justify-content:center;width:fit-content;padding:10px 14px;border:1px solid var(--line);border-radius:18px;font-size:13px;gap:10px;transition:background .16s}
+:is(.toolsLink,.galleryLink):focus-visible,:is(.toolsLink,.galleryLink):hover{background:var(--sel)}
+@media(max-width:800px){:is(.toolsLink,.galleryLink){margin-bottom:26px}.labels{margin-bottom:15px}}
+.moreNav{display:flex;flex-wrap:wrap;gap:0 8px}.moreNav a{white-space:nowrap}@media(max-width:380px){.moreNav :is(.toolsLink,.galleryLink){font-size:12px;padding:8px 10px;gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark"><i></i>洛茜<span>Rossi</span><b>2.5.2</b></div><div class="pill" aria-label="主题">
+<button id="white" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m10 8h-2M12 22v-2M2 12h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/></svg>雾白</button>
+<button id="black" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.4 14.2A9 9 0 0 1 9.8 3.6a9 9 0 1 0 10.6 10.6Z"/></svg>墨黑</button>
+</div></header>
+<section>
+<div class="stage"><div class="frame"><img alt="洛茜的状态条" id="actor" class="panel" src="Mist.webp"></div>
+<div class="stageCtl"><button id="prev" aria-label="上一个动作"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+<div class="counter"><span id="n">01</span> / 18</div>
+<button id="next" aria-label="下一个动作"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div></div>
+<aside>
+<nav aria-label="选择分组"></nav>
+<div aria-live="polite"><h1></h1><p id="description"></p><a hidden id="handsURL" href="typing.html">查看坐姿和手部慢放 ↗</a></div>
+<div class="pill" id="pages" hidden aria-label="切换设置预览"></div>
+<div class="labels"></div>
+<div class="moreNav"><a class="galleryLink" id="styles" href="style.html">动作手册 <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="toolsLink" href="desk.html">桌面工具与三套方案 <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+</aside>
+</section>
+<footer><span>演示对话均为示例。实时联动在 Windows 桌宠中生效。</span><span class="footerKey">← &nbsp; → &nbsp; 切换动作</span></footer>
+</main>
+<script>
+const gallery=[
+ [0,"","对话提醒","工作时，三个小点轻轻呼吸。任务结束后自动展开卡片，点标题可回到对话。右键点洛茜直接打开提示词。"],
+ [0,"prefs","偏好设置","按住 Ctrl 右键点洛茜，或点提示词库的齿轮。可切换雾白和墨黑两种主题，也能在「陪伴」里设置站立提醒。"],
+ [0,"work","操作电脑","她把电脑放在膝上，交替敲键，偶尔同一只手连敲两下。停下来时会抬起头。"],
+ [0,"wait","等你回复","待答复的对话自动排到最前面。中键点洛茜，直接回到排在首位的对话。批准操作留在 Codex 里。"],
+ [0,"check","核对资料","进入审查状态时，她拿起放大镜，沿着纸上的清单逐项检查。"],
+ [0,"done","收到结果","最后一个任务完成，她会点头庆祝。点对勾只清除此条本地提醒，仍能从 Codex 找到完整对话。"],
+ [0,"sad","任务受阻","任务报错后，她会低头几秒。展开状态条可以找到出错的对话。"],
+ [1,"rest","待机","安静地呼吸、眨眼，尾巴和披风各有自己的节奏。"],
+ [1,"east","向右走","双击角色可以让她散步。这里原地展示脚步，桌面版会随步子平移。"],
+ [1,"west","向左走","她会换脚、摆臂，帽子上的三枚爪饰仍在同一侧。"],
+ [1,"look","视线跟随","眼睛先跟上，头部稍后跟随。这里沿着光标的圆形轨迹，连续经过十六个方向。"],
+ [1,"carry","拖动","按住洛茜可以拖动。松手时，她会顺着原来的方向轻轻滑一小段。"],
+ [1,"nap","抱尾巴小憩","空闲一段时间后她会打盹。有新的工作时会醒来。"],
+ [2,"pat","摸摸头","空闲时点一下兜帽，她会朝你眨眼。对话只会暂时展开，移开鼠标就收起。"],
+ [2,"wave","招手","空闲时点一下身体，洛茜会招手。也能在「陪伴」里单独播放。"],
+ [2,"jump","开心跳跃","她庆祝时会轻轻起跳，走路仍然是自然的交替步。"],
+ [2,"tea","喝茶","专注计时结束或该喝水时，她会捧起杯子。可在「今天 → 自定义」或「陪伴」调节时长，开启自动轮换。"],
+ [2,"snack","分享小饼干","在设置里打开「陪伴」，切换到「吃饼干」，点播放就能给她一块小饼干。"]
+]
+const $=s=>document.querySelector(s)
+const groups=["Codex 联动","日常","互动"]
+let index=0,dark=false,page=0
+const button=(label,selected,action)=>{const b=document.createElement("button");b.textContent=label;b.setAttribute("aria-pressed",String(selected));b.onclick=action;return b}
+function draw(i){
+ index=(i+gallery.length)%gallery.length
+ const [tab,key,name,desc]=gallery[index]
+ $("#handsURL").hidden=key!=="work";$("#handsURL").href="typing.html"+(dark?"#ink":"")
+ const settings=key==="prefs"
+ const src=settings?(dark?"ink-":"mist-")+page+".png":(key||(dark?"Ink":"Mist"))+".webp"
+ $("#pages").hidden=!settings
+ $("#pages").replaceChildren(...["Codex","外观","陪伴"].map((s,k)=>button(s,page===k,()=>{page=k;draw(index)})))
+ const img=$("#actor")
+ if(img.getAttribute("src")!==src)img.src=src
+ img.className=settings?"prefs":key?"motion":"panel";img.alt="洛茜 · "+name
+ $("h1").textContent=name;$("#description").textContent=desc
+ $("#n").textContent=String(index+1).padStart(2,"0")
+ $("nav").replaceChildren(...groups.map((v,k)=>button(v,tab===k,()=>draw(gallery.findIndex(a=>a[0]===k)))))
+ $(".labels").replaceChildren(...gallery.map((a,k)=>a[0]===tab?button(a[2],k===index,()=>draw(k)):null).filter(Boolean))
+}
+function appearance(d){dark=d;$("#styles").href="style.html"+(d?"#ink":"");$(".toolsLink").href="desk.html"+(d?"#ink":"");document.documentElement.dataset.mode=d?"ink":"mist";$("#black").setAttribute("aria-pressed",String(d));$("#white").setAttribute("aria-pressed",String(!d));draw(index)}
+$("#actor").onclick=e=>{
+ if(gallery[index][1]!=="prefs")return
+ const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height
+ if(y>.15&&y<.235&&x>.08&&x<.925){page=Math.min(2,Math.max(0,Math.floor((x-.08)/.282)));draw(index)}
+}
+$("#black").onclick=()=>appearance(true)
+$("#white").onclick=()=>appearance(false)
+$("#prev").onclick=()=>draw(index-1);$("#next").onclick=()=>draw(index+1)
+window.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();draw(index+(e.key==="ArrowRight"?1:-1))}})
+appearance(location.hash==="#ink")
+</script>
+</body>
+</html>

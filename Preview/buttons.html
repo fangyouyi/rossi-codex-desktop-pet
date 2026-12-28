@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="ink">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file:;style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>洛茜 · 桌面预览</title>
+<style>
+*{box-sizing:border-box}html{--base:#2c2c2a;--fg:#faf9f5;--quiet:#cbc9c4;--line:#fff2;--well:#1919164a;--highlight:#ffffff20;--shadow:#17171455;--cap:#fff9;--lip:#fff4;--ink:#fff;color-scheme:dark}
+html[data-tone=mist]{--base:#eeede9;--fg:#2e2d2a;--quiet:#6a6860;--line:#382f251c;--well:#72634d10;--highlight:#ffffff98;--shadow:#453b301d;--cap:white;--lip:#fff;--ink:#413d34;color-scheme:light}
+body{margin:0;background:var(--base);color:var(--fg);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;transition:background .25s,color .22s}
+main{width:min(1080px,94%);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:24px 0 18px}
+header,footer,.brand,.modes,a,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+.brand{gap:10px;font-weight:700;font-size:20px;letter-spacing:.03em}.brand small{color:var(--quiet);font-size:12px;font-weight:500;letter-spacing:.04em}
+.brand img{width:39px;height:45px;object-fit:contain}
+button,a{cursor:pointer;font:inherit;border:none;background:none;color:var(--quiet);border-radius:50px;justify-content:center;gap:5px;white-space:nowrap;text-decoration:none;transition:color .16s,transform .2s cubic-bezier(.26,.95,.49,1.5)}
+button:active,a:active{transform:scale(.95)}:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+a:hover,button:hover{color:var(--fg)}svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.well{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:3px;position:relative;isolation:isolate;border-radius:40px;box-shadow:inset 0 1px 5px var(--shadow),inset 0 -.65px 1px var(--lip);background:var(--well)}
+.well button{min-height:34px;padding:0 18px}
+.well [aria-pressed=true]{color:var(--fg);font-weight:650}
+.well .thumb,.play{border:1px solid var(--lip);border-top-color:var(--cap);background:radial-gradient(110px 56px at var(--light,24%) -60%,#ffffff66,transparent 82%),var(--highlight);box-shadow:inset 0 0 5px 1px #fff3,inset 0 -.9px 1px #fff4,0 2px 6px var(--shadow)}
+.thumb{position:absolute;left:3px;top:3px;bottom:3px;width:calc((100% - 6px)/var(--n));transform:translateX(calc(var(--i,0)*100%));border-radius:99px;transition:transform 360ms cubic-bezier(.22,.98,.32,1.075);pointer-events:none;z-index:-1}
+nav{margin:22px auto 6px}
+#stage{min-height:300px;display:grid;place-items:center;flex:1;padding:22px 0;position:relative}
+#picture{display:block;max-width:100%;object-fit:contain;max-height:calc(100svh - 257px);margin:auto}
+#frame{position:relative;overflow:hidden;max-width:100%}
+#stage[data-mode=animation] #frame{width:min(430px,calc((100svh - 270px)*.694),100%);aspect-ratio:573/826}
+#stage[data-mode=animation] img{display:block;max-width:none;width:200%;max-height:none;position:absolute;top:0;left:0}
+[data-tone=mist] #stage[data-mode=animation] img{left:-100%}
+#stage:is([data-mode=library],[data-mode=timer],[data-mode=custom]) img{border-radius:14px;border:1px solid var(--line)}
+#stage[data-mode=pair] #frame:after{content:"";pointer-events:none;position:absolute;inset:0 0 0 40.7563%;border-radius:4%;box-shadow:inset 0 0 0 1.4px var(--line),0 0 0 1.6px var(--base);border:1px solid var(--base)}
+#caption{color:var(--quiet);text-align:center;font-size:13px;min-height:34px;display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 20px}
+.play{font-size:13px;min-width:70px;padding:5px 12px;color:var(--fg)}
+[hidden]{display:none!important}
+footer{padding-top:15px;border-top:1px solid var(--line);color:var(--quiet);font-size:13px}
+.modes{gap:16px}.modes a{gap:4px}
+@media(max-width:610px){
+main{width:92%;padding-top:14px}.brand{font-size:17px;gap:6px}.brand img{width:33px;height:40px}.well button{padding:0 9px;font-size:13px}.brand small{font-size:11px}.well svg{width:13px;height:13px}nav{width:100%}nav.well button{padding:0 3px}.modes{gap:10px}footer{justify-content:center}footer span{display:none}#caption{font-size:12px}#stage{min-height:215px}
+}
+@media(max-width:370px){header .well svg,.brand small{display:none}.modes{gap:9px;font-size:12px}nav.well button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important}}
+</style>
+<main>
+<header>
+ <div class="brand"><img alt="" src="../QA/Wait/new-0.png">洛茜 <small>2.5.2</small></div>
+ <div class="well" id="theme" aria-label="预览配色" style="--n:2">
+ <span class="thumb"></span>
+ <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20 14A9 9 0 0 1 10 4a8.7 8.7 0 1 0 10 10Z"/></svg>墨黑</button>
+ <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.6 1.6M17.4 17.4L19 19M5 19l1.6-1.6M17.4 6.6L19 5"/></svg>雾白</button>
+ </div>
+</header>
+<nav id="pages" aria-label="界面" class="well" style="--n:6">
+ <span class="thumb"></span><button>桌面</button><button>提示词</button><button>番茄钟</button><button>自定义</button><button>对话</button><button>动效</button>
+</nav>
+<section id="stage"><div id="frame"><img id="picture" alt=""></div></section>
+<div id="caption"><span id="description" aria-live="polite"></span><button class="play" hidden>暂停</button></div>
+<footer><span>Windows 实际渲染 · 示例数据</span><div class="modes">
+ <a href="style.html">角色动作<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ <a href="desk.html" id="desk">工具窗口<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ <a href="index.html" id="index">全部预览<svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+ </div></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),root=document.documentElement,photo=$('#picture'),frame=$('#frame'),play=$('.play')
+const reduced=matchMedia('(prefers-reduced-motion:reduce)')
+let theme=location.hash==='#mist'?1:0,page=0,playing=!reduced.matches
+const options=[
+ ['pair','右键洛茜打开提示词库，点「今天」查看全部任务。'],
+ ['library','选择左侧标签，点卡片复制全文。'],
+ ['timer','点「自定义」调节时长，右侧箭头可展开快捷选择。'],
+ ['custom','设定专注、短休息、长休息时长，按需开启自动轮换。'],
+ ['chats','点「最近」查看已读对话，放不下时可滚动或拖动滑块。'],
+ ['animation','设置里的按压反馈和站立提醒切换。']
+]
+const initial=options.findIndex(([key])=>location.hash==='#'+key)
+if(initial>=0)page=initial
+if(location.hash==='#island')page=4
+function active(id,n){
+ const rail=$(id);rail.style.setProperty('--i',n)
+ rail.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))
+}
+let move
+function show(animate=true){
+ const tone=theme?'mist':'ink',[mode,desc]=options[page]
+ root.dataset.tone=tone;active('#theme',theme);active('#pages',page)
+ $('#stage').dataset.mode=mode
+ $('#description').textContent=desc
+ play.hidden=mode!=='animation';play.textContent=playing?'定格':'播放'
+ let src=mode==='animation'?playing?'motion.webp':'press-000.png':tone+'-'+mode+'.png'
+ const url='../QA/'+(mode==='library'?'':'Buttons/')+src
+ if(photo.getAttribute('src')!==url)photo.src=url
+ photo.alt='洛茜 · '+$('#pages').querySelector('[aria-pressed=true]').textContent
+ $('#index').href='index.html'+(theme?'':'#ink');$('#desk').href='desk.html'+(theme?'':'#ink')
+ if(animate&&!reduced.matches){if(move)move.cancel();move=frame.animate([{opacity:.64,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:185,easing:'cubic-bezier(.22,.82,.28,1)'})}
+}
+function setup(key,apply){
+ const rail=$(key)
+ rail.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>{apply(i);show()}})
+ rail.onpointermove=e=>{
+  if(reduced.matches)return
+  const box=rail.querySelector('.thumb').getBoundingClientRect()
+  rail.style.setProperty('--light',Math.max(-50,Math.min(150,(e.clientX-box.left)*100/box.width))+'%')
+ }
+ rail.onpointerleave=()=>rail.style.removeProperty('--light')
+}
+setup('#theme',n=>theme=n);setup('#pages',n=>page=n)
+play.onclick=()=>{playing=!playing;show(false)}
+document.addEventListener('keydown',e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.metaKey||e.ctrlKey)return
+ e.preventDefault()
+ if(e.target.closest('#theme')){theme=1-theme;show();$('#theme [aria-pressed=true]').focus();return}
+ page=(page+(e.key==='ArrowLeft'?-1:1)+options.length)%options.length;show()
+ if(e.target.closest('#pages'))$('#pages [aria-pressed=true]').focus()
+})
+show(false)
+</script>
+</html>

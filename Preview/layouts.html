@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mist" data-layout="A">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; img-src 'self' file:">
+<title>洛茜 · 三套桌面方案</title>
+<link rel="stylesheet" href="layouts.css">
+<script defer src="layouts.js"></script>
+</head>
+<body>
+<header>
+ <span class="brand"><img src="../assets/Rossi.ico" alt="">洛茜 <small>桌面方案</small></span>
+ <nav class="glass selector" id="layouts" aria-label="方案">
+  <button data-plan="A" aria-pressed="true"><i>A</i>双列卡片</button>
+  <button data-plan="B"><i>B</i>聚焦搜索</button>
+  <button data-plan="C"><i>C</i>经典清单</button>
+ </nav>
+ <div class="theme glass selector"><button id="mist" aria-label="雾白"></button><button id="ink" aria-label="墨黑"></button></div>
+</header>
+<main>
+ <section id="workspace" class="glass" aria-label="提示词方案"></section>
+ <aside>
+  <div id="widget" class="glass"></div>
+  <button class="pet" title="打开动作预览" aria-label="打开洛茜动作预览"><img src="work.webp" alt="洛茜坐在桌面上打字"></button>
+ </aside>
+</main>
+<footer><div class="caption"><h1 id="name"></h1><p id="description"></p></div>
+ <div class="links"><a id="actual" href="desk.html">实机界面</a><a id="movement" href="index.html">动作预览</a></div></footer>
+<div id="notice" class="glass" role="status" aria-live="polite"></div>
+<dialog class="glass"><form method="dialog"><button id="dismiss" aria-label="关闭" value="cancel">×</button><h2></h2><div class="fields"></div><button id="save" value="save" class="dark">保存</button></form></dialog>
+</body></html>

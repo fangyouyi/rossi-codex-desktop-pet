@@ -1,0 +1,21 @@
+t=1.0 frames=58 changes=2 gdi=47 handles=357 private_mib=35.0 active=0 log_errors=0 window_errors=0
+t=11.0 frames=644 changes=23 gdi=63 handles=363 private_mib=91.0 active=0 log_errors=0 window_errors=0
+t=21.0 frames=1237 changes=44 gdi=63 handles=353 private_mib=93.9 active=0 log_errors=0 window_errors=0
+t=31.0 frames=1830 changes=66 gdi=63 handles=350 private_mib=95.2 active=0 log_errors=0 window_errors=0
+t=41.0 frames=2416 changes=88 gdi=63 handles=350 private_mib=99.6 active=0 log_errors=0 window_errors=0
+t=51.0 frames=3013 changes=109 gdi=63 handles=350 private_mib=101.1 active=0 log_errors=0 window_errors=0
+t=61.0 frames=3601 changes=131 gdi=63 handles=348 private_mib=101.8 active=0 log_errors=0 window_errors=0
+t=71.0 frames=4180 changes=152 gdi=63 handles=348 private_mib=101.9 active=0 log_errors=0 window_errors=0
+t=81.0 frames=4763 changes=173 gdi=63 handles=348 private_mib=103.4 active=0 log_errors=0 window_errors=0
+t=91.0 frames=5334 changes=194 gdi=63 handles=348 private_mib=99.5 active=0 log_errors=0 window_errors=0
+t=101.0 frames=5912 changes=216 gdi=63 handles=348 private_mib=97.4 active=0 log_errors=0 window_errors=0
+t=111.0 frames=6487 changes=237 gdi=63 handles=348 private_mib=102.6 active=0 log_errors=0 window_errors=0
+t=121.0 frames=7055 changes=259 gdi=63 handles=348 private_mib=102.6 active=0 log_errors=0 window_errors=0
+t=131.0 frames=7606 changes=281 gdi=63 handles=346 private_mib=105.6 active=0 log_errors=0 window_errors=0
+t=141.0 frames=8194 changes=302 gdi=63 handles=342 private_mib=104.3 active=0 log_errors=0 window_errors=0
+t=151.0 frames=8765 changes=323 gdi=63 handles=342 private_mib=104.6 active=0 log_errors=0 window_errors=0
+t=161.0 frames=9338 changes=344 gdi=63 handles=342 private_mib=100.8 active=0 log_errors=0 window_errors=0
+t=171.0 frames=9924 changes=366 gdi=63 handles=342 private_mib=100.7 active=0 log_errors=0 window_errors=0
+Completed simulated timer groups=39
+first_gdi=63 max_gdi=63 final_gdi=63 max_handles=363 peak_private_mib=105.6 final_private_mib=102.7
+Frames 10453. State changes 386. Checks 8. Failures 0.

@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen",
+  "transparent_background": true,
+  "file": "source.png",
+  "sha256": "596ab843e2eba374850169dc049fd8ab46675223d0dc2be315baf3a1d147c5b7"
+}

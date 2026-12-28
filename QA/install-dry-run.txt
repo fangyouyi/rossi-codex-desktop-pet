@@ -1,0 +1,7 @@
+PASS missing checksum rejected before installation
+PASS fresh install in isolated test directory, no launch or shortcut
+PASS confirmed quit is scoped to the intended app and conflicting portable copies prevent replacement
+PASS upgrade preserved previous binary and 5 synthetic data files with matching backups
+PASS same version does not create a duplicate backup
+PASS wrong checksum rejected, installation intact
+PASS rollback restored the exact previous binary and all 5 synthetic data files

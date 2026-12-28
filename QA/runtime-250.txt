@@ -1,0 +1,14 @@
+PASS create mixed library
+1200 prompts, bytes=3815306, toggle n=9 p50_ms=23.27 max_ms=25.67
+PASS animation thread reads last committed snapshot while writer is blocked
+PASS nested lists and rows are isolated
+PASS durable changed and unchanged fields
+PASS failed edit cannot leak partial changes
+PASS one reminder after write
+PASS 160 cold sessions registered
+idle seconds=4.41 process_other_io=800 reads=0 new_event_bytes=0
+PASS idle history is never reparsed
+PASS quiet history avoids frequent file opens
+PASS reopen historical chat
+reopen_ms=61.9 events=1
+Checks=10 failures=0

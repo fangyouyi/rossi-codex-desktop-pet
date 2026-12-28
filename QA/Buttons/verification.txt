@@ -1,0 +1,6 @@
+PASS 208 encoded frames with identical holds merged, 3999 ms, two themes, transparent margins. First and final frames have identical alpha and visible colors.
+PASS Adjacent frames with visible changes, ink 206, mist 207.
+PASS Visible pixel difference versus 240 available lossless snapshots, max 0.
+PASS ink preview for desktop, timer, cycle, custom duration editor and conversations.
+PASS mist preview for desktop, timer, cycle, custom duration editor and conversations.
+PASS Main tabs reference SHA256 1c7350a147d04e7e6ab224861ce72eb09157041448cc96deb5c4aa82877131f7

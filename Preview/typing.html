@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mist"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>洛茜 · 打字慢放</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--bg:#f1f0ed;--fg:#322e2b;--hint:#756f67;--glaze:#ffffff63;--rim:#ffffffc2;--line:#372d2014;--shadow:#35291a20;--control:#24201d0d;--accent:#ba4839;--light:#fff;--shade:#e4e1dc}
+html[data-theme=ink]{color-scheme:dark;--bg:#292927;--fg:#f4f1ed;--hint:#bcb7af;--glaze:#ededde0a;--rim:#fffefa29;--line:#ffffff14;--shadow:#10100f44;--control:#ede7dc12;--accent:#ffa28d;--light:#43423e;--shade:#222220}
+body{min-height:100svh;margin:0;display:grid;place-items:center;color:var(--fg);font:14px "Segoe UI Variable Text","Microsoft YaHei UI",sans-serif;background:radial-gradient(ellipse at 16% 8%,var(--light),transparent 54%),radial-gradient(ellipse at 92% 58%,var(--shade),transparent 62%),var(--bg);padding:clamp(16px,4vw,60px)}
+main{width:min(100%,1000px);min-width:0}header,nav,footer,.bar,.top,.bottom,.transport,.speed,a,button,.stamp{display:flex;align-items:center}
+header,.top,.bottom,footer{justify-content:space-between}h1{font-size:22px;letter-spacing:.04em;margin:0}header{padding:0 10px;margin-bottom:22px}
+nav,.bar,.transport,.speed{gap:8px}a,button{gap:7px;font:inherit;color:inherit;cursor:pointer;background:none;text-decoration:none;justify-content:center;border:0;padding:0}
+button{min-width:36px;height:36px;border-radius:40px;transition:transform .21s cubic-bezier(.2,1.6,.32,1),background .17s}button:active{transform:scale(.93)}button:hover,.glass{background:var(--glaze)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.glass{box-shadow:inset 0 1px 1px var(--rim),0 25px 48px -20px var(--shadow),0 3px 6px var(--line);border:1px solid var(--line)}
+nav,.speed{padding:4px;border-radius:40px;background:var(--control);gap:1px}
+nav button,.speed button{min-width:58px;height:31px;font-size:13px;color:var(--hint)}
+button[aria-pressed=true]{font-weight:600;background:var(--glaze);box-shadow:inset 0 1px 1px var(--rim),0 1px 6px var(--shadow);color:var(--fg)}
+.stamp{font-size:13px;color:var(--hint);gap:9px;letter-spacing:.025em}.stamp:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.panel{border-radius:33px;overflow:hidden}.lens{display:grid;place-items:center;gap:12px;width:100%;min-width:0}.lens nav{width:max-content;max-width:100%}.lens button{padding:0 9px;min-width:50px}.lens canvas{object-fit:contain}.stage{display:grid;grid-template-columns:39% 61%;position:relative;place-items:center;padding:30px 36px 25px 12px;min-height:390px}
+video,canvas{display:block;width:100%;height:auto;object-fit:contain;cursor:pointer}
+video{max-height:min(55vh,465px);filter:drop-shadow(0 13px 12px var(--shadow))}
+figure{margin:0;width:100%;overflow:hidden;position:relative;border-radius:25px;background:linear-gradient(120deg,var(--glaze),var(--control));border:1px solid var(--line);box-shadow:inset 0 1px 2px var(--rim)}
+canvas{aspect-ratio:366/230;max-height:min(48vh,375px);object-fit:cover}
+.control{border-top:1px solid var(--line);padding:24px 34px 23px;background:var(--glaze)}
+.bar{gap:17px;font:13px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:var(--hint)}
+input{cursor:pointer;flex:1;min-width:60px;margin:0;height:26px;background:none;appearance:none;--p:0%}
+input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--fg) 0 var(--p),var(--control) var(--p) 100%);border-radius:12px}
+input::-webkit-slider-thumb{appearance:none;height:15px;width:15px;margin-top:-5px;border-radius:50%;background:var(--fg);box-shadow:0 1px 4px var(--shadow)}
+.bottom{margin-top:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}.speed{justify-self:end}.frames{font-size:13px;color:var(--hint);font-variant-numeric:tabular-nums}
+.transport{gap:14px}#toggle{width:46px;height:46px;background:var(--fg);color:var(--bg);box-shadow:0 3px 7px var(--shadow)}
+svg{width:18px;height:18px;display:block;fill:currentColor}#toggle svg{width:21px;height:21px}
+#toggle[data-playing=true] .play,#toggle[data-playing=false] .pause{display:none}
+footer{margin:22px 9px 0;gap:15px;flex-wrap:wrap;color:var(--hint);font-size:13px}footer a{color:var(--fg)}footer nav button{height:30px;min-width:50px}#error{text-align:center;padding:1em}#error a{display:inline}
+@media(max-width:730px){.stage{grid-template-columns:1fr;gap:14px;padding:18px;min-height:0}video{max-height:33svh}figure{max-width:440px}canvas{max-height:none}header{margin-bottom:15px;padding:0 3px}h1{font-size:18px}.stamp{font-size:11px}.panel{border-radius:24px}.control{padding:15px 17px}.speed button,nav button{min-width:44px;height:27px;font-size:12px}.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:4px}.frames{display:none}.bar{gap:10px}.transport{gap:2px}#toggle{height:38px;width:38px}footer{margin-top:16px;font-size:12px}.control .speed{padding:2px}.speed button{min-width:39px}}
+@media(max-width:410px){.stamp{display:none}body{padding:12px}footer{justify-content:center}.bottom{gap:3px}.control{padding:12px}.transport button{min-width:30px}.control .speed button{min-width:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<header><div class="bar"><h1 style="color:var(--fg)">洛茜</h1><span class="stamp">打字慢放</span></div>
+<nav aria-label="主题"><button id="mist" aria-pressed="true">雾白</button><button id="ink" aria-pressed="false">墨黑</button></nav></header>
+<section class="panel glass" aria-label="全身与手部同步播放">
+<div class="stage"><video id="full" width="560" height="782" muted loop playsinline preload="auto" aria-label="洛茜坐着打字" src="../QA/typing.webm"></video>
+<div class="lens"><figure><canvas id="detail" width="366" height="230" aria-label="腕带和手指特写"></canvas></figure><nav aria-label="观察部位"><button data-lens="0" aria-pressed="true">手部</button><button data-lens="1" aria-pressed="false">坐姿</button><button data-lens="2" aria-pressed="false">尾巴</button><button data-lens="3" aria-pressed="false">表情</button></nav></div></div>
+<div id="error" hidden>当前浏览器无法解码。<a href="work.webp">打开打字动图</a></div>
+<div class="control"><div class="bar"><output id="elapsed">0.00</output><input id="seek" type="range" min="0" max="443" value="0" aria-label="按帧定位"><span id="end">7.38</span></div>
+<div class="bottom"><span class="frames" id="frame"></span>
+<div class="transport">
+<button id="prev" title="上一帧 · ←" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M4 5h2v14H4zM19 5v14L8 12z"/></svg></button>
+<button id="toggle" data-playing="false" aria-label="播放"><svg viewBox="0 0 24 24"><path class="play" d="M6 4.7Q6 3 7.5 4L20 11Q21.8 12 20 13L7.5 20Q6 21 6 19.3Z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+<button id="next" title="下一帧 · →" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M18 5h2v14h-2zM5 5v14l11-7z"/></svg></button></div>
+<div class="speed" role="group" aria-label="速度"><button data-rate=".25" aria-pressed="false">¼×</button><button data-rate=".5" aria-pressed="false">½×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+</div></div></section>
+<footer><span>空格暂停或继续　·　左右方向键逐帧</span><nav aria-label="朝向"><button id="left" aria-pressed="false">向左</button><button id="right" aria-pressed="true">向右</button></nav><a id="gallery" href="index.html">全部动作 ↗</a></footer>
+</main><script>
+const ms=Array.from({length:444},(_,i)=>Math.round(i*1000/60)),last=ms.length-1,$=id=>document.getElementById(id)
+const v=$('full'),range=$('seek'),toggle=$('toggle'),ctx=$('detail').getContext('2d')
+let selected=0,busy=false,lens=0,other=false,queued=null
+const crops=[[218,489,211,133],[184,524,366,230],[0,501,366,230],[155,250,366,230]]
+for(const b of document.querySelectorAll('[data-lens]'))b.onclick=()=>{lens=+b.dataset.lens;for(const n of document.querySelectorAll('[data-lens]'))n.setAttribute('aria-pressed',String(n===b));$('detail').setAttribute('aria-label',b.textContent+'特写');draw()}
+range.max=last
+$('end').textContent=(ms[last]/1000).toFixed(2)
+function show(i){
+ selected=Math.max(0,Math.min(last,i));range.value=selected;range.style.setProperty('--p',(100*selected/last)+'%')
+ $('elapsed').textContent=(ms[selected]/1000).toFixed(2)
+ $('frame').textContent='第 '+(selected+1)+' 帧　/　'+ms.length
+ range.setAttribute('aria-valuetext',$('frame').textContent)
+}
+function draw(){
+ if(v.readyState<2)return
+ const [x,y,w,h]=crops[lens]
+ ctx.clearRect(0,0,366,230);ctx.drawImage(v,other?560-x-w:x,y,w,h,0,0,366,230)
+}
+function clock(_,meta){
+ busy=false
+ if(v.paused||v.seeking)return
+ let t=(meta?meta.mediaTime:v.currentTime)*1000+.65,lo=0,hi=last
+ while(lo<hi){let m=(lo+hi+1)>>1;if(ms[m]<=t)lo=m;else hi=m-1}
+ show(lo);draw();run()
+}
+function run(){if(busy||v.paused||v.seeking)return;busy=true;if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(clock);else requestAnimationFrame(clock)}
+function go(i){
+ v.pause();show(i)
+ const t=ms[selected],gap=selected===last?.3:(ms[selected+1]-t)*.37
+ v.currentTime=(t+gap)/1000
+}
+function icons(){toggle.dataset.playing=!v.paused;toggle.setAttribute('aria-label',v.paused?'播放':'暂停')}
+function play(){if(v.paused){if(selected===last)v.currentTime=0;v.play().catch(icons)}else v.pause()}
+v.addEventListener('playing',()=>{icons();run()});v.addEventListener('pause',()=>{icons();if(!v.seeking)draw()})
+function turn(left){
+ if(other===left)return
+ other=left
+ const rate=v.playbackRate
+ queued=queued||{frame:selected,play:!v.paused,rate}
+ $('left').setAttribute('aria-pressed',String(left))
+ $('right').setAttribute('aria-pressed',String(!left))
+ v.pause();busy=false;v.src='../QA/typing'+(left?'-left':'')+'.webm'
+}
+$('left').onclick=()=>turn(true);$('right').onclick=()=>turn(false)
+v.addEventListener('loadeddata',()=>{
+ if(queued){
+   const target=queued;queued=null
+   v.playbackRate=target.rate
+   go(target.frame)
+   if(target.play)v.play().catch(icons)
+ }else{
+   draw()
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(icons)
+ }
+})
+v.addEventListener('seeked',()=>{draw();run()})
+v.addEventListener('error',()=>{$('error').hidden=false})
+range.oninput=()=>go(+range.value)
+$('prev').onclick=()=>go(selected-1);$('next').onclick=()=>go(selected+1)
+toggle.onclick=v.onclick=$('detail').onclick=play
+for(const e of document.querySelectorAll('[data-rate]'))e.onclick=()=>{v.playbackRate=+e.dataset.rate;for(const b of document.querySelectorAll('[data-rate]'))b.setAttribute('aria-pressed',String(b===e))}
+function theme(name){document.documentElement.dataset.theme=name;for(const b of ['mist','ink'])$(b).setAttribute('aria-pressed',String(name===b));$('gallery').href='index.html'+(name==='ink'?'#ink':'')}
+$('ink').onclick=()=>theme('ink');$('mist').onclick=()=>theme('mist')
+window.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(selected+(e.key==='ArrowRight'?1:-1))}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()})
+show(0);theme(location.hash==='#ink'?'ink':'mist')
+</script></body></html>

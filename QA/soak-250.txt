@@ -1,0 +1,21 @@
+t=1.0 frames=57 changes=2 gdi=53 handles=357 private_mib=32.2 active=0 log_errors=0 window_errors=0
+t=11.0 frames=646 changes=23 gdi=69 handles=361 private_mib=89.1 active=0 log_errors=0 window_errors=0
+t=21.0 frames=1244 changes=44 gdi=69 handles=356 private_mib=92.1 active=0 log_errors=0 window_errors=0
+t=31.0 frames=1834 changes=66 gdi=69 handles=353 private_mib=91.8 active=0 log_errors=0 window_errors=0
+t=41.0 frames=2402 changes=88 gdi=69 handles=348 private_mib=95.5 active=0 log_errors=0 window_errors=0
+t=51.0 frames=3000 changes=109 gdi=69 handles=348 private_mib=96.2 active=0 log_errors=0 window_errors=0
+t=61.0 frames=3596 changes=131 gdi=69 handles=346 private_mib=97.1 active=0 log_errors=0 window_errors=0
+t=71.0 frames=4195 changes=152 gdi=69 handles=346 private_mib=97.0 active=0 log_errors=0 window_errors=0
+t=81.0 frames=4793 changes=173 gdi=69 handles=346 private_mib=98.2 active=0 log_errors=0 window_errors=0
+t=91.0 frames=5389 changes=194 gdi=69 handles=346 private_mib=97.5 active=0 log_errors=0 window_errors=0
+t=101.0 frames=5987 changes=216 gdi=69 handles=346 private_mib=95.5 active=0 log_errors=0 window_errors=0
+t=111.0 frames=6585 changes=237 gdi=69 handles=346 private_mib=97.6 active=0 log_errors=0 window_errors=0
+t=121.0 frames=7181 changes=259 gdi=69 handles=346 private_mib=98.4 active=0 log_errors=0 window_errors=0
+t=131.0 frames=7776 changes=281 gdi=69 handles=344 private_mib=100.3 active=0 log_errors=0 window_errors=0
+t=141.0 frames=8375 changes=302 gdi=69 handles=340 private_mib=99.2 active=0 log_errors=0 window_errors=0
+t=151.0 frames=8973 changes=323 gdi=69 handles=340 private_mib=99.3 active=0 log_errors=0 window_errors=0
+t=161.0 frames=9571 changes=344 gdi=69 handles=340 private_mib=98.1 active=0 log_errors=0 window_errors=0
+t=171.0 frames=10165 changes=366 gdi=69 handles=340 private_mib=98.4 active=0 log_errors=0 window_errors=0
+Completed simulated timer groups=39
+first_gdi=69 max_gdi=69 final_gdi=69 max_handles=361 peak_private_mib=100.3 final_private_mib=98.6
+Frames 10702. State changes 386. Checks 8. Failures 0.

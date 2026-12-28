@@ -1,0 +1,211 @@
+{
+  "panels": {
+    "carry": [
+      3887,
+      3882,
+      3506,
+      3458
+    ],
+    "check": [
+      35753,
+      35924,
+      35795,
+      36068
+    ],
+    "done": [
+      35902,
+      35923,
+      6985,
+      5382
+    ],
+    "east": [
+      3282,
+      3010,
+      4732,
+      4716
+    ],
+    "jump": [
+      5432,
+      6320,
+      6917,
+      5269
+    ],
+    "look": [
+      6858,
+      5589,
+      4563,
+      5889
+    ],
+    "nap": [
+      59235,
+      59290,
+      59237,
+      59232
+    ],
+    "pat": [
+      5607,
+      5582,
+      5567,
+      5333
+    ],
+    "rest": [
+      5669,
+      5529,
+      5495,
+      5659
+    ],
+    "sad": [
+      5017,
+      5265,
+      5582,
+      5521
+    ],
+    "snack": [
+      16714,
+      19630,
+      21176,
+      19076
+    ],
+    "tea": [
+      155584,
+      144639,
+      146530,
+      148362
+    ],
+    "think": [
+      1159,
+      1105,
+      1093,
+      1166
+    ],
+    "wait": [
+      1125,
+      9449,
+      1191,
+      1056
+    ],
+    "wave": [
+      14003,
+      14046,
+      14035,
+      14193
+    ],
+    "west": [
+      4750,
+      5085,
+      7112,
+      7063
+    ],
+    "work": [
+      1089,
+      1087,
+      1093,
+      1072
+    ]
+  },
+  "windows": {
+    "Check": {
+      "samples": 166,
+      "last_ms": 8187
+    },
+    "East": {
+      "samples": 171,
+      "last_ms": 8224
+    },
+    "Nap": {
+      "samples": 172,
+      "last_ms": 8203
+    },
+    "Rest": {
+      "samples": 159,
+      "last_ms": 8189
+    },
+    "Snack": {
+      "samples": 165,
+      "last_ms": 8214
+    },
+    "Tea": {
+      "samples": 171,
+      "last_ms": 8191
+    },
+    "Wait": {
+      "samples": 166,
+      "last_ms": 8214
+    },
+    "Wave": {
+      "samples": 168,
+      "last_ms": 8247
+    },
+    "West": {
+      "samples": 172,
+      "last_ms": 8230
+    },
+    "Work": {
+      "samples": 171,
+      "last_ms": 8225
+    }
+  },
+  "reference": [
+    {
+      "pose": "think",
+      "phase": 1,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 858
+    },
+    {
+      "pose": "think",
+      "phase": 2,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 793
+    },
+    {
+      "pose": "think",
+      "phase": 3,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 784
+    },
+    {
+      "pose": "think",
+      "phase": 4,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 866
+    },
+    {
+      "pose": "wait",
+      "phase": 1,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 823
+    },
+    {
+      "pose": "wait",
+      "phase": 2,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 880
+    },
+    {
+      "pose": "wait",
+      "phase": 3,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 883
+    },
+    {
+      "pose": "wait",
+      "phase": 4,
+      "near_hand_max": 1,
+      "book_grip_max": 1,
+      "chin_changed": 758
+    }
+  ],
+  "center_peak_px_at_5x": [
+    6.5,
+    1.0
+  ],
+  "sample_total": 1681
+}

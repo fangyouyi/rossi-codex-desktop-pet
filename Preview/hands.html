@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>洛茜 · 手势一览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f3f2ef;--ink:#292724;--dim:#6c6863;--muted:#837f7a;--line:#33261918;--rule:#ffffffae;--surface:#ffffff65;--high:#fffefde3;--hover:#fff9;--shadow:#50331415;--edge:#fff;--accent:#b73d32;--rail:#e8e6e1;--bottom:#eeeae4;--light:#fffefa;--haze:#fff7;--ease:cubic-bezier(.19,.8,.24,1)}
+:root[data-ink]{color-scheme:dark;--paper:#211f1e;--ink:#f5f3ef;--dim:#c4c0bc;--muted:#b1aca5;--line:#fff2;--rule:#ffffff19;--surface:#ffffff07;--high:#ffffff19;--hover:#ffffff0d;--shadow:#100d0b33;--edge:#ffffff3d;--accent:#ff9b87;--rail:#373432;--bottom:#2b2927;--light:#393635;--haze:#ffffff0b}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI Variable Text","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;outline-offset:4px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{padding:0;border:0;background:none}
+button:hover,a:hover{color:var(--ink)}
+button:active{transform:scale(.975)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+header,main,footer{width:min(1150px,92vw);margin-inline:auto}
+header,.brand,.tools,.pair,.row,nav,.caption,.glass,.zoom,footer{display:flex;align-items:center}
+header,.row,.caption,footer{justify-content:space-between}
+header{height:85px}
+.brand{gap:13px;font-size:19px;font-weight:700}
+.brand span{font-family:Georgia,serif;font-weight:normal;font-size:19px;font-style:italic;letter-spacing:.03em;margin-left:-5px}
+.brand i{display:block;width:1px;height:17px;background:var(--line);margin-inline:2px}
+.brand small{font-size:14px;color:var(--dim);font-weight:400}
+.brand svg{height:31px;width:31px;stroke-width:1.55}
+.tools{gap:21px;font-size:13px;color:var(--dim)}
+.pair{gap:6px}
+.pair svg{width:15px}
+.round{border:1px solid var(--line);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--surface);transition:background .2s,color .2s}
+.round:hover{background:var(--hover)}
+#sun,:root[data-ink] #moon{display:none}:root[data-ink] #sun{display:block}
+header,main,footer{width:min(1060px,92vw)}
+a.tile {display:block;min-width:0;overflow:hidden;position:relative;background:linear-gradient(141deg,var(--light),var(--surface));border-radius:23px;box-shadow:0 6px 20px -13px var(--shadow),inset 0 0 0 1px var(--rule)}
+a.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 1px inset var(--accent);opacity:0;transition:opacity .18s}
+a.tile:hover::after,a.tile:focus-visible::after{opacity:.68}
+.mark{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--high);border:1px solid var(--rule);border-radius:18px;padding:6px 14px;font-size:14px;position:absolute;z-index:2;top:14px;left:14px;font-weight:500}
+.new .mark:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.pairs,.gallery{display:grid;gap:16px}
+.pairs{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.pairs a.tile{aspect-ratio:1.424}
+.crop{width:100%;height:100%;overflow:hidden;position:relative}
+.crop img{position:absolute;max-width:none;display:block;width:400%;height:auto;top:-11.3%;left:0}
+.new .crop img{left:-100%}
+.gallery a.tile{aspect-ratio:1.29}
+.gallery .crop img{width:var(--w,185%);left:var(--x);top:0;margin-top:var(--y)}
+:root[data-ink] .mark{background:#282522ed;color:#fff}:root[data-ink] .round{color:var(--ink)}.gallery .mark{font-size:13px;left:12px;top:12px;padding:5px 12px}
+.row{margin:27px 1px 16px}
+h2{margin:0;font-size:18px}
+.row span,footer{color:var(--dim);font-size:13px}
+footer{padding:22px 3px 29px}
+@media(max-width:740px){.pairs,.gallery{gap:10px}.gallery{grid-template-columns:1fr 1fr}.pairs a.tile{aspect-ratio:1.045}.crop img{top:5.6%}.mark,.gallery .mark{font-size:11px;left:7px;top:8px;padding:3px 9px;gap:5px}.row span{font-size:12px}a.tile{border-radius:15px}.row{margin:20px 1px 12px}.brand i,.brand small{display:none}.tools{gap:12px}.row h2{font-size:16px}header{height:64px}}
+@media(max-width:430px){.gallery .crop img{top:8%}.gallery a.tile{aspect-ratio:1.06}.mark,.gallery .mark{font-size:11px;left:6px;top:6px;padding:2px 8px}.gallery{gap:8px}.row span{font-size:11px}.brand{font-size:17px;gap:9px}.brand span{font-size:17px}.brand svg{width:25px}.round{height:32px;width:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.2 13 4.3 3.5l8.2 5.7 7.2-.1 8-5.6-.8 9.7 2.5 6.9-7.8 6.5L16 29l-5.6-2.4-7.8-6.5z"/><path d="m9.7 16.8 3 1.5m6.7 0 3-1.5M14.4 22l1.6 1.1 1.6-1.1"/></svg>洛茜<span>Rossi</span><i></i><small>手势一览</small></div>
+ <div class="tools"><a id="home" href="style.html" class="pair">逐帧对照<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ <button id="theme" class="round" aria-label="切换黑白主题">
+ <svg viewBox="0 0 24 24" id="moon"><path d="M20.2 14.1A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.4 10.5Z"/></svg>
+ <svg viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg></button></div>
+</header>
+<main>
+ <section class="pairs" aria-label="等回复的下巴和托书手势">
+  <a class="tile" href="style.html?pose=wait"><span class="mark">原版</span><div class="crop"><img alt="原版等回复" src="../QA/Compare/wait.png"></div></a>
+  <a class="tile new" href="style.html?pose=wait&amp;play=1"><span class="mark">新版</span><div class="crop"><img alt="新版等回复" src="../QA/Compare/wait.png"></div></a>
+ </section>
+ <div class="row"><h2>手势细节</h2><span>点选画面，查看完整动作</span></div>
+ <section class="gallery" aria-label="Windows 窗口截图"></section>
+</main>
+<footer><span>洛茜 · Windows 增强版 2.5.2</span><a href="style.html">全部动作 ↗</a></footer>
+<script>
+const poses=[
+ ['Work','打字',42,192,-48,-108],
+ ['Check','核对资料',14,181,-46,-102],
+ ['Nap','抱尾巴',42,179,-57,-102],
+ ['Wave','招手',7,184,-54,-89],
+ ['Tea','喝茶',42,175,-49,-92],
+ ['Snack','吃点心',14,192,-50,-103]
+]
+for (const [name,title,n,w,x,y] of poses){
+ const link=document.createElement('a')
+ link.className='tile';link.href='style.html?pose='+name.toLowerCase()+'&play=1'
+ link.setAttribute('style','--w:'+w+'%;--x:'+x+'%;--y:'+y+'%')
+ link.innerHTML='<span class="mark">'+title+'</span><div class="crop"><img alt="" src="../QA/Capture/'+name+'/body-'+n+'.png"></div>'
+ document.querySelector('.gallery').appendChild(link)
+}
+const button=document.querySelector('#theme')
+let dark=location.hash.includes('ink')
+function paint(){
+ document.documentElement.toggleAttribute('data-ink',dark)
+ button.setAttribute('aria-label',dark?'切换到雾白':'切换到墨黑')
+ for(const link of document.links)link.hash=dark?'ink':''
+}
+button.onclick=()=>{dark=!dark;paint()}
+paint()
+</script></body></html>

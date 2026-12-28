@@ -1,0 +1,4 @@
+PASS release uses the four build outputs even with old distribution folders
+PASS refuses stale or modified ClockState.cs
+PASS refuses stale or modified Rossi.exe
+PASS refuses stale or modified 使用说明.txt

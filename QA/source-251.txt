@@ -1,0 +1,1319 @@
+Built build\Rossi.exe    583E9AA1F438C909BD943722BEAAD4A5D1A89635DABB8B489EC9076CA673882C
+6 simultaneous completion orders passed
+monitor online                 31 ms
+new turn on held-open file     313 ms
+live reasoning status after a long field 31 ms
+concurrent turns               30 ms
+pending input                  277 ms
+other thread finishes          31 ms
+real answer form               155 ms
+entered review                 30 ms
+exit review                    30 ms
+finish after split write       124 ms
+user cancels                   31 ms
+truncate and report error      29 ms
+ignore obsolete completion     187 ms
+resume two-month-old chat      29 ms
+both finish                    123 ms
+restart connected              29 ms
+old session restored at startup 30 ms
+live opt-in preview            91 ms
+live clear on private mode     30 ms
+end with privacy enabled       153 ms
+Assertions 96. Watch events 24. Parse errors 0
+PASS initial title (75 ms)
+PASS large title fixture
+PASS index-only rename wakes card host (30 ms)
+PASS partial title keeps last valid label
+PASS split UTF-8 index row completed (30 ms)
+PASS incremental index refresh parsed 215 bytes
+PASS index replacement (30 ms)
+PASS private mode clears names (108 ms)
+PASS private mode ignores new titles
+PASS opt-in loads current names (79 ms)
+PASS removed title index clears stale label (30 ms)
+PASS recreated title index (29 ms)
+PASS title refresh if OS notifications fail (966 ms)
+PASS unchanged title data is not parsed twice
+PASS old chat found on boot (6 ms)
+PASS new write in old folder (30 ms)
+PASS active chat without notification (170 ms)
+PASS recent chat in old directory without notification (513 ms)
+PASS recent chat completion delivered once (170 ms)
+PASS today's new directory without notification (500 ms)
+PASS recovered file followed normally (171 ms)
+PASS no watcher restart or parser faults
+PASS watcher starts with locked file (12 ms)
+PASS temporary sharing violation recovers (233 ms)
+PASS recovered completion counted once (30 ms)
+Monitor checks=25 failures=0
+  67 ms   width=0.7255  middle=0.3132  last=0.1047
+  133 ms   width=0.9903  middle=0.8115  last=0.5793
+  200 ms   width=1.0046  middle=0.9726  last=0.8962
+  267 ms   width=1.0000  middle=0.9979  last=0.9846
+  333 ms   width=1.0000  middle=1.0000  last=1.0000
+  400 ms   width=1.0000  middle=1.0000  last=1.0000
+  467 ms   width=1.0000  middle=1.0000  last=1.0000
+  533 ms   width=1.0000  middle=1.0000  last=1.0000
+  max-width=1.0051 max-rate-difference=0.000E+000 last-card-difference=0.000E+000
+Rest     148 frames   bounds [ 30  17] to [147 208]  coverage=14700..14786  clipped=0 invalid=0
+East     148 frames   bounds [ 29  17] to [147 210]  coverage=14647..14847  clipped=0 invalid=0
+West     148 frames   bounds [ 40  16] to [160 210]  coverage=14495..14861  clipped=0 invalid=0
+Wave     148 frames   bounds [ 30  17] to [153 208]  coverage=14734..14882  clipped=0 invalid=0
+Jump      59 frames   bounds [ 31   4] to [161 208]  coverage=14588..14883  clipped=0 invalid=0
+Sad      148 frames   bounds [ 31  18] to [149 211]  coverage=14663..14789  clipped=0 invalid=0
+Wait     168 frames   bounds [ 38  25] to [152 207]  coverage=13810..13882  clipped=0 invalid=0
+Work     148 frames   bounds [ 32  28] to [149 207]  coverage=12749..12907  clipped=0 invalid=0
+Check    148 frames   bounds [ 31  14] to [149 208]  coverage=14915..15229  clipped=0 invalid=0
+Done     200 frames   bounds [ 30   5] to [161 208]  coverage=14574..15229  clipped=0 invalid=0
+Nap      148 frames   bounds [ 31  35] to [151 206]  coverage=12465..12543  clipped=0 invalid=0
+Tea      148 frames   bounds [ 29  33] to [147 206]  coverage=14030..14300  clipped=0 invalid=0
+Snack    148 frames   bounds [ 30  18] to [162 208]  coverage=14725..15049  clipped=0 invalid=0
+Pat      148 frames   bounds [ 30  17] to [162 208]  coverage=14788..15187  clipped=0 invalid=0
+Look      16 frames   bounds [ 30  20] to [153 208]  coverage=14224..14678  clipped=0 invalid=0
+Carry     60 frames   bounds [ 27  12] to [151 208]  coverage=14823..14920  clipped=0 invalid=0
+Think    148 frames   bounds [ 38  25] to [152 207]  coverage=13810..13882  clipped=0 invalid=0
+Rendered 2279 frames at 1x
+Rest     148 frames   bounds [ 61  34] to [294 415]  coverage=58038..58297  clipped=0 invalid=0
+East     148 frames   bounds [ 59  34] to [295 420]  coverage=57868..58550  clipped=0 invalid=0
+West     148 frames   bounds [ 82  33] to [321 420]  coverage=57189..58688  clipped=0 invalid=0
+Wave     148 frames   bounds [ 61  35] to [307 415]  coverage=58190..58719  clipped=0 invalid=0
+Jump      59 frames   bounds [ 63   9] to [323 415]  coverage=57609..58651  clipped=0 invalid=0
+Sad      148 frames   bounds [ 63  37] to [300 422]  coverage=57919..58334  clipped=0 invalid=0
+Wait     168 frames   bounds [ 75  50] to [305 414]  coverage=54360..54567  clipped=0 invalid=0
+Work     148 frames   bounds [ 64  56] to [297 415]  coverage=49861..50456  clipped=0 invalid=0
+Check    148 frames   bounds [ 63  29] to [299 415]  coverage=58892..60084  clipped=0 invalid=0
+Done     200 frames   bounds [ 61  10] to [323 415]  coverage=57512..60084  clipped=0 invalid=0
+Nap      148 frames   bounds [ 62  71] to [302 414]  coverage=49067..49301  clipped=0 invalid=0
+Tea      148 frames   bounds [ 58  67] to [294 413]  coverage=55451..56438  clipped=0 invalid=0
+Snack    148 frames   bounds [ 61  35] to [323 415]  coverage=58126..59294  clipped=0 invalid=0
+Pat      148 frames   bounds [ 61  33] to [323 415]  coverage=58374..59833  clipped=0 invalid=0
+Look      16 frames   bounds [ 60  41] to [306 415]  coverage=56197..57961  clipped=0 invalid=0
+Carry     60 frames   bounds [ 54  25] to [303 415]  coverage=58546..58812  clipped=0 invalid=0
+Think    148 frames   bounds [ 75  50] to [305 414]  coverage=54360..54567  clipped=0 invalid=0
+Rendered 2279 frames at 2x
+Tests 134. Failures 0.
+PASS look toward Codex on the left
+PASS pointer has priority across the screen without moving the laptop
+PASS return to the repositioned Codex window
+PASS disable without residual tilt
+Reversal distinct neck positions 60 peak step 0.104
+PASS full-width cursor reversal uses continuous head, keyboard fixed
+PASS iris leads the head
+PASS turn to Codex without flipping the gaze
+PASS resume typing toward visible client
+PASS seated gaze origin matches face at 4x in both orientations
+PASS cursor between pupils is neutral. Centred Codex cannot trigger a side-to-side turn
+PASS direction 0
+PASS direction 1
+PASS direction 2
+PASS direction 3
+PASS direction 4
+PASS direction 5
+PASS direction 6
+PASS direction 7
+PASS direction 8
+PASS direction 9
+PASS direction 10
+PASS direction 11
+PASS direction 12
+PASS direction 13
+PASS direction 14
+PASS direction 15
+Checks=26 failures=0
+PASS no flash on a pass
+PASS hover rejects 60ms crossing
+PASS pet opens within 80ms
+PASS near miss starts grace
+PASS grace while grazing outside
+PASS return to corridor resets leave
+PASS crossing card gaps has no time limit
+PASS leave now
+PASS allow far reversal
+PASS far exit triggers before 140ms
+PASS chip opens within 43ms
+PASS fresh reply gets protected reading time
+PASS reading timer yields to pointer
+PASS reading ends quickly after mouse leaves
+PASS never closes during press
+PASS fixed panel stays open
+PASS close cannot reopen under a stationary pointer
+PASS rearms after leaving
+PASS click-only mode
+PASS diagonal approach to leftmost card @1
+PASS bounded side halo @1
+PASS inverted corridor @1
+PASS diagonal approach to leftmost card @2
+PASS bounded side halo @2
+PASS inverted corridor @2
+PASS diagonal approach to leftmost card @3
+PASS bounded side halo @3
+PASS inverted corridor @3
+PASS no idle billboard
+PASS single quiet hint
+PASS opt-in progress uses step, title, counts
+PASS count for multiple background tasks
+PASS approval first, simultaneous results counted
+PASS message content opt-in
+PASS first-line mode does not enlarge the card
+PASS private mode covers all displays
+PASS on-demand mode suppresses alerts
+PASS explicit timer does not leak private alerts
+PASS clear only final results
+PASS recent conversation on demand, not an unread alert
+PASS recent is openable only
+PASS new Codex and ChatGPT destinations
+PASS stand once per interval
+PASS stand hint fades without stealing focus
+PASS standing reminder off
+PASS anonymized but distinguishable
+PASS use the side if vertical room is tight
+PASS mirror side placement on the left edge
+PASS opens below near top edge
+PASS all edges 3840 @1
+PASS all edges 3840 @1.25
+PASS all edges 3840 @1.5
+PASS all edges 3840 @1.75
+PASS right edge @200%, pet remains unobstructed
+PASS all edges 3840 @2
+PASS all edges 3840 @2.5
+PASS all edges 3840 @3
+PASS all edges 1366 @1
+PASS all edges 1366 @1.25
+PASS all edges 1366 @1.5
+PASS all edges 1366 @1.75
+PASS all edges 1366 @2
+PASS all edges 1366 @2.5
+PASS all edges 1366 @3
+PASS all edges 1920 @1
+PASS all edges 1920 @1.25
+PASS all edges 1920 @1.5
+PASS all edges 1920 @1.75
+PASS all edges 1920 @2
+PASS all edges 1920 @2.5
+PASS all edges 1920 @3
+PASS all edges 800 @1
+PASS all edges 800 @1.25
+PASS all edges 800 @1.5
+PASS all edges 800 @1.75
+PASS all edges 800 @2
+PASS all edges 800 @2.5
+PASS all edges 800 @3
+PASS 32 dp quiet glass hint
+PASS pet hover expands at display edge
+PASS empty bottom margin will not dismiss
+PASS brief accidental leave will not dismiss
+PASS unattended task returns to dot
+PASS fixed by user
+PASS close is respected over pet
+PASS historical reply is not announced
+PASS automatic reveal on arrival
+PASS automatic reveal allows reading for six seconds
+PASS after timeout only unread chip remains
+PASS respect disabled reveal
+PASS on-demand suppresses automatic reveal
+PASS single click is always temporary
+PASS only explicit pushpin locks
+PASS unpin and leave
+PASS no residual 6s dwell after handoff
+PASS exact post-transition DWM bounds
+PASS precise acknowledge hit at 200%
+PASS inbound reorder cannot acknowledge a different result
+PASS acknowledge exactly one result
+PASS resets after drag
+PASS passthrough removes backdrop window
+PASS isolated display with zero window errors
+Checks=102 failures=0
+PASS empty day: no unnecessary minute refresh
+PASS empty day: date rolls over on March 1 after leap day
+PASS task clock: refresh once per minute
+PASS empty library is clean
+PASS save all types atomically
+PASS reopen library
+PASS keep emoji, spaces, indentation and line breaks
+PASS search titles, tags and body
+PASS reject duplicate names
+PASS rename tag carries references
+PASS removing tag keeps prompts
+PASS desktop sticky restoration
+PASS leap day, one-off and recurring calendar
+PASS time field validation
+PASS reminder emitted once even after restart
+PASS independent daily completion
+PASS next day reminders reset
+PASS completed task stays silent
+PASS stale reminders do not replay
+PASS invalid update rolled back
+PASS backup recovery
+PASS retain damaged copy
+PASS never overwrite an unreadable library
+PASS paused focus ignores the old deadline
+PASS pause can be persisted
+PASS restore paused focus with identical remaining time
+PASS resume and finish once
+PASS stop clears a paused break
+PASS overdue remains visible for the day without replaying a stale notification
+PASS 524288 UTF-16 units round-trip including a surrogate pair
+PASS view settings isolated from text
+PASS seed overlapping reminders
+PASS group contains just tasks already due
+PASS unrelated item does not consume a group
+PASS deleted task drops out of the queued group
+PASS use latest title for queued reminder
+PASS rescheduled task does not reuse prior reminder
+Checks=37 failures=0
+PASS five-minute focus has its own identity
+PASS five-minute focus completes as focus
+PASS a waiting chat cannot hide timer completion
+PASS pinned card shows an inline completion notice
+PASS persist long focus
+PASS restore a running timer longer than one hour
+PASS save paused focus
+PASS restore paused long focus
+PASS old break remembers original focus preference
+PASS legacy five-minute progress
+PASS start Focus 1
+PASS pause Focus 1
+PASS halfway Focus 1
+PASS reload Focus 1
+PASS finish once Focus 1
+PASS finish notice expires Focus 1
+PASS start Break 1
+PASS pause Break 1
+PASS halfway Break 1
+PASS reload Break 1
+PASS finish once Break 1
+PASS finish notice expires Break 1
+PASS start LongBreak 1
+PASS pause LongBreak 1
+PASS halfway LongBreak 1
+PASS reload LongBreak 1
+PASS finish once LongBreak 1
+PASS finish notice expires LongBreak 1
+PASS start Focus 2
+PASS pause Focus 2
+PASS halfway Focus 2
+PASS reload Focus 2
+PASS finish once Focus 2
+PASS finish notice expires Focus 2
+PASS start Break 2
+PASS pause Break 2
+PASS halfway Break 2
+PASS reload Break 2
+PASS finish once Break 2
+PASS finish notice expires Break 2
+PASS start LongBreak 2
+PASS pause LongBreak 2
+PASS halfway LongBreak 2
+PASS reload LongBreak 2
+PASS finish once LongBreak 2
+PASS finish notice expires LongBreak 2
+PASS start Focus 3
+PASS pause Focus 3
+PASS halfway Focus 3
+PASS reload Focus 3
+PASS finish once Focus 3
+PASS finish notice expires Focus 3
+PASS start Break 3
+PASS pause Break 3
+PASS halfway Break 3
+PASS reload Break 3
+PASS finish once Break 3
+PASS finish notice expires Break 3
+PASS start LongBreak 3
+PASS pause LongBreak 3
+PASS halfway LongBreak 3
+PASS reload LongBreak 3
+PASS finish once LongBreak 3
+PASS finish notice expires LongBreak 3
+PASS start Focus 4
+PASS pause Focus 4
+PASS halfway Focus 4
+PASS reload Focus 4
+PASS finish once Focus 4
+PASS finish notice expires Focus 4
+PASS start Break 4
+PASS pause Break 4
+PASS halfway Break 4
+PASS reload Break 4
+PASS finish once Break 4
+PASS finish notice expires Break 4
+PASS start LongBreak 4
+PASS pause LongBreak 4
+PASS halfway LongBreak 4
+PASS reload LongBreak 4
+PASS finish once LongBreak 4
+PASS finish notice expires LongBreak 4
+PASS start Focus 5
+PASS pause Focus 5
+PASS halfway Focus 5
+PASS reload Focus 5
+PASS finish once Focus 5
+PASS finish notice expires Focus 5
+PASS start Break 5
+PASS pause Break 5
+PASS halfway Break 5
+PASS reload Break 5
+PASS finish once Break 5
+PASS finish notice expires Break 5
+PASS start LongBreak 5
+PASS pause LongBreak 5
+PASS halfway LongBreak 5
+PASS reload LongBreak 5
+PASS finish once LongBreak 5
+PASS finish notice expires LongBreak 5
+PASS start Focus 6
+PASS pause Focus 6
+PASS halfway Focus 6
+PASS reload Focus 6
+PASS finish once Focus 6
+PASS finish notice expires Focus 6
+PASS start Break 6
+PASS pause Break 6
+PASS halfway Break 6
+PASS reload Break 6
+PASS finish once Break 6
+PASS finish notice expires Break 6
+PASS start LongBreak 6
+PASS pause LongBreak 6
+PASS halfway LongBreak 6
+PASS reload LongBreak 6
+PASS finish once LongBreak 6
+PASS finish notice expires LongBreak 6
+PASS start Focus 7
+PASS pause Focus 7
+PASS halfway Focus 7
+PASS reload Focus 7
+PASS finish once Focus 7
+PASS finish notice expires Focus 7
+PASS start Break 7
+PASS pause Break 7
+PASS halfway Break 7
+PASS reload Break 7
+PASS finish once Break 7
+PASS finish notice expires Break 7
+PASS start LongBreak 7
+PASS pause LongBreak 7
+PASS halfway LongBreak 7
+PASS reload LongBreak 7
+PASS finish once LongBreak 7
+PASS finish notice expires LongBreak 7
+PASS start Focus 25
+PASS pause Focus 25
+PASS halfway Focus 25
+PASS reload Focus 25
+PASS finish once Focus 25
+PASS finish notice expires Focus 25
+PASS start Break 25
+PASS pause Break 25
+PASS halfway Break 25
+PASS reload Break 25
+PASS finish once Break 25
+PASS finish notice expires Break 25
+PASS start LongBreak 25
+PASS pause LongBreak 25
+PASS halfway LongBreak 25
+PASS reload LongBreak 25
+PASS finish once LongBreak 25
+PASS finish notice expires LongBreak 25
+PASS start Focus 45
+PASS pause Focus 45
+PASS halfway Focus 45
+PASS reload Focus 45
+PASS finish once Focus 45
+PASS finish notice expires Focus 45
+PASS start Break 45
+PASS pause Break 45
+PASS halfway Break 45
+PASS reload Break 45
+PASS finish once Break 45
+PASS finish notice expires Break 45
+PASS start LongBreak 45
+PASS pause LongBreak 45
+PASS halfway LongBreak 45
+PASS reload LongBreak 45
+PASS finish once LongBreak 45
+PASS finish notice expires LongBreak 45
+PASS start Focus 50
+PASS pause Focus 50
+PASS halfway Focus 50
+PASS reload Focus 50
+PASS finish once Focus 50
+PASS finish notice expires Focus 50
+PASS start Break 50
+PASS pause Break 50
+PASS halfway Break 50
+PASS reload Break 50
+PASS finish once Break 50
+PASS finish notice expires Break 50
+PASS start LongBreak 50
+PASS pause LongBreak 50
+PASS halfway LongBreak 50
+PASS reload LongBreak 50
+PASS finish once LongBreak 50
+PASS finish notice expires LongBreak 50
+PASS start Focus 60
+PASS pause Focus 60
+PASS halfway Focus 60
+PASS reload Focus 60
+PASS finish once Focus 60
+PASS finish notice expires Focus 60
+PASS start Break 60
+PASS pause Break 60
+PASS halfway Break 60
+PASS reload Break 60
+PASS finish once Break 60
+PASS finish notice expires Break 60
+PASS start LongBreak 60
+PASS pause LongBreak 60
+PASS halfway LongBreak 60
+PASS reload LongBreak 60
+PASS finish once LongBreak 60
+PASS finish notice expires LongBreak 60
+PASS start Focus 90
+PASS pause Focus 90
+PASS halfway Focus 90
+PASS reload Focus 90
+PASS finish once Focus 90
+PASS finish notice expires Focus 90
+PASS start Break 90
+PASS pause Break 90
+PASS halfway Break 90
+PASS reload Break 90
+PASS finish once Break 90
+PASS finish notice expires Break 90
+PASS start LongBreak 90
+PASS pause LongBreak 90
+PASS halfway LongBreak 90
+PASS reload LongBreak 90
+PASS finish once LongBreak 90
+PASS finish notice expires LongBreak 90
+PASS start Focus 180
+PASS pause Focus 180
+PASS halfway Focus 180
+PASS reload Focus 180
+PASS finish once Focus 180
+PASS finish notice expires Focus 180
+PASS start Break 180
+PASS pause Break 180
+PASS halfway Break 180
+PASS reload Break 180
+PASS finish once Break 180
+PASS finish notice expires Break 180
+PASS start LongBreak 180
+PASS pause LongBreak 180
+PASS halfway LongBreak 180
+PASS reload LongBreak 180
+PASS finish once LongBreak 180
+PASS finish notice expires LongBreak 180
+PASS three-digit minutes
+PASS save new defaults during a running timer
+PASS new defaults keep the current duration unchanged
+PASS stop leaves both defaults intact
+PASS safe fallback -1
+PASS reject invalid start -1
+PASS safe fallback 0
+PASS reject invalid start 0
+PASS safe fallback 181
+PASS reject invalid start 181
+PASS safe fallback 2147483647
+PASS reject invalid start 2147483647
+PASS reject impossible deadline
+PASS deadline takes precedence over paused remainder
+PASS paused break cannot exceed its own duration
+PASS Chinese full-width digits
+PASS inclusive minute limits
+PASS reject input []
+PASS reject input [ ]
+PASS reject input [0]
+PASS reject input [-1]
+PASS reject input [+2]
+PASS reject input [1.5]
+PASS reject input [2e1]
+PASS reject input [30分钟]
+PASS reject input [181]
+PASS reject input [１8２]
+PASS reject input [999999999999999]
+PASS reject input [1 2]
+PASS starting focus cannot dismiss a task
+PASS stopping focus cannot dismiss a task
+PASS finish takes priority
+PASS interrupted task returns after timer completion
+PASS deferred alert expires once
+PASS write original preferences
+PASS write a second preference revision
+PASS recover previous preferences after corruption
+PASS recovery never revives a timer or enables private titles
+PASS preserve corrupt prefs and known good backup
+PASS no temporary settings left by a failed replace
+PASS failed write is visible to the settings window
+PASS failed flag cleared and never persisted
+Checks=286 failures=0
+Cycle checks=442 failures=0
+PASS typing cadence for 60, 120 and 144 Hz
+PASS reading pauses, balanced and battery limits
+PASS same-hand runs interleave with alternating keystrokes
+PASS rest, restart and pickup
+Arm near: length drift 0.000066, peak finger travel 1.034 / 240 Hz
+PASS continuous fingertip, rigid forearm
+Arm far: length drift 0.000076, peak finger travel 0.872 / 240 Hz
+PASS continuous fingertip, rigid forearm
+Loop mismatch: 0
+PASS identical pixels at the 7.4 s loop boundary
+Side 1. 445 samples at 3x. Near Y 499..506, far Y 493..498, gap 15. Peak delta 518. Max disconnected 0.
+Computer changes 0, missing 0 first -1, margin 49, moving samples 401. Boot motion 9/6 and tail 10.
+PASS fixed computer base, display and paw print
+PASS ears, two fingertips, two boots and tail stay in frame
+PASS connected silhouette through every pose
+PASS two moving hands, distinct landing rows
+PASS bounded hand region changes through the cycle
+PASS independent lower legs and tail
+Loop mismatch: 0
+PASS identical pixels at the 7.4 s loop boundary
+Side -1. 445 samples at 3x. Near Y 499..506, far Y 493..498, gap 15. Peak delta 518. Max disconnected 0.
+Computer changes 0, missing 0 first -1, margin 49, moving samples 401. Boot motion 9/6 and tail 10.
+PASS fixed computer base, display and paw print
+PASS ears, two fingertips, two boots and tail stay in frame
+PASS connected silhouette through every pose
+PASS two moving hands, distinct landing rows
+PASS bounded hand region changes through the cycle
+PASS independent lower legs and tail
+lapNearArm 124x77 stored {Width=124, Height=77}
+lapNearHand 108x58 stored {Width=108, Height=58}
+lapNearTip 58x47 stored {Width=58, Height=47}
+lapFarArm 59x74 stored {Width=59, Height=74}
+lapFarHand 69x56 stored {Width=69, Height=56}
+lapFarTip 54x45 stored {Width=54, Height=45}
+lapNearLeg 153x238 stored {Width=153, Height=238}
+lapFarLeg 212x271 stored {Width=212, Height=271}
+lapNearBoot 131x191 stored {Width=131, Height=191}
+lapFarBoot 172x182 stored {Width=172, Height=182}
+lapTail 306x262 stored {Width=306, Height=262}
+lapScreen 225x173 stored {Width=225, Height=173}
+Work at 200% DPI, size 120, native 246x286, 222 frames, mean render 0.71 ms (includes one PNG capture).
+Work at 200% DPI, size 380, native 777x906, 222 frames, mean render 4.85 ms (includes one PNG capture).
+Checks=20 failures=0
+Wait size=120 dpi=200% layer=246x286 samples=169 border=21 min_contact_alpha=252 floor=264-264 changed=168 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+PASS 16 distinct gazes with the head fixed, Wait and Think agree
+PASS lid closes while the head is fixed
+Nap size=120 dpi=200% layer=246x286 samples=139 border=21 min_contact_alpha=253 floor=264-264 changed=138 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+Wait size=221 dpi=200% layer=452x527 samples=169 border=39 min_contact_alpha=252 floor=487-487 changed=168 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+PASS 16 distinct gazes with the head fixed, Wait and Think agree
+PASS lid closes while the head is fixed
+Nap size=221 dpi=200% layer=452x527 samples=139 border=40 min_contact_alpha=252 floor=486-486 changed=138 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+Wait size=380 dpi=200% layer=777x906 samples=169 border=68 min_contact_alpha=252 floor=837-837 changed=168 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+PASS 16 distinct gazes with the head fixed, Wait and Think agree
+PASS lid closes while the head is fixed
+Nap size=380 dpi=200% layer=777x906 samples=139 border=69 min_contact_alpha=252 floor=836-836 changed=138 invalid=0
+PASS transparent margins, nonempty frame
+PASS steady floor during movement
+PASS four contact regions remain filled
+PASS cycle returns to identical pixels
+PASS real movement between sampled frames
+PASS valid premultiplied alpha
+Checks=42 failures=0
+Checks=92 failures=0
+PASS five conversations expand without a pager
+PASS former arrow area belongs to the first conversation
+PASS separate acknowledgement remains available
+PASS step still shown when both counters are nonzero
+PASS caption retains live status and both counts
+PASS one distinct recent chat follows live rows
+PASS thumb spans the exact range
+PASS a one-row work area still allows navigation
+PASS equivalent publications do not redraw
+PASS step-only update
+PASS new completion in the same conversation
+PASS counter-only update
+PASS approval change
+PASS title-only update
+PASS history-only update
+PASS display fit 3840x2080 at 1
+PASS display fit 3840x2080 at 1.25
+PASS display fit 3840x2080 at 1.5
+PASS display fit 3840x2080 at 1.75
+PASS display fit 3840x2080 at 2
+PASS display fit 3840x2080 at 2.5
+PASS display fit 3840x2080 at 3
+PASS display fit 1920x1040 at 1
+PASS display fit 1920x1040 at 1.25
+PASS display fit 1920x1040 at 1.5
+PASS display fit 1920x1040 at 1.75
+PASS display fit 1920x1040 at 2
+PASS display fit 1920x1040 at 2.5
+PASS display fit 1920x1040 at 3
+PASS display fit 800x560 at 1
+PASS display fit 800x560 at 1.25
+PASS display fit 800x560 at 1.5
+PASS display fit 800x560 at 1.75
+PASS display fit 800x560 at 2
+PASS display fit 800x560 at 2.5
+PASS display fit 800x560 at 3
+PASS display fit 1366x728 at 1
+PASS display fit 1366x728 at 1.25
+PASS display fit 1366x728 at 1.5
+PASS display fit 1366x728 at 1.75
+PASS display fit 1366x728 at 2
+PASS display fit 1366x728 at 2.5
+PASS display fit 1366x728 at 3
+PASS display fit 1080x3840 at 1
+PASS display fit 1080x3840 at 1.25
+PASS display fit 1080x3840 at 1.5
+PASS display fit 1080x3840 at 1.75
+PASS display fit 1080x3840 at 2
+PASS display fit 1080x3840 at 2.5
+PASS display fit 1080x3840 at 3
+PASS display fit 7680x8640 at 1
+PASS display fit 7680x8640 at 1.25
+PASS display fit 7680x8640 at 1.5
+PASS display fit 7680x8640 at 1.75
+PASS display fit 7680x8640 at 2
+PASS display fit 7680x8640 at 2.5
+PASS display fit 7680x8640 at 3
+PASS all five in the actual 200% layered window
+PASS last card remains clickable
+PASS gap never opens a chat
+PASS shared background covers the second and final rows
+PASS gaps and rounded corners are excluded
+PASS wheel on a short list is harmless
+PASS long list fits 16 rows at 3840 by 2080, 200%
+PASS bounded layered bitmap and native surfaces
+PASS extended backdrop excludes gap before last row
+PASS high-resolution wheel deltas accumulate
+PASS ordinary wheel steps advance rows
+PASS wheel cannot wrap above first
+PASS last conversation reachable without wrap
+PASS does not wrap below last
+PASS drag starts on the thumb
+PASS drag from last to first without a click target
+PASS click rail jumps to end
+PASS new arrivals preserve the scrolled reading position
+PASS list shrink removes scrollbar and clamps position
+PASS automatic result shows only live or unread entries
+PASS manual view adds the distinct recent entry
+PASS index above 100 can be reached
+PASS all samples are offscreen and error-free
+Checks=80 failures=0
+PASS write to updated card pixels rename 14.2 ms
+PASS write to updated card pixels edit 21.6 ms
+PASS write to updated card pixels command 26.8 ms
+PASS write to updated card pixels thinking 27.7 ms
+PASS write to updated card pixels search 29.9 ms
+PASS write to updated card pixels waiting 58.8 ms
+PASS write to updated card pixels answer 27.7 ms
+PASS write to updated card pixels done 33.4 ms
+Card refresh checks=8 failures=0
+PASS visible bounds @1
+PASS WM click changes tab @1
+PASS WM click hits theme @1
+PASS WM drag to upper limit @1
+PASS negative coordinate release @1
+PASS WM action carousel @1
+PASS button callback @1
+PASS custom timing hit area @1
+PASS clean close @1
+PASS visible bounds @1.25
+PASS WM click changes tab @1.25
+PASS WM click hits theme @1.25
+PASS WM drag to upper limit @1.25
+PASS negative coordinate release @1.25
+PASS WM action carousel @1.25
+PASS button callback @1.25
+PASS custom timing hit area @1.25
+PASS clean close @1.25
+PASS visible bounds @1.5
+PASS WM click changes tab @1.5
+PASS WM click hits theme @1.5
+PASS WM drag to upper limit @1.5
+PASS negative coordinate release @1.5
+PASS WM action carousel @1.5
+PASS button callback @1.5
+PASS custom timing hit area @1.5
+PASS clean close @1.5
+PASS visible bounds @1.75
+PASS WM click changes tab @1.75
+PASS WM click hits theme @1.75
+PASS WM drag to upper limit @1.75
+PASS negative coordinate release @1.75
+PASS WM action carousel @1.75
+PASS button callback @1.75
+PASS custom timing hit area @1.75
+PASS clean close @1.75
+PASS visible bounds @2
+PASS WM click changes tab @2
+PASS WM click hits theme @2
+PASS WM drag to upper limit @2
+PASS negative coordinate release @2
+PASS WM action carousel @2
+PASS button callback @2
+PASS custom timing hit area @2
+PASS clean close @2
+PASS visible bounds @2.5
+PASS WM click changes tab @2.5
+PASS WM click hits theme @2.5
+PASS WM drag to upper limit @2.5
+PASS negative coordinate release @2.5
+PASS WM action carousel @2.5
+PASS button callback @2.5
+PASS custom timing hit area @2.5
+PASS clean close @2.5
+PASS visible bounds @3
+PASS WM click changes tab @3
+PASS WM click hits theme @3
+PASS WM drag to upper limit @3
+PASS negative coordinate release @3
+PASS WM action carousel @3
+PASS button callback @3
+PASS custom timing hit area @3
+PASS clean close @3
+Checks=63 failures=0 callbacks=42
+PASS quiet at rest
+PASS native preferences sheet
+PASS settings isolated
+PASS settings never activate
+PASS leaving alone retains settings
+PASS two new conversation destinations
+PASS new results expand by default
+PASS disable arrival expansion
+PASS pointer only
+PASS disable gaze
+PASS window + pointer
+PASS enable titles
+PASS opt in first-line preview
+PASS private mode cuts off preview
+PASS opt-in progress
+PASS on demand
+PASS alert-only default restored
+PASS disable auto-open
+PASS dark theme
+PASS mist theme
+PASS topmost off
+PASS topmost on
+PASS dim persistent
+PASS slider minimum outside track
+PASS slider maximum outside track
+PASS slider midpoint
+PASS balanced
+PASS power saver without native blur
+PASS smooth cap
+PASS custom timer in companion settings
+PASS focus 50
+PASS pause through settings
+PASS resume through settings
+PASS focus 45
+PASS break replaces focus
+PASS timer off
+PASS water reminders
+PASS standing every 30
+PASS standing disabled
+PASS standing every 60
+PASS standing every 45
+PASS free movement
+PASS disable sleep
+PASS snack
+PASS tea
+PASS direction preview
+PASS walk gesture
+PASS all sixteen actions and wrap
+PASS close button
+PASS return to real activity
+PASS tray peek is temporary
+PASS mouse pass-through
+PASS restore from tray menu
+PASS hidden
+PASS show via tray menu
+PASS show again
+PASS wheel shrink
+PASS wheel enlarge
+PASS head click peeks and pats without pinning
+PASS double click walks without pinning
+PASS drag release momentum
+PASS settles on screen
+PASS outside click closes
+PASS escape closes
+PASS release on different button cancelled
+PASS fullscreen suspends and dismisses settings
+PASS fullscreen resume
+PASS maximized foreground also hides pinned conversations
+PASS automatic timer advances unobtrusively
+PASS pinned state survives a temporary full-screen app
+PASS tray can open settings even with a maximized browser
+PASS explicit settings stay accessible during avoidance
+PASS no failures
+Checks=73 failures=0
+PASS maximized with invisible border
+PASS a browser filling the work area hides the pet
+PASS borderless fullscreen on negative monitor
+PASS a snapped window does not hide the pet
+PASS starts in requested native band
+PASS isolated stack change only
+PASS fixture never takes focus
+PASS reproduce enabled preference with missing native style
+Pet first check after demotion 6.5 ms
+PASS recovers during normal use
+PASS position and size preserved
+PASS pinned panel starts above normal windows
+PASS isolated stack change only
+PASS fixture never takes focus
+PASS recover pinned panel without closing
+PASS no forced promotion while disabled
+PASS isolated stack change only
+PASS fixture never takes focus
+PASS honor opt-out even after stray promotion
+PASS isolated stack change only
+PASS fixture never takes focus
+PASS repair preserves click-through
+PASS settings visible in topmost tier
+PASS isolated stack change only
+PASS fixture never takes focus
+PASS settings remains usable
+PASS never unhide a suspended pet
+PASS correct after hide and restore
+PASS no render faults
+Checks=28 failures=0
+PASS isolated pre-existing library
+PASS no tools at startup
+PASS sticky restored
+PASS pinned note in test bounds
+PASS today card present without opening workspace
+PASS today never takes keyboard focus
+PASS one right click directly reaches saved prompts
+PASS native tool stays within isolated display
+Transient DWM material accepted=True
+PASS gear enters settings with no overlapping workspace
+PASS pet frames continue while WPF operates
+PASS one tray click directly reopens prompt library
+PASS draft recognized
+PASS draft suspended without discard
+PASS note hidden while paused
+PASS daily card hidden while suspended
+PASS draft restored with content
+PASS pinned note restored
+PASS seed a due task
+PASS scheduled reminder visible despite preexisting Codex alert
+PASS no repeated reminder
+PASS click reminder to view daily tasks
+PASS unpin closes the desktop note
+PASS pin state saved
+PASS twelve reopen and close cycles with live pet
+PASS widget synchronizes when a live task appears
+PASS start existing focus clock from the desktop
+PASS desktop receives real focus state
+PASS pause reaches host
+PASS resume from compact view
+PASS clock stops in both views
+PASS desktop checkbox persisted
+PASS prompt entry opens from desktop
+PASS plus opens task editor directly
+PASS hide widget
+PASS restore widget
+PASS custom dialog offscreen
+PASS five-minute focus from editor
+PASS no accidental replacement of paused timer
+PASS new defaults never retime a paused session
+PASS one click custom break preserves focus
+PASS both durations and active session stored
+PASS seed simultaneous reminder
+PASS a simultaneous task remains pending
+PASS deliver task once after timer notice
+PASS unrelated task edit on Today preserves deferred reminder
+PASS task completed through the workspace
+PASS completed task is not replayed after an interruption
+PASS auto plan crosses the UI thread intact
+PASS short break and no stale double start
+PASS auto break updates today
+PASS skip short break from today
+PASS second phase earns a long break
+PASS host restores active long break from storage
+PASS skip long break from settings
+PASS stop clears running group, keeps auto choice
+PASS direct long break from today does not credit a focus
+PASS running plan can only be edited for later
+PASS disabling automatic mode preserves the active phase
+PASS settings signal a locked preference file without replacing a task
+PASS failed retry keeps persistent settings warning
+PASS successful save removes warning without reopening settings
+PASS no rendering faults
+PASS application exit offers cancel with a draft
+PASS cancel application exit restores editing
+PASS pin can be removed without deleting the note
+PASS save a pending edit before application exit
+Checks=66 failures=0
+PASS isolated live tool window
+PASS right click target starts at clean prompt library
+PASS create tag
+PASS current tag and extra tag
+PASS copy the exact saved body without opening editor
+PASS editing is separate from copy and cancellable
+PASS favorite filter
+PASS search by tag and body
+PASS Enter copies first filtered match
+PASS no stale copy target when filter is empty
+PASS Enter with no match never copies stale text
+PASS rename tag
+PASS remove only the selected tag
+PASS explicit clipboard import opens draft
+PASS guard unsaved edits
+PASS persist edited prompt
+PASS desktop pin persisted
+PASS copy desktop note
+PASS unpin keeps note
+PASS edit and restore note
+PASS invalid time stays editable
+PASS calendar makes a one-off
+PASS tasks default to daily
+PASS complete by single click
+PASS daily reset and one-off cutoff
+PASS cancel series deletion
+PASS calendar and daily tasks share date
+PASS direct ChatGPT command
+PASS all saved changes reported
+PASS isolated live tool window
+PASS live Windows bottom-right / left / content hit tests 17 10 1
+PASS wide layout reflows into three columns
+PASS isolated live tool window
+PASS saved size survives a fresh application window
+PASS minimum size enforced
+PASS small layout required fields validate
+PASS hide desktop tasks from sidebar
+PASS restore desktop tasks from sidebar
+PASS desktop new task always chooses today
+PASS quick add defaults to a one-off
+PASS desktop shortcuts protect a draft
+PASS decline navigation without losing text
+PASS one-click main Codex shortcut
+PASS fixture with 1,200 entries
+PASS isolated live tool window
+Warm layout with 1,200 entries and avatar decode 189 ms
+PASS defer rows outside first batch
+After scroll realized=36 at 509 of 1436 (viewport 418)
+PASS continue on scroll
+PASS a second end-scroll appends just one more batch
+Filter and layout 42 ms
+PASS full query received
+PASS search beyond loaded rows and preview text
+PASS 150k character body, CRLF and trailing whitespace copied without truncation
+PASS no stale copy after filter change
+PASS settings from draft after explicit discard
+PASS isolated live tool window
+PASS eight complete cards within default window
+PASS tag-exact lookup plus body term
+PASS tag-exact lookup rejects ambiguous prefix
+PASS quick local time
+PASS clear reminder
+PASS desktop widget has its own pin and stays outside the real desktop in tests
+PASS today title opens today
+PASS plus directly enters task editor
+PASS task text directly edits
+PASS check from desktop
+PASS uncheck from desktop
+PASS prompt library directly from desktop widget
+PASS Codex one click from desktop
+PASS ChatGPT one click from desktop
+PASS custom timer visible with no expansion
+PASS one click focus starts default interval
+PASS long focus direct choice
+PASS break direct choice
+PASS long break direct choice
+PASS custom timer entry in duration menu
+PASS open editor explicitly
+PASS minute value cannot trigger another action 1
+PASS minute value cannot trigger another action 2
+PASS minute value cannot trigger another action 3
+PASS minute value cannot trigger another action 4
+PASS minute value cannot trigger another action 5
+PASS minute value cannot trigger another action 6
+PASS minute value cannot trigger another action 7
+PASS minute value cannot trigger another action 180
+PASS break quick choice uses saved length
+PASS countdown from actual deadline
+PASS pause command
+PASS collapsed view keeps paused countdown
+PASS resume in folded state
+PASS three digits while folded
+PASS adjust next phase while paused
+PASS long break at maximum plan size
+PASS skip break from widget
+PASS cannot skip a focus
+PASS stop without going to settings
+PASS independent pin toggle
+PASS close has a durable setting
+PASS optional workspace pin
+PASS settings shortcut
+PASS edit from pinned note
+PASS dismiss from pinned note
+PASS isolated live tool window
+PASS eight complete cards within default window
+PASS tag-exact lookup plus body term
+PASS tag-exact lookup rejects ambiguous prefix
+PASS quick local time
+PASS clear reminder
+PASS desktop widget has its own pin and stays outside the real desktop in tests
+PASS today title opens today
+PASS plus directly enters task editor
+PASS task text directly edits
+PASS check from desktop
+PASS uncheck from desktop
+PASS prompt library directly from desktop widget
+PASS Codex one click from desktop
+PASS ChatGPT one click from desktop
+PASS custom timer visible with no expansion
+PASS one click focus starts default interval
+PASS long focus direct choice
+PASS break direct choice
+PASS long break direct choice
+PASS custom timer entry in duration menu
+PASS open editor explicitly
+PASS minute value cannot trigger another action 1
+PASS minute value cannot trigger another action 2
+PASS minute value cannot trigger another action 3
+PASS minute value cannot trigger another action 4
+PASS minute value cannot trigger another action 5
+PASS minute value cannot trigger another action 6
+PASS minute value cannot trigger another action 7
+PASS minute value cannot trigger another action 180
+PASS break quick choice uses saved length
+PASS countdown from actual deadline
+PASS pause command
+PASS collapsed view keeps paused countdown
+PASS resume in folded state
+PASS three digits while folded
+PASS adjust next phase while paused
+PASS long break at maximum plan size
+PASS skip break from widget
+PASS cannot skip a focus
+PASS stop without going to settings
+PASS independent pin toggle
+PASS close has a durable setting
+PASS optional workspace pin
+PASS settings shortcut
+PASS edit from pinned note
+PASS dismiss from pinned note
+Checks=147 failures=0 (isolated clipboard and URL receivers)
+PASS legacy prefs migrate
+PASS isolated
+PASS single click is unpinned
+PASS diagonal approach, two gaps, near miss and return never dismiss or pin
+Onset 76.6 ms, interactive 189.8 ms, distant leave 139.0 ms, invisible by 283.5 ms.
+PASS hover triggers within 150ms
+PASS controls respond quickly
+PASS far departure starts close promptly
+PASS no permanent panel or invisible rectangle
+PASS no rendering faults
+Checks=9 failures=0
+Offscreen layered-window render, main screen 144 Hz, target 144 Hz, DPI x2, pet 145 dp. High precision clock True.
+Measured 8.00s, 1152 intervals, 1152 changes, 143.99 rendered frames/s. Median 6.96 ms p95 8.10 ms p99 9.30 ms, peak 11.48 ms.
+Max neck step 0.118, max eye lead 0.822, CPU 0.419% across 28 logical processors, private 48.4 MiB, errors 0.
+PASS real render path with synthetic cursor, including reversal over nose. Not a physical monitor FPS measurement.
+setup handles 306 GDI 29 USER 15 private 22.3 MiB
+bounds begin handles 307 GDI 29 USER 15 private 22.3 MiB
+bounds end handles 307 GDI 29 USER 15 private 22.7 MiB
+theme begin handles 307 GDI 29 USER 15 private 22.7 MiB
+theme end handles 307 GDI 29 USER 15 private 22.7 MiB
+hide begin handles 307 GDI 29 USER 15 private 22.7 MiB
+hide end handles 307 GDI 29 USER 15 private 22.7 MiB
+resize begin handles 307 GDI 29 USER 15 private 22.7 MiB
+resize end handles 307 GDI 29 USER 15 private 22.7 MiB
+steady begin handles 307 GDI 29 USER 15 private 22.7 MiB
+steady end handles 307 GDI 29 USER 15 private 22.7 MiB
+closed handles 316 GDI 15 USER 7 private 22.8 MiB
+Synthetic status and motion test = True
+Logical processors=28  high-resolution timer=True  DPI scale=2
+Stage warm-up
+PASS initial real window follows fixture
+PASS ordinary work shows only the tiny hint
+PASS test windows isolated from pointer
+Foreground unchanged = True
+PASS both input windows non-activating
+Stage typing
+6.03s  frames=319  refresh=52.92/s  ticks=319  CPU_ms=218.8  core=3.629%  process=0.130%  private=58.4MiB  working=74.6MiB  handles=380  GDI=44  p95=21.95ms
+Stage multi
+PASS 3 live threads / 1 pending / 1 reply
+PASS new result opens without click and stays temporary
+PASS open glass without a toast
+PASS material outside real display
+foreground changed by test = False
+PASS four conversations, no paging / dark theme
+PASS click-through all surfaces
+PASS local reminder cleared
+Stage review
+PASS review mode and restored mouse
+Stage failed
+Consecutive terminal states. Pose=Sad failures=1 replies=1 active=0
+PASS failure / completion / cancellation
+Stage quiet time
+PASS return to idle without a banner
+Stage idle
+5.02s  frames=120  refresh=23.88/s  ticks=120  CPU_ms=125.0  core=2.488%  process=0.089%  private=81.9MiB  working=99.3MiB  handles=404  GDI=50  p95=62.86ms
+Stage walk
+2.16s  frames=130  refresh=60.06/s  ticks=131  CPU_ms=218.8  core=10.106%  process=0.361%  private=83.8MiB  working=101.8MiB  handles=404  GDI=50  p95=17.22ms
+Moving. Pose=West play=True drag=False held=False distance=240.8
+PASS move
+Stage timer
+PASS focus complete inline
+Stage nap
+5.04s  frames=46  refresh=9.13/s  ticks=47  CPU_ms=93.8  core=1.860%  process=0.066%  private=91.7MiB  working=112.5MiB  handles=399  GDI=50  p95=203.98ms
+PASS low power nap
+Stage locked
+3.47s  frames=0  refresh=0.00/s  ticks=4  CPU_ms=0.0  core=0.000%  process=0.000%  private=91.6MiB  working=112.5MiB  handles=398  GDI=50  p95=0.00ms
+PASS session lock stops rendering
+Stage resume
+PASS resume
+PASS preference persistence
+PASS no display / application / event errors
+PASS resources bounded
+Checks=22 failures=0 renders=1303 recoveries=0 panel_errors=0 sprite_errors=0
+PASS 90 neutral premultiplied tiles. Clear corners and readable centers from 90% to 400%
+PASS settings play and launch targets
+PASS pointer motion and pressure drive native redraw
+PASS settings navigation and sub-segments settle
+PASS paused settings targets do not overlap
+PASS long break snapshot uses real current time
+PASS auto break uses an explicit skip control
+PASS energy-saving native press and tab snap
+Native 128x34 single hover draw incl. flush, 240 frames, p50=0.126 ms p95=0.173 ms
+PASS 400 new widths stay within the native cache limit
+PASS offscreen fixture starts in economy mode
+PASS shared glass hierarchy across filters, launch, actions, icons, prompt cards
+PASS ChatGPT label fits narrow sidebar
+PASS eco press snaps without a rendering listener
+PASS eco release resets immediately
+PASS continuous press, move, release and detach
+PASS stationary hover is not redrawn
+PASS leave stops WPF composition
+PASS pin state and tint update together
+PASS unpin returns to quiet
+PASS unload cancels animation
+PASS notes use a single outer rim
+PASS selected calendar date
+PASS daily default on one continuous surface
+PASS one-off/daily reversal settles with no listener
+PASS repeat control returns to daily
+PASS hidden workspace retains no button listeners
+PASS WPF cache bounded
+Theme=ink shared WPF tiles=28 tile bytes=2477656
+PASS today actions and single-rim timer
+PASS default timer highlight
+PASS timer one-click works through the new material
+PASS dialog shows all saved durations and interval
+PASS invalid focus stays editable
+PASS reset draft only
+PASS increment and decrement custom minutes
+PASS stepper respects the duration bounds
+PASS invalid break blocks start
+PASS pasted four digits do not silently truncate
+PASS invalid cycle size cannot be saved
+PASS cycle interval stepper bounded
+PASS auto switch visible
+PASS commit or cancel saveTimer
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startFocus
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startLongBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel closeTimer
+PASS island buttons match live hit regions
+PASS island light detaches
+PASS offscreen fixture starts in economy mode
+PASS shared glass hierarchy across filters, launch, actions, icons, prompt cards
+PASS ChatGPT label fits narrow sidebar
+PASS eco press snaps without a rendering listener
+PASS eco release resets immediately
+PASS continuous press, move, release and detach
+PASS stationary hover is not redrawn
+PASS leave stops WPF composition
+PASS pin state and tint update together
+PASS unpin returns to quiet
+PASS unload cancels animation
+PASS notes use a single outer rim
+PASS selected calendar date
+PASS daily default on one continuous surface
+PASS one-off/daily reversal settles with no listener
+PASS repeat control returns to daily
+PASS hidden workspace retains no button listeners
+PASS WPF cache bounded
+Theme=mist shared WPF tiles=61 tile bytes=4729780
+PASS today actions and single-rim timer
+PASS default timer highlight
+PASS timer one-click works through the new material
+PASS dialog shows all saved durations and interval
+PASS invalid focus stays editable
+PASS reset draft only
+PASS increment and decrement custom minutes
+PASS stepper respects the duration bounds
+PASS invalid break blocks start
+PASS pasted four digits do not silently truncate
+PASS invalid cycle size cannot be saved
+PASS cycle interval stepper bounded
+PASS auto switch visible
+PASS commit or cancel saveTimer
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startFocus
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel startLongBreak
+PASS dialog shows all saved durations and interval
+PASS commit or cancel closeTimer
+PASS island buttons match live hit regions
+PASS island light detaches
+PASS settings film completes at rest
+Button checks=94 failures=0
+WPF rendering tier 2, client animations True
+PASS offscreen workspace, synthetic data
+PASS drag reaches first tab
+PASS bounded selection motion, consecutive frame sampling
+PASS deterministic film completed
+PASS rapid reversal settles
+Liquid draw 2x 50160 pixels, 300 frames, mean 0.641 ms, p50 0.621 ms, p95 0.750 ms, p99 1.053 ms
+PASS only the segmented rail has a drawing buffer
+PASS detaches from composition after motion
+PASS no redraws after settling
+PASS outside drag cancels
+PASS energy-saving static mode
+PASS hidden window releases composition hook
+PASS offscreen workspace, synthetic data
+PASS drag reaches first tab
+PASS bounded selection motion, consecutive frame sampling
+PASS deterministic film completed
+PASS rapid reversal settles
+Liquid draw 2x 50160 pixels, 300 frames, mean 0.782 ms, p50 0.752 ms, p95 1.037 ms, p99 1.271 ms
+PASS only the segmented rail has a drawing buffer
+PASS detaches from composition after motion
+PASS no redraws after settling
+PASS outside drag cancels
+PASS energy-saving static mode
+PASS hidden window releases composition hook
+Checks=22 failures=0

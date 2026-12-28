@@ -1,0 +1,16 @@
+Testing ButtonGallery
+PASS 84 views, 7 widths, both themes, keyboard, custom timer link, reduced motion, all local.
+Testing PreviewTest
+18 animations, 6 preferences views and 20 desk views OK. Both styles OK. Keyboard, buttons and 320px to 1120px layouts OK. External requests 0.
+Testing StyleTest
+Passed 105 media selections 62 assets 8 widths. Zero remote requests.
+Testing TypingTest
+PASS video, four crops, 444 frames, 6 widths, 2 themes, slow playback, seek, transport, keys and reduced motion. Zero network requests.
+Testing LayoutTest
+A mist { visible: 8, ok: true, w: 1272, scrollWidth: 1272 }
+B mist { visible: 7, ok: true, w: 1272, scrollWidth: 1272 }
+C mist { visible: 9, ok: true, w: 1272, scrollWidth: 1272 }
+A ink { visible: 8, ok: true, w: 1272, scrollWidth: 1272 }
+B ink { visible: 7, ok: true, w: 1272, scrollWidth: 1272 }
+C ink { visible: 9, ok: true, w: 1272, scrollWidth: 1272 }
+PASS 3 plans / 2 themes. No external requests. Clipboard receiver isolated.

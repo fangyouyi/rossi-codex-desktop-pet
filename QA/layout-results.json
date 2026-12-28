@@ -1,0 +1,51 @@
+{
+  "shots": [
+    "plan-A-mist.png",
+    "plan-B-mist.png",
+    "plan-C-mist.png",
+    "plan-A-ink.png",
+    "plan-B-ink.png",
+    "plan-C-ink.png"
+  ],
+  "results": [
+    {
+      "visible": 8,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    },
+    {
+      "visible": 7,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    },
+    {
+      "visible": 9,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    },
+    {
+      "visible": 8,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    },
+    {
+      "visible": 7,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    },
+    {
+      "visible": 9,
+      "ok": true,
+      "w": 1272,
+      "scrollWidth": 1272
+    }
+  ],
+  "errors": [],
+  "net": [],
+  "tests": "Three plans, both themes, 320–1440px, filter, exact tag+text, copy through stub, keyboard reading, Pomodoro pause/resume, quick tasks and prompt draft."
+}

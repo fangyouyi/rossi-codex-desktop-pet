@@ -1,0 +1,56 @@
+# Builds and versioned packages are outside source control.
+/build/
+/Delivery/
+*.exe
+*.exe.bak*
+*.pending
+*.tmp
+__pycache__/
+
+# Generated off-screen test fixtures and intermediate frames.
+/QA/Bridge-*/
+/QA/Controls-*/
+/QA/Demo-*/
+/QA/Follow-*/
+/QA/Large-*/
+/QA/Layer-*/
+/QA/Library-*/
+/QA/Personal-*/
+/QA/Resize-*/
+/QA/Sample-*/
+/QA/Travel-*/
+/QA/Window-*/
+/QA/Rebuild*/
+/QA/Buttons/press-*.png
+!/QA/Buttons/press-000.png
+/QA/Liquid/ink-*.png
+/QA/Liquid/mist-*.png
+/QA/Liquid/newtabs.webp
+
+# Local user data should never belong to a source revision.
+desk.json*
+desk-view.json*
+preferences.json*
+errors.txt
+*.jsonl
+*.lnk
+/Art/绘图提示词.md
+*.zip
+*.7z
+*.bak
+*.log
+.env
+.env.*
+/.vs/
+/node_modules/
+
+# Binary preview/QA material is pinned by media.json and distributed separately.
+/Preview/*.webp
+/Preview/*.png
+/QA/**/*.png
+/QA/**/*.webp
+/QA/**/*.webm
+!/QA/Wait/new-0.png
+!/QA/Buttons/chat-inbox.png
+!/QA/Buttons/mist-custom.png
+!/QA/ink-today.png

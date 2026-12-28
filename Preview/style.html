@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>洛茜 · 手势与表情</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f3f2ef;--ink:#292724;--dim:#6c6863;--muted:#837f7a;--line:#33261918;--rule:#ffffffae;--surface:#ffffff65;--high:#fffefde3;--hover:#fff9;--shadow:#50331415;--edge:#fff;--accent:#b73d32;--rail:#e8e6e1;--bottom:#eeeae4;--light:#fffefa;--haze:#fff7;--ease:cubic-bezier(.19,.8,.24,1)}
+:root[data-ink]{color-scheme:dark;--paper:#211f1e;--ink:#f5f3ef;--dim:#c4c0bc;--muted:#b1aca5;--line:#fff2;--rule:#ffffff19;--surface:#ffffff07;--high:#ffffff19;--hover:#ffffff0d;--shadow:#100d0b33;--edge:#ffffff3d;--accent:#ff9b87;--rail:#373432;--bottom:#2b2927;--light:#393635;--haze:#ffffff0b}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI Variable Text","Microsoft YaHei UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;outline-offset:4px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{padding:0;border:0;background:none}
+button:hover,a:hover{color:var(--ink)}
+button:active{transform:scale(.975)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+header,main,footer{width:min(1150px,92vw);margin-inline:auto}
+header,.brand,.tools,.pair,.row,nav,.caption,.glass,.zoom,footer{display:flex;align-items:center}
+header,.row,.caption,footer{justify-content:space-between}
+header{height:85px}
+.brand{gap:13px;font-size:19px;font-weight:700}
+.brand span{font-family:Georgia,serif;font-weight:normal;font-size:19px;font-style:italic;letter-spacing:.03em;margin-left:-5px}
+.brand i{display:block;width:1px;height:17px;background:var(--line);margin-inline:2px}
+.brand small{font-size:14px;color:var(--dim);font-weight:400}
+.brand svg{height:31px;width:31px;stroke-width:1.55}
+.tools{gap:21px;font-size:13px;color:var(--dim)}
+.pair{gap:6px}
+.pair svg{width:15px}
+.round{border:1px solid var(--line);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--surface);transition:background .2s,color .2s}
+.round:hover{background:var(--hover)}
+#sun,:root[data-ink] #moon{display:none}:root[data-ink] #sun{display:block}
+.top{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(32px,4vw,64px);align-items:stretch}
+.studio{background:radial-gradient(ellipse at 53% 30%,var(--light),transparent 80%),linear-gradient(145deg,var(--surface),var(--bottom));border:1px solid var(--rule);box-shadow:inset 0 1px 0 var(--edge),0 14px 48px -16px var(--shadow);border-radius:32px;display:flex;flex-direction:column;position:relative;overflow:hidden;isolation:isolate;min-width:0}
+.studio>.row{padding:24px 26px 0;z-index:2}
+h1,h2,p{margin:0}
+h1{font-size:25px;line-height:1.25;letter-spacing:.02em;font-weight:650}
+h2{font-size:17px;font-weight:650}
+h1 span{font-size:13px;display:inline-block;color:var(--muted);padding-left:10px;font-weight:400}
+nav{gap:8px}
+nav button{flex-shrink:0}
+.stage{height:clamp(387px,50vh,492px);min-height:350px;position:relative;flex:1;display:grid;place-items:center}
+#art{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:none;cursor:zoom-in;width:100%;height:100%;border-radius:6px;outline-offset:-3px}
+#art:active{transform:none}
+#art[aria-pressed=true]{cursor:zoom-out}
+.frame{height:100%;aspect-ratio:6/7;max-width:100%;overflow:hidden;position:relative;transition:transform .48s var(--ease);pointer-events:none;transform-origin:var(--cx,51%) var(--cy,55%)}
+#art[aria-pressed=true] .frame{transform:scale(2.02)}
+#art .frame img{height:100%;width:100%;inset:0;position:absolute;display:block;object-fit:contain}
+#art .frame.strip img{width:400%;max-width:none;transform:translateX(var(--offset,0%));object-fit:fill}
+#art .frame.grid{aspect-ratio:unset;width:92%}
+#art .frame.map img{height:92%;top:4%}
+.stage .zoom{position:absolute;bottom:13px;right:19px;font-size:12px;gap:6px;border-radius:14px;background:var(--haze);backdrop-filter:blur(16px);padding:5px 10px;color:var(--dim);z-index:3}
+.zoom svg{width:15px;height:15px}
+.modeWrap{display:grid;place-items:center;gap:12px;padding:6px 10px 22px;z-index:2}
+.track{display:inline-flex;position:relative;isolation:isolate;border-radius:22px;background:var(--rail);box-shadow:inset 0 1px 3px var(--shadow),0 1px 0 var(--rule);padding:4px}
+.track button{font-size:13px;color:var(--dim);padding:7px 17px;white-space:nowrap}
+.track button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.slider{height:calc(100% - 6px);border:1px solid var(--edge);position:absolute;z-index:-1;left:0;top:3px;box-shadow:inset 1px 1px 2px var(--edge),inset -1px -2px 4px var(--shadow),0 2px 4px var(--shadow);border-radius:23px;background:linear-gradient(155deg,var(--high),var(--surface));transition:transform .32s cubic-bezier(.2,.94,.38,1.07),width .24s var(--ease)}
+:root[data-ink] .slider{background:linear-gradient(150deg,#ffffff29,#ffffff13)}
+#phases{display:flex;position:absolute;bottom:10px;gap:3px;padding:3px;background:var(--high);border-radius:18px;backdrop-filter:blur(17px)}
+#phases button{width:29px;height:28px;border-radius:50%;font-size:13px;color:var(--dim)}
+#phases button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.caption{border-top:1px solid var(--line);min-height:85px;gap:20px;padding:14px 26px;font-size:13px;line-height:1.8;color:var(--dim)}
+.caption p{max-width:33em}.caption a{font-weight:500;white-space:nowrap;color:var(--ink)}
+.side{padding-top:12px;display:flex;flex-direction:column;min-width:0}
+.side>.row{margin:0 4px 17px}
+.counter{font:13px "Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+#catalog{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5px 10px}
+#catalog button{position:relative;display:flex;align-items:center;height:100%;gap:10px;text-align:left;border:1px solid transparent;border-radius:17px;padding:1px 12px 1px 6px;font-size:14px;color:var(--dim);transition:background .16s,color .16s,box-shadow .2s}
+#catalog button:hover{background:var(--hover);color:var(--ink)}
+#catalog button[aria-pressed=true]{box-shadow:inset 0 1px 1px var(--rule),0 3px 8px -2px var(--shadow);border-color:var(--edge);background:var(--high);font-weight:600;color:var(--ink)}
+#catalog button[aria-pressed=true]:after{content:"";position:absolute;right:16px;width:6px;height:6px;background:var(--accent);border-radius:50%}
+.thumb{display:block;width:48px;height:56px;flex-shrink:0;background-size:400% 400%;background-repeat:no-repeat}
+.glass{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(32px,4vw,64px);margin-top:34px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#film{display:block;border-radius:22px;max-width:100%;width:100%;overflow:hidden}
+#film img{display:block;width:100%}
+.copy p{line-height:1.87;color:var(--dim);max-width:30em;margin:10px 0 14px;font-size:13.5px}
+.more{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+footer{padding:22px 0 28px;gap:12px;font-size:12px;color:var(--muted)}
+a:hover{text-decoration:underline}
+@media(max-width:991px){.top,.glass{gap:23px;grid-template-columns:1.1fr 1fr}.thumb{width:42px;height:49px}#catalog{gap:4px 3px}#catalog button{gap:6px;font-size:13px;padding-left:4px}#catalog button[aria-pressed=true]:after{right:11px}.track button{padding:7px 11px}.stage{height:375px}.caption{gap:14px;padding:13px 20px}h1{font-size:21px}.studio>.row{padding:22px 19px 0}.stage .zoom{right:12px}}
+@media(max-width:780px){header,main,footer{width:min(600px,92vw)}header{height:66px}.tools{gap:12px}.brand small,.brand i{display:none}.top,.glass{display:flex;flex-direction:column;gap:14px}.studio{border-radius:26px}.stage{height:clamp(280px,43vh,430px);flex:none;min-height:280px}.track button{font-size:12px;padding:7px 12px}.side>.row{margin-bottom:9px}.caption{min-height:75px}.glass{align-items:stretch;margin-top:24px;padding:20px 0}.copy{padding:4px}.copy p{max-width:none}.thumb{width:48px;height:56px}#catalog button{font-size:14px}.key{display:none}.modeWrap{padding:4px 8px 16px}.stage .zoom{font-size:0;gap:0;width:32px;height:32px;justify-content:center}.caption a{font-size:12px}.round{width:33px;height:33px}footer{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:414px){.brand{font-size:17px;gap:9px}.brand span{font-size:17px}.brand svg{width:25px}.track button{padding:7px 9px}.caption{gap:11px;padding-inline:15px}.thumb{width:39px;height:46px}#catalog button{font-size:13px}#catalog button[aria-pressed=true]:after{right:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+#art .frame.compare {width:94%;height:auto;aspect-ratio:100 / 46;clip-path:inset(1px round 14px);border-radius:15px;background:var(--haze);outline:1px solid var(--rule)}
+#art .frame.compare img {width:200%;height:200%;max-width:none;transform:translate(var(--pair-x),var(--pair-y));object-fit:fill}
+.frame.compare:after {content:"";position:absolute;left:50%;inset-block:0;background:var(--line);width:1px}
+.duo {position:absolute;top:5.5%;width:94%;display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px;pointer-events:none;color:var(--dim)}
+.duo span:last-child {font-weight:600;color:var(--ink)}
+.stage:has(.frame.compare) {min-height:310px;container-type:inline-size}
+#art .frame.compare{width:min(94%,620px)}
+@media (max-width:780px){.stage:has(.frame.compare){min-height:clamp(260px,calc(39.8vw + 115px),380px)}}
+@media (min-width:992px){.stage:has(.frame.compare){min-height:375px}}
+@media(max-width:586px){.duo{top:9%}.stage:has(.frame.compare){min-height:252px;height:clamp(254px,38vh,325px)}}
+@media(max-width:360px){.track button{padding-inline:7px}}
+
+@media(max-width:640px){#home{display:none}}
+</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.2 13 4.3 3.5l8.2 5.7 7.2-.1 8-5.6-.8 9.7 2.5 6.9-7.8 6.5L16 29l-5.6-2.4-7.8-6.5z"/><path d="m9.7 16.8 3 1.5m6.7 0 3-1.5M14.4 22l1.6 1.1 1.6-1.1"/></svg>洛茜<span>Rossi</span><i></i><small>手势与表情</small></div>
+ <div class="tools"><a href="hands.html" id="overview">手势一览</a><a id="home" href="index.html" class="pair">全部预览<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ <button id="theme" class="round" aria-label="切换黑白主题">
+ <svg viewBox="0 0 24 24" id="moon"><path d="M20.2 14.1A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.4 10.5Z"/></svg>
+ <svg viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg></button></div>
+</header>
+<main>
+ <section class="top">
+ <article class="studio" id="studio" aria-label="查看动作">
+  <div class="row"><h1 id="label"></h1>
+   <nav><button id="prev" class="round" aria-label="上一个动作"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="next" class="round" aria-label="下一个动作"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></nav>
+  </div>
+  <div class="stage">
+    <button id="art" aria-label="放大查看动作" aria-pressed="false"><span class="frame"><img id="hero" alt="等回复"></span></button>
+    <button class="zoom" id="magnify" aria-label="切换局部放大"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5M7.8 10.5h5.4M10.5 7.8v5.4"/></svg><span>放大</span></button>
+    <div class="duo" hidden><span>原版</span><span>新版</span></div>
+    <div id="phases" hidden aria-label="选择分帧"></div>
+  </div>
+  <div class="modeWrap"><div class="track" role="group" aria-label="查看方式"><i class="slider"></i></div></div>
+  <div class="caption"><p id="note" role="status"></p><a id="large" target="_blank" rel="noopener" href="wait.webp" class="pair">原尺寸<svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a></div>
+ </article>
+ <aside class="side">
+  <div class="row"><h2>桌面动作</h2><span class="counter"></span></div>
+  <div id="catalog"></div>
+ </aside>
+ </section>
+ <section class="glass">
+   <a id="film" href="../QA/Liquid/tabs.webp"><img src="../QA/Liquid/tabs.webp" alt="墨黑和雾白切换条的同步演示，包含滑动、按压、拖动和快速改选"></a>
+   <div class="copy">
+   <h2>墨黑与雾白</h2>
+   <p>光沿着指针滑动。按住标签左右拖，松手才换页。快速改选时，选块顺着原来的动势折返。静止后，切换条停止重绘。</p>
+   <div class="more"><a class="pair" href="../QA/Liquid/tabs.webp">放大看动效 ↗</a><a class="pair" id="desk" href="desk.html">查看工具窗 ↗</a></div></div>
+ </section>
+</main>
+<footer><span>洛茜 · Windows 增强版 2.5.2</span><span class="key">←　→　翻帧或切换动作　　空格　放大　　Esc　还原</span></footer>
+<script>
+'use strict'
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const list=[
+ ['wait','等你回复','下巴中央连成一条圆弧，两侧脸颊在鬓发下轻轻转折。指尖靠着脸，另一只手托住书。',0,61],
+ ['nap','抱尾巴小憩','手掌收短，指尖贴着尾巴的弧度弯曲。',2,66],
+ ['work','打字','手掌收短，两边都露出白腕带。第 3、4 帧可以看转向后的手势。',1,73],
+ ['check','核对资料','一只手像托书那样扣住纸边，另一只手握在放大镜的柄上。',1,67],
+ ['rest','待机','双手放松垂下。黑色露指手套下，几笔细线勾出并拢的指尖。',0,75],
+ ['look','跟随视线','眼神带动头部转向，手指自然并拢。',1,75],
+ ['east','向右走','迈步时手腕跟着手臂摆动，指尖略微滞后。',2,74],
+ ['west','向左走','两只手跟着步子交替前摆，拇指轻轻收在掌侧。',2,74],
+ ['wave','招手','五指轻轻张开，手腕比前臂稍晚转向。',1,62],
+ ['pat','摸头','洛茜侧头眨眼时，小手放松地垂在裙摆两侧。',1,72],
+ ['jump','开心跳跃','手臂随腾空向外打开，掌心自然收拢。',2,65],
+ ['carry','被拖动','身体随拖动方向轻偏，手腕随手臂倾斜。',3,72],
+ ['tea','喝茶','一手握杯柄，一手扶杯身。杯沿接近嘴边时才轻轻倾斜。',2,69],
+ ['snack','吃点心','一只小手捏着饼干边缘，另一只手垂在身旁。',2,63],
+ ['sad','任务受挫','低头时手也跟着肩膀落下。',2,74],
+ ['done','完成任务','放下资料后起跳，手指从握紧变成放松。',0,67]
+]
+const files={
+ wait:{'窗口':'../QA/Capture/Wait/body-28.png','原画':'../Art/RoundBook/source.png','视线':'../QA/Wait/16-views.png'},
+ nap:{'窗口':'../QA/Capture/Nap/body-42.png','原画':'../Art/NestHands/source.png'},
+ work:{'窗口':'../QA/Capture/Work/body-42.png'},
+ look:{'视线':'../QA/look.png'},
+ check:{'窗口':'../QA/Capture/Check/body-14.png'},
+ rest:{'窗口':'../QA/Capture/Rest/body-0.png'},
+ east:{'窗口':'../QA/Capture/East/body-14.png'},
+ west:{'窗口':'../QA/Capture/West/body-14.png'},
+ wave:{'窗口':'../QA/Capture/Wave/body-7.png'},
+ tea:{'窗口':'../QA/Capture/Tea/body-42.png'},
+ snack:{'窗口':'../QA/Capture/Snack/body-14.png'}
+}
+let chosen=0,mode='对照',phase=0,dark=location.hash.includes('ink'),zoom=false
+let reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const pic=$('#hero'),frame=$('.frame'),wrap=$('#art'),bar=$('.track')
+function paint(){
+ document.documentElement.toggleAttribute('data-ink',dark)
+ $('#overview').href='hands.html'+(dark?'#ink':'')
+ $('#home').href='index.html'+(dark?'#ink':'')
+ $('#desk').href='desk.html'+(dark?'#ink':'')
+ $('#theme').setAttribute('aria-label',dark?'切换到雾白':'切换到墨黑')
+}
+$('#theme').onclick=()=>{dark=!dark;paint()}
+function setZoom(next,px,py){
+ zoom=next
+ frame.style.setProperty('--cx',(px??50)+'%')
+ frame.style.setProperty('--cy',(py??list[chosen][4])+'%')
+ wrap.setAttribute('aria-pressed',String(zoom))
+ wrap.setAttribute('aria-label',zoom?'还原全身':'放大查看动作')
+ $('.duo').style.visibility=zoom?'hidden':'visible'
+ $('.zoom span').textContent=zoom?'还原':'放大'
+}
+function focusAt(e){
+ let r=wrap.getBoundingClientRect()
+ let v=(e.clientY-r.top)*100/r.height,h=(e.clientX-r.left)*100/r.width
+ frame.style.setProperty('--cx',Math.min(89,Math.max(11,h))+'%')
+ frame.style.setProperty('--cy',Math.min(89,Math.max(11,v))+'%')
+}
+wrap.onclick=e=>{setZoom(!zoom);if(zoom&&e.detail>0)focusAt(e)}
+wrap.onpointermove=e=>{if(zoom && e.pointerType==='mouse')focusAt(e)}
+$('#magnify').onclick=()=>setZoom(!zoom)
+function pin(){
+ const act=$('.track [aria-pressed=true]')
+ if(!act)return
+ const el=$('.slider')
+ el.style.width=act.offsetWidth+'px'
+ el.style.transform='translateX('+act.offsetLeft+'px)'
+}
+function pick(value){
+ mode=value
+ let [key,title,note]=list[chosen]
+ setZoom(false)
+ const strip=value==='分帧',pair=value==='对照'
+ const path=value==='动作'?key+'.webp':strip?'../QA/Style/'+key+'.png':pair?'../QA/Compare/'+key+'.png':files[key][value]
+ frame.className='frame'+(pair?' compare':strip?' strip':value==='视线'?' grid':value==='原画'?' map':'')
+ $('.duo').hidden=!pair
+ pic.alt=title+' · '+value
+ if(pic.getAttribute('src')!==path)pic.src=path
+ $('#large').href=path
+ $('#phases').hidden=!(strip||pair)
+ $('#note').textContent=value==='窗口'?'Windows 透明测试窗口截图。':
+   value==='原画'?(key==='wait'?'圆弧下颌的原画。动画沿用先前定稿的手、眉眼和服装。':'抱尾动作的原画。手掌贴在尾巴上，指尖顺着毛流弯曲。'):
+   value==='视线'?'从正上方开始，按顺时针顺序排列。':note
+ $$('.track button').forEach(t=>t.setAttribute('aria-pressed',String(t.textContent===mode)))
+ pin()
+ setFrame(phase)
+}
+function setFrame(n){
+ phase=(n+4)%4
+ frame.style.setProperty('--pair-x',phase%2?'-50%':'0%')
+ frame.style.setProperty('--pair-y',phase>=2?'-50%':'0%')
+ frame.style.setProperty('--offset',(-25*phase)+'%')
+ $$('#phases button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===phase)))
+}
+function choose(n,scroll){
+ chosen=(n+list.length)%list.length
+ const [key,title,note,q]=list[chosen]
+ $('#label').textContent=title
+ $('.counter').textContent=String(chosen+1).padStart(2,'0')+' / 16'
+ $$('#catalog button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)))
+ phase=q
+ const modes=['动作','分帧','对照',...Object.keys(files[key]||{})]
+ $$('.track button').forEach(el=>el.remove())
+ modes.forEach(name=>{
+   let b=document.createElement('button')
+   b.textContent=name;b.onclick=()=>pick(name);bar.appendChild(b)
+ })
+ pick(modes.includes(mode)?mode:(reduced?'分帧':'动作'))
+ if(scroll && window.innerWidth<=780)$('#studio').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})
+}
+for(let i=0;i<4;i++){
+ const el=document.createElement('button');el.textContent=i+1
+ el.onclick=()=>setFrame(i);$('#phases').append(el)
+}
+list.forEach(([key,title,note,phase],i)=>{
+ const b=document.createElement('button'),img=document.createElement('span')
+ img.className='thumb';img.style.backgroundImage='url("../QA/Style/thumbnails.png")'
+ img.style.backgroundPosition=(i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%'
+ b.append(img,document.createTextNode(title));b.onclick=()=>choose(i,true)
+ $('#catalog').appendChild(b)
+})
+$('#prev').onclick=()=>choose(chosen-1)
+$('#next').onclick=()=>choose(chosen+1)
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key==='Escape'){setZoom(false);return}
+ if(e.key===' ' && document.activeElement===document.body){e.preventDefault();setZoom(!zoom)}
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){
+  e.preventDefault()
+  const delta=e.key==='ArrowRight'?1:-1
+  if(mode==='分帧'||mode==='对照')setFrame(phase+delta);else choose(chosen+delta)
+ }
+})
+window.addEventListener('resize',pin)
+const query=new URLSearchParams(location.search)
+if(query.get('play')==='1')mode=reduced?'分帧':'动作'
+paint();choose(Math.max(0,list.findIndex(row=>row[0]===query.get('pose'))));document.fonts.ready.then(pin)
+</script>
+</body></html>

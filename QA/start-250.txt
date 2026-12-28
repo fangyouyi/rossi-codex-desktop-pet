@@ -1,0 +1,20 @@
+Zoom 4.04, initial sprites 1, source MiB 0.30.
+First-use preparation before showing the window, both sides: 91.35 ms.
+Rest facing right. First 16.09 ms. Median 2.45 ms. p95 3.13 ms. Total 33 layers / 10.66 MiB.
+Work facing right. First 2.73 ms. Median 2.27 ms. p95 2.51 ms. Total 33 layers / 10.66 MiB.
+Work facing left. First 2.26 ms. Median 2.24 ms. p95 2.60 ms. Total 33 layers / 10.66 MiB.
+Check facing right. First 7.88 ms. Median 2.41 ms. p95 2.79 ms. Total 39 layers / 11.24 MiB.
+Done facing right. First 2.72 ms. Median 2.38 ms. p95 2.74 ms. Total 39 layers / 11.24 MiB.
+Wait facing right. First 49.83 ms. Median 2.21 ms. p95 2.77 ms. Total 48 layers / 18.94 MiB.
+Nap facing right. First 34.51 ms. Median 2.06 ms. p95 2.38 ms. Total 52 layers / 25.32 MiB.
+Wave facing right. First 8.72 ms. Median 2.64 ms. p95 3.45 ms. Total 55 layers / 26.35 MiB.
+Zoom 1.28, initial sprites 1, source MiB 0.30.
+First-use preparation before showing the window, both sides: 47.35 ms.
+Rest facing right. First 8.79 ms. Median 0.25 ms. p95 0.30 ms. Total 33 layers / 10.66 MiB.
+Work facing right. First 0.41 ms. Median 0.30 ms. p95 0.41 ms. Total 33 layers / 10.66 MiB.
+Work facing left. First 0.28 ms. Median 0.29 ms. p95 0.38 ms. Total 33 layers / 10.66 MiB.
+Check facing right. First 4.27 ms. Median 0.28 ms. p95 0.37 ms. Total 39 layers / 11.24 MiB.
+Done facing right. First 0.28 ms. Median 0.28 ms. p95 0.34 ms. Total 39 layers / 11.24 MiB.
+Wait facing right. First 29.61 ms. Median 0.23 ms. p95 0.28 ms. Total 48 layers / 18.94 MiB.
+Nap facing right. First 22.47 ms. Median 0.20 ms. p95 0.25 ms. Total 52 layers / 25.32 MiB.
+Wave facing right. First 5.81 ms. Median 0.23 ms. p95 0.28 ms. Total 55 layers / 26.35 MiB.

@@ -1,0 +1,9 @@
+RuntimeCheck.cs compiled against each version. Synthetic data only.
+Each sample uses the same 1200-prompt workload, 9 timed toggles and 160 idle session files.
+Expected baseline regressions are recorded as a count. Both runtimes must preserve data and process new events.
+Version 243 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=55.58 max_ms=68.59 | idle seconds=4.41 process_other_io=8800 reads=0 new_event_bytes=0 | reopen_ms=63.0 events=1 | snapshot and polling regressions=2
+Version 250 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=21.63 max_ms=22.38 | idle seconds=4.40 process_other_io=800 reads=0 new_event_bytes=0 | reopen_ms=61.9 events=1 | snapshot and polling regressions=0
+Version 250 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=20.26 max_ms=22.64 | idle seconds=4.40 process_other_io=800 reads=0 new_event_bytes=0 | reopen_ms=61.8 events=1 | snapshot and polling regressions=0
+Version 243 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=50.76 max_ms=66.50 | idle seconds=4.41 process_other_io=8800 reads=0 new_event_bytes=0 | reopen_ms=63.0 events=1 | snapshot and polling regressions=2
+Version 243 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=52.41 max_ms=68.96 | idle seconds=4.41 process_other_io=8800 reads=0 new_event_bytes=0 | reopen_ms=62.4 events=1 | snapshot and polling regressions=2
+Version 250 | 1200 prompts, bytes=3815306, toggle n=9 p50_ms=20.17 max_ms=22.98 | idle seconds=4.40 process_other_io=800 reads=0 new_event_bytes=0 | reopen_ms=61.2 events=1 | snapshot and polling regressions=0
