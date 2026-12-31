@@ -1,7 +1,7 @@
 <div align="center">
   <img src="QA/Wait/new-0.png" width="176" alt="洛茜抱着红色手账">
   <h1>洛茜 · Rossi</h1>
-  <p><strong>桌宠 2.6.4 · 截图与本地识字 · 录屏 1.2.0</strong></p>
+  <p><strong>桌宠 2.7.0 · 截图与本地识字 · 录屏 1.3.0</strong></p>
   <p>A Windows companion for Codex and a standalone MP4 screen recorder.</p>
   <p><a href="https://github.com/fangyouyi/rossi-codex-desktop-pet/releases/latest">最新版本 · Download</a> · <a href="更新指南.md">如何更新</a> · <a href="项目说明.md">桌宠</a> · <a href="Recorder/README.md">录屏</a> · <a href="重新构建.txt">开发与测试</a></p>
 </div>
@@ -14,7 +14,15 @@
 | 只用桌宠和截图 | [Rossi-Windows.zip](https://github.com/fangyouyi/rossi-codex-desktop-pet/releases/latest/download/Rossi-Windows.zip) | 运行 `Rossi.exe` |
 | 只用录屏 | [Rossi-Recorder-Windows.zip](https://github.com/fangyouyi/rossi-codex-desktop-pet/releases/latest/download/Rossi-Recorder-Windows.zip) | 运行 `Rossi.Recorder.exe`，无需桌宠或 Codex |
 
-**更新旧版**　保存草稿和回录，停止录像，从托盘分别退出两个程序。备份 `%LOCALAPPDATA%\RossiCompanion`，把新包完整解压到新文件夹，运行新版后再更换快捷方式。同一 Windows 账户会沿用原资料。[安装脚本更新、备份与回滚步骤](更新指南.md)
+## 桌面图标、开机自启和更新
+
+**首次使用**　将 ZIP 全部解压到固定文件夹，再双击 EXE。首次运行自动创建桌面快捷方式，集成版会创建两个。删除图标后，下次启动不会再添加。
+
+**以后更新**　右键托盘里的洛茜，选「外观 → 启动与更新」，或右键录屏托盘图标选「启动与更新」。点 **检查更新**，确认后程序会自动下载、核对 SHA-256、备份并替换本目录的旧程序。保存工作，从托盘退出已更新的程序，再双击原图标即可。两个程序在同一目录时，检查一次即可。
+
+**开机自启动**　同一窗口可分别勾选桌宠和录屏，默认都关闭。登录后录屏只显示托盘图标，不会开始录制。取消勾选即可关闭自启。
+
+**从桌宠 2.6.4、录屏 1.2.0 或更早版本升级**　旧版没有检查更新按钮。保存草稿和回录、停止录像，分别退出两个程序，备份 `%LOCALAPPDATA%\RossiCompanion`，手动下载上方 ZIP 并解压启动一次。同一 Windows 账户沿用原资料。[更新、备份与回滚步骤](更新指南.md)
 
 ## 录屏不要求 RTX 4060 Ti
 
@@ -96,7 +104,7 @@ python -B .\tools\PackRelease.py --recorder
 
 Download the suite or either standalone ZIP from [Releases](https://github.com/fangyouyi/rossi-codex-desktop-pet/releases). On Windows 11 x64, extract it and run `Rossi.exe` for the pet or `Rossi.Recorder.exe` for recording. Keep both in the same folder for the toolbar shortcut. The interface is in Chinese. Click the pet for conversations, right-click for tools, or Ctrl + right-click for settings. Rossi reads local Codex session logs. Notifications depend on what the desktop client writes to disk.
 
-To update, save drafts and replay clips, stop recording, quit both tray apps, back up `%LOCALAPPDATA%\RossiCompanion`, extract into a new folder and redirect your shortcuts. H.264 supports Windows software encoding. Select **CPU 兼容** below the record button and try 720p at 30 fps if needed. Windows Graphics Capture and media components are required. HEVC encoding still needs hardware support.
+First launch adds desktop shortcuts. Sign-in startup is optional for each app. Open **启动与更新** from the pet’s Appearance tab or the recorder tray menu, choose **检查更新**, confirm, then quit and reopen the updated apps. Older versions require one manual ZIP upgrade. H.264 supports Windows software encoding. Select **CPU 兼容** below the record button and try 720p at 30 fps if needed. Windows Graphics Capture and media components are required. HEVC encoding still needs hardware support.
 
 Press Ctrl + Alt + S, point at a row and press Ctrl + C to copy it. Scroll up to select its panel or window, scroll down to return to a row, or press Tab for window selection. Click to annotate or drag to select an area. Use O to select text locally in Chinese, English or Japanese, Ctrl + T to pin an image, or G to scroll and stitch. Translation is optional and sends only the text you confirm to a service you configure.
 

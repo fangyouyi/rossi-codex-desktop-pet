@@ -74,7 +74,8 @@ namespace Rossi.Recording
             menu.Items.Add("保存回录片段",null,(s,e)=>KeepClip());
             menu.Items.Add("打开保存目录",null,(s,e)=>Dispatch(UiCommand.OpenFolder));
             menu.Items.Add(new Forms.ToolStripSeparator());
-            menu.Items.Add("退出录屏",null,(s,e)=>Exit());
+            var launch=menu.Items.Add("启动与更新",null,(s,e)=>LaunchSettings());
+            var quit=menu.Items.Add("退出录屏",null,(s,e)=>Exit());
             menu.Opening+=(s,e)=>{
                 var a=current;
                 bool live=a!=null && (a.Status==Stage.Recording || a.Status==Stage.Paused);
@@ -85,12 +86,19 @@ namespace Rossi.Recording
                 menu.Items[2].Text=live && a.Status==Stage.Paused?"继续录制":"暂停";
                 menu.Items[3].Visible=live && clip;
                 menu.Items[3].Enabled=clip && !a.Exporting;
-                menu.Items[6].Text=a==null?"退出录屏":clip?"结束回录并退出":"保存并退出录屏";
+                launch.Enabled=a==null && !view.DialogOpen;
+                quit.Text=a==null?"退出录屏":clip?"结束回录并退出":"保存并退出录屏";
             };
             tray=new Forms.NotifyIcon { Icon=normal,Text="洛茜 · 录屏",ContextMenuStrip=menu,Visible=true };
             tray.MouseClick+=(s,e)=>{if(e.Button==Forms.MouseButtons.Left) ShowPanel();};
             SystemEvents.SessionSwitch+=SessionSwitch;
             SystemEvents.PowerModeChanged+=Power;
+        }
+        void LaunchSettings()
+        {
+            if(fixture || Active || view.DialogOpen) return;
+            view.DialogOpen=true;
+            try {LaunchOptions.Show();} finally {view.DialogOpen=false;}
         }
         void SessionSwitch(object sender,SessionSwitchEventArgs e)
         {
@@ -244,6 +252,7 @@ namespace Rossi.Recording
                     case UiCommand.Arm: Start(true);break;
                     case UiCommand.Clip: KeepClip();break;
                     case UiCommand.Pause: Pause();break;
+                    case UiCommand.Launch: LaunchSettings();break;
                     case UiCommand.Exit: Exit();break;
                     case UiCommand.Hide: view.Hide();break;
                     case UiCommand.Folder: if(!Active) ChooseFolder();break;

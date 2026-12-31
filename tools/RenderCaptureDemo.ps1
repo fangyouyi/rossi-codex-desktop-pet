@@ -18,7 +18,7 @@ try {
     $flags = @('/nologo','/unsafe+','/codepage:65001','/optimize+','/platform:x64',
         '/main:Rossi.CaptureDemo',('/out:'+$app),'/win32manifest:src\Rossi.manifest',
         '/res:assets\rossi.sprites,rossi.sprites','/win32icon:assets\Rossi.ico')
-    $flags += 'System.Drawing','System.Windows.Forms','System.Web.Extensions','System.Runtime.WindowsRuntime',
+    $flags += 'System.IO.Compression','Microsoft.CSharp','System.Drawing','System.Windows.Forms','System.Web.Extensions','System.Runtime.WindowsRuntime',
         'System.Runtime.InteropServices.WindowsRuntime','System.Numerics','System.Numerics.Vectors','System.Runtime',
         'Accessibility','System.Security','System.Net.Http','System.Xaml' | ForEach-Object { '/r:' + $_ + '.dll' }
     $flags += 'WindowsBase','PresentationFramework','PresentationCore','UIAutomationClient','UIAutomationTypes' |

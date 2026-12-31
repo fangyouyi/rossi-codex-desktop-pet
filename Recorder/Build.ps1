@@ -11,13 +11,13 @@ try {
     $out='build\Recorder'
     [IO.Directory]::CreateDirectory((Join-Path (Get-Location).Path $out)) | Out-Null
     & (Join-Path $PSScriptRoot 'BuildArt.ps1') -OutputFolder (Join-Path (Get-Location).Path $out)
-    $refs=@('/nologo','/target:winexe','/optimize+','/unsafe+','/platform:x64','/codepage:65001','/utf8output','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll',
+    $refs=@('/nologo','/target:winexe','/optimize+','/unsafe+','/platform:x64','/codepage:65001','/utf8output','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:Microsoft.CSharp.dll',
         '/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:System.Runtime.dll',
         "/r:$wm\Windows.Foundation.winmd","/r:$wm\Windows.Graphics.winmd","/r:$wm\Windows.System.winmd","/r:$wm\Windows.UI.winmd","/r:$wm\Windows.Media.winmd",
         "/r:$net\WPF\WindowsBase.dll","/r:$net\WPF\PresentationFramework.dll","/r:$net\WPF\PresentationCore.dll",'/r:System.Xaml.dll',
         '/win32manifest:Recorder\Recorder.manifest',"/win32icon:$out\Camera.ico","/res:$out\Portrait.png,Rossi.Portrait")
     $files=@(Get-ChildItem -LiteralPath Recorder -Filter '*.cs' -File | ForEach-Object { $_.FullName })
-    foreach($name in 'Surface','WindowCoverage','DeskSurface','ButtonGlass','DeskLight','LensOptics','Motion'){
+    foreach($name in 'Surface','WindowCoverage','DeskSurface','ButtonGlass','DeskLight','LensOptics','Motion','LaunchOptions','RossiUpdate'){
         $files+=Join-Path $HostRoot "src\$name.cs"
     }
     if($OnlyTests -and ($WithRossi -or $HostChecks)){throw 'OnlyTests does not build paired binaries.'}

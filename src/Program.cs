@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("洛茜 · Rossi")]
 [assembly:AssemblyDescription("A lightweight Windows companion for local Codex sessions")]
 [assembly:AssemblyProduct("Rossi Companion")]
-[assembly:AssemblyVersion("2.6.4.0")]
-[assembly:AssemblyFileVersion("2.6.4.0")]
+[assembly:AssemblyVersion("2.7.0.0")]
+[assembly:AssemblyFileVersion("2.7.0.0")]
 
 namespace Rossi
 {
@@ -53,7 +53,10 @@ namespace Rossi
                         Win.Init();Application.EnableVisualStyles();
                         Application.SetCompatibleTextRenderingDefault(false);
                         Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-                        using(var app=new Host(Prefs.UserSettings,SessionMonitor.DefaultRoot(),false))Application.Run(app);
+                        using(var app=new Host(Prefs.UserSettings,SessionMonitor.DefaultRoot(),false)){
+                            LaunchOptions.Initialize(args.Length==1 && args[0]=="/noShortcut");
+                            Application.Run(app);
+                        }
                     }
                     finally{control.ReleaseMutex();}
                 }

@@ -14,7 +14,7 @@ dest=base.parent/'Rossi-Releases'/version/('Review' if review else '')
 names=['Rossi-Atelier','Atelier-Heads','Atelier-Moods','Atelier-Gaze','rig','Work-Kit','Lap','Book','Nap','Palm','NestHands','RoundBook','LapLid','BookLid']
 code=('ButtonTest.cs Audit.cs Bake.cs LapBake.cs ComfortBake.cs ComfortTest.cs ComfortReview.cs NapQA.cs WaitQA.cs StyleQA.cs LiquidTest.cs LapQA.cs StartCost.cs Export.cs InputTest.cs Installed.cs PreviewTest.cjs LayoutTest.cjs TypingTest.cjs DeskPerf.cs Probe.cs Resources.cs StateStress.cs Studio.cs WatchCheck.cs WindowCheck.cs DispatchTest.cs GazeTest.cs GlassTest.cs HeadContact.cs IntentTest.cs FollowTest.cs TravelTest.cs DeskSamples.cs DeskTest.cs StackTest.cs LibraryTest.cs BridgeTest.cs HandTest.cs CheckPreviews.py').split()
 code += ['CompareDelay.cs','CardRefreshTest.cs','ConversationTest.cs','StatusTest.cs','CoverageTest.cs','ResultTest.cs','MonitorTest.cs']
-code += ['TimerTest.cs','CycleTest.cs','TimerRealtime.cs','RuntimeCheck.cs','InstallTest.ps1','ReleaseTest.py']
+code += ['TimerTest.cs','CycleTest.cs','TimerRealtime.cs','RuntimeCheck.cs','InstallTest.ps1','ReleaseTest.py','UpdateTest.cs','UpdateTest.ps1']
 code += ['ReaderTest.cs','CaptureTest.cs','CaptureWindowTest.cs','CaptureDemo.cs','RenderCaptureDemo.ps1','ShotTargetTest.cs']
 code += ['ShotLayersTest.cs','ShotWebTest.cs']
 code += ['ShotMotionTest.cs','ShotListTest.cs','ShotControlTest.cs','ShotSurfaceTest.cs','ShotMotionPerf.cs','ShotMaskTest.cs','ShotFolderTest.cs']
@@ -90,7 +90,7 @@ def recorder():
     recorded=json.loads((folder/'Recorder.inputs.json').read_text('utf-8-sig'))
     inputs=['Recorder/Build.ps1','Recorder/BuildArt.ps1','Recorder/Recorder.manifest',
             'Recorder/Art/Camera.png','build/Recorder/Rossi.Recorder.exe']
-    inputs+=['src/'+n+'.cs' for n in 'Surface WindowCoverage DeskSurface ButtonGlass DeskLight LensOptics Motion'.split()]
+    inputs+=['src/'+n+'.cs' for n in 'Surface WindowCoverage DeskSurface ButtonGlass DeskLight LensOptics Motion LaunchOptions RossiUpdate'.split()]
     inputs+=[p.relative_to(base).as_posix() for p in (base/'Recorder').glob('*.cs')]
     if {name:digest(base/name).upper() for name in inputs}!=recorded:
         raise ValueError('Rebuild the recorder with the current sources before packaging.')
@@ -207,6 +207,14 @@ if __name__=='__main__':
             suite={**desktop,**rec}
             del suite['Install.ps1']  # This installer only handles the desktop app.
             lines+=package('Rossi-Suite-Windows.zip',suite)
+            feed={key:re.search(r'AssemblyFileVersion\("(\d+\.\d+\.\d+\.\d+)"\)',(base/path).read_text('utf-8-sig'))[1]
+                  for key,path in [('desktop','src/Program.cs'),('recorder','Recorder/App.cs')]}
+            for line in lines.splitlines():
+                checksum,filename=line.split('  ',1)
+                feed[filename]=checksum
+            manifest=dest/'Rossi-Update.json'
+            manifest.write_bytes((json.dumps(feed,indent=2)+'\n').encode('ascii'))
+            lines+=digest(manifest)+'  Rossi-Update.json\n'
         lines+=package('Rossi-Full.zip',payload)
         (dest/'SHA256SUMS.txt').write_text(lines,'utf-8')
         print('ZIP, CRC, payload, duplicate name, path and privacy checks passed.')

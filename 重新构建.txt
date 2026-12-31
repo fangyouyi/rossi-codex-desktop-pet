@@ -1,4 +1,4 @@
-﻿洛茜 · Rossi 2.6.4
+﻿洛茜 · Rossi 2.7.0
 Windows 桌面增强版
 
 构建环境
@@ -77,6 +77,12 @@ Windows 桌面增强版
   .\tools\InstallTest.ps1 -Previous '上一版 Rossi.exe 的路径'
   python -B .\tools\ReleaseTest.py
   python -B .\tools\PackRelease.py --recorder
+
+  未来发布请用 --recorder 打包，并将 Rossi-Update.json、三个便携 ZIP、完整包和 SHA256SUMS.txt 上传到同一正式 Release。标签名为 v 加桌宠三段版本号。每次发版递增桌宠版本，录屏有改动时也递增录屏版本（包括共用文件改动）。程序从 releases/latest/download/Rossi-Update.json 取得版本与摘要，再用固定版本地址下载。缺少清单时用户仍可手动下载。
+
+  .\tools\UpdateTest.ps1 -Previous ..\Rossi-Releases\2.6.4 -Release ..\Rossi-Releases\2.7.0
+
+  该演练将旧包解压到 build 的测试目录，以隔离的桌面和启动文件夹检查图标、自启、错误校验、锁定回退和实际更新。发布后可加 -Online 在线核验录屏单独包。测试不启动下载的程序。
 
   如果没有旧版，可省略带 -Previous 的命令。该参数指向用于演练的旧程序副本，不会启动或替换该程序。演练在 build 内使用模拟进程列表，拦截退出指令，检查缺失和错误校验码、全新安装、重复安装、运行中旧版的草稿保护，以及便携副本冲突。提供旧版时还会实际恢复旧程序和五份模拟资料。不会创建快捷方式。
   打包需要完整的 Art、Preview、Guide 和验收资料。发布新版本前请更新 QA 记录，确保说明与实测的二进制相符。打包器从程序集文件版本提取发布目录名。media.json 仍指向上次审核的预览素材版本。桌宠便携包从 build 取五个文件并附上更新指南，核对构建输入、程序摘要、安装模板、使用说明和模型许可。源码和正式附件按允许列表收录，逐项检查链接、隐私路径、重名、压缩包完整性和文件内容。请使用普通 Python 模式，勿使用 -O。

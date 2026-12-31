@@ -20,7 +20,7 @@ try {
         $session = 'Rossi-' + [Guid]::NewGuid().ToString('N').Substring(0,16)
         $scratch = (New-Item -Path (Join-Path $tempRoot $session) -ItemType Directory).FullName
     }
-    $common=@('/nologo','/optimize+','/codepage:65001','/platform:x64','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll')
+    $common=@('/nologo','/optimize+','/codepage:65001','/platform:x64','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:Microsoft.CSharp.dll')
     $wm=Join-Path $env:windir 'System32\WinMetadata'
     $refs=@('/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:System.Numerics.dll','/r:System.Numerics.Vectors.dll','/r:System.Runtime.dll',"/r:$wm\Windows.UI.winmd","/r:$wm\Windows.Foundation.winmd","/r:$wm\Windows.Graphics.winmd","/r:$wm\Windows.System.winmd","/r:$wm\Windows.Media.winmd")
     $common+=$refs

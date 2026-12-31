@@ -25,7 +25,7 @@ using Shape=System.Windows.Shapes.Path;
 
 namespace Rossi.Recording
 {
-    internal enum UiCommand { None, Toggle, Pause, Hide, Exit, Save, Region, Folder, OpenFolder, Play, Reveal, Arm, Clip }
+    internal enum UiCommand { None, Toggle, Pause, Hide, Exit, Save, Region, Folder, OpenFolder, Play, Reveal, Arm, Clip, Launch }
     internal sealed class Notice
     {
         internal Stage State;

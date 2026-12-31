@@ -79,7 +79,9 @@ namespace Rossi.Recording
         void Settings()
         {
             var layout=Put(body,GridOf("*","29 100 12 28 100 12 28 40 12 28 40 16 42 10 * 12"));
-            Put(layout,Caption("全局快捷键"));
+            var top=Put(layout,GridOf("* A","*"));
+            Put(top,Caption("全局快捷键"));
+            Put(top,Btn("launch","启动与更新",()=>Request(UiCommand.Launch),false,"gear",27),1);
             var keys=GridOf("*","* 1 *");
             Put(keys,KeyRow(false));Put(keys,Rule(line),0,1);Put(keys,KeyRow(true),0,2);
             Put(layout,Box(tint,17,keys),0,1);

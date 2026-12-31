@@ -91,7 +91,8 @@ if (-not $NoShortcut -and (Test-Path -LiteralPath $desktop -PathType Container))
     Write-Output $link
 }
 if (-not $NoLaunch) {
-    Start-Process -FilePath $exe -WorkingDirectory $folder -WindowStyle Hidden
+    if ($NoShortcut) { Start-Process -FilePath $exe -WorkingDirectory $folder -ArgumentList '/noShortcut' -WindowStyle Hidden }
+    else { Start-Process -FilePath $exe -WorkingDirectory $folder -WindowStyle Hidden }
 }
 Write-Output $exe
 

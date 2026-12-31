@@ -236,6 +236,10 @@ namespace Rossi
         {
             if(menu==null || closing)return;
             switch(key){
+                case Key.Launch:
+                    menu.CloseNow();
+                    if(!testing)LaunchOptions.Show();
+                    return;
                 case Key.Exit:RequestQuit();return;
                 case Key.CaptureNow:StartCapture();return;
                 case Key.CaptureLater:DelayCapture();return;

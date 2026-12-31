@@ -134,6 +134,7 @@ namespace Rossi.Recording
                 ((TextBox)view.Elements["pickValue"]).Text="32";Click(view,"pickOK");
                 Check(c.Bitrate==32,"bitrate override");
                 Click(view,"settings");Render(view,"settings");
+                Click(view,"launch");Check(last==UiCommand.Launch,"open startup and updates");
                 Check(!c.KeepAwake,"retains system sleep policy unless opted in");
                 Click(view,"awake");Check(c.KeepAwake,"temporary awake option");
                 Click(view,"awake");Check(!c.KeepAwake,"disable the temporary awake option");

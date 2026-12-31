@@ -16,7 +16,7 @@ namespace Rossi
         Focus25, Focus45, Focus50, Break, CustomTimer, PauseTimer, Stop, SkipBreak, Reminder, Roam, Nap, Last, Next, Play, Live,
         Locate, Pass, Hide, Exit, Library,
         CaptureNow, CaptureLater, CaptureShortcut, Loupe, OmitPet, AutoRead, ShotMotion,
-        Square, Soft, Rounded, Rounder, Translate, ClosePins
+        Square, Soft, Rounded, Rounder, Translate, ClosePins, Launch
     }
     internal sealed class SettingsView : IDisposable
     {
@@ -270,7 +270,8 @@ namespace Rossi
             if(on || Down==Key.Size)Glass.Dot(g,Color.FromArgb(55,55,55),loc,255,3.3f);
             T("流畅度",label,main,23,304,90);
             Segments(116,287,224,35,Key.Fast,p.Eco?2:p.FrameLimit==60?0:1,"流畅","均衡","节能");
-            T(p.Eco?"减少动画刷新，停用背景模糊":p.FrameLimit==60?"跟随屏幕刷新率，停下后自动降频":"最高 30 帧，静止时自动降频",hint,sub,23,338,317);
+            T(p.Eco?"减少动画与背景模糊":p.FrameLimit==60?"跟随屏幕，静止时降频":"最高 30 帧，静止时降频",hint,sub,23,343,190);
+            Button(Key.Launch,"启动与更新","gear",218,327,123,32,false);
             Toggle(Key.Top,"窗口置顶",378,p.Top,true);
             Toggle(Key.Full,"最大化或全屏时避让（Codex 除外）",416,p.Fullscreen,true);
             Toggle(Key.Dim,"半透明角色",454,Dimmed,true);

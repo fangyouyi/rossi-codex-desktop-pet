@@ -7,8 +7,8 @@ using System.Windows.Interop;
 [assembly:AssemblyTitle("洛茜 · 录屏")]
 [assembly:AssemblyDescription("Rossi on-demand screen recorder")]
 [assembly:AssemblyProduct("Rossi Recorder")]
-[assembly:AssemblyVersion("1.2.0.0")]
-[assembly:AssemblyFileVersion("1.2.0.0")]
+[assembly:AssemblyVersion("1.3.0.0")]
+[assembly:AssemblyFileVersion("1.3.0.0")]
 
 namespace Rossi.Recording
 {
@@ -16,7 +16,7 @@ namespace Rossi.Recording
     {
         const string Instance=@"Local\Rossi.Recorder.1.";
         [STAThread]
-        static int Main()
+        static int Main(string[] args)
         {
             bool owner;
             try {
@@ -33,7 +33,8 @@ namespace Rossi.Recording
                         },null,Timeout.Infinite,false);
                         try {
                             app.SessionEnding+=(s,e)=>recorder.FinishBeforeExit();
-                            recorder.ShowPanel();
+                            LaunchOptions.Initialize(false);
+                            if(args.Length!=1 || args[0]!="/startup") recorder.ShowPanel();
                             app.Run();
                         } finally {wait.Unregister(null);}
                     }
