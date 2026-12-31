@@ -90,8 +90,10 @@ namespace Rossi
             panel.PetHandle=hwnd;
             panel.Apply(false);
             icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-            tray=new NotifyIcon{Icon=icon,Text="洛茜",Visible=!testing};UpdateTip();
+            tray=new NotifyIcon{Icon=icon,Text="洛茜",Visible=!testing};
+            InitShots();UpdateTip();
             tray.MouseClick+=(s,e)=>{
+                if(e.Button==MouseButtons.Middle){StartCapture();return;}
                 if(e.Button==MouseButtons.Right)Menu();
                 if(e.Button==MouseButtons.Left)TrayClick((Control.ModifierKeys&Keys.Control)!=0);
             };
@@ -228,7 +230,7 @@ namespace Rossi
         void MouseDown(object sender,MouseEventArgs e)
         {
             if(pass)return;
-            if(e.Button==MouseButtons.Right && (Control.ModifierKeys&Keys.Control)==0){desk.Prime();return;}
+            if(e.Button==MouseButtons.Right && (Control.ModifierKeys&(Keys.Control|Keys.Shift))==0){desk.Prime();return;}
             if(PreferencesOpen && e.Button==MouseButtons.Left)menu.CloseNow();
             if(e.Button==MouseButtons.Middle && inbox.Rows.Count>0){panel.OpenChat(inbox.Rows[0]);return;}
             if(e.Button!=MouseButtons.Left)return;
@@ -278,7 +280,9 @@ namespace Rossi
         {
             if(pass)return;
             if(e.Button==MouseButtons.Right){
-                if((Control.ModifierKeys&Keys.Control)!=0)Menu();else Desk(0);
+                if((Control.ModifierKeys&Keys.Control)!=0)Menu();
+                else if((Control.ModifierKeys&Keys.Shift)!=0)StartCapture();
+                else Desk(0);
                 return;
             }
             if(!pressed || e.Button!=MouseButtons.Left)return;
@@ -381,6 +385,8 @@ namespace Rossi
             if(!pass && !hidden)tip+="  ·  左键提示词，右键设置";
             if(pass)tip+="  ·  点击恢复交互";
             if(hidden)tip+="  ·  点击显示";
+            if(!testing)tip+=shortcutBusy?"  ·  截图键已占用":"  ·  中键截图";
+            if(tip.Length>63)tip=tip.Substring(0,63);
             if(tray.Text!=tip)tray.Text=tip;
         }
         static Pose Linked(ActionKind state)
@@ -481,7 +487,7 @@ namespace Rossi
         {
             if(screensChanged || now>=nextInspect)
             {
-                if(screensChanged){screensChanged=false;if(menu!=null)menu.CloseNow();Measure(true);panel.Reset();}
+                if(screensChanged){screensChanged=false;if(menu!=null)menu.CloseNow();Measure(true);panel.Reset();RecoverPins();}
                 nextInspect=now+1.05;
                 nextCoverage=0;
                 bool onBattery=SystemInformation.PowerStatus.PowerLineStatus==PowerLineStatus.Offline;
@@ -528,6 +534,7 @@ namespace Rossi
                 double dt=last>0?Math.Max(0,start-last):.016;
                 last=start; updates++;
                 if(changedSettings && start>=saveAt && !drifting && !drag)Save();
+                if(ShotTick())return;
                 if(!testing || monitor.Current.Online)CheckMonitor(start);
                 TestHooks(start);
                 if(closing)return;
@@ -616,6 +623,7 @@ namespace Rossi
         void End(object sender,EventArgs e){Shutdown();}
         internal void RequestQuit(){
             if(closing)return;
+            CancelShots();
             if(menu!=null)menu.CloseNow();
             if(desk==null || !desk.CheckBeforeQuit())ExitThread();
         }
@@ -627,6 +635,7 @@ namespace Rossi
             Application.ApplicationExit-=End;Application.ThreadException-=OnException;
             SystemEvents.SessionSwitch-=Session;SystemEvents.PowerModeChanged-=Power;SystemEvents.DisplaySettingsChanged-=Display;
             monitor.Changed-=Signal;clock.Dispose();monitor.Dispose();
+            DisposeShots();
             if(changedSettings)Save();
             tray.Visible=false;tray.Dispose();icon.Dispose();
             if(desk!=null)desk.Dispose();

@@ -137,7 +137,9 @@ namespace Rossi
             if(lens!=null)lens.Freeze();
             actions.Clear();Root.Children.Clear();
             main=Put(Root,GridOf("*","56 1 *"));
-            var head=Put(main,GridOf("111 * 110","*"));
+            string recorder=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Rossi.Recorder.exe");
+            bool installed=File.Exists(recorder);
+            var head=Put(main,GridOf(installed?"142 * 142":"111 * 110","*"));
             head.Background=Brushes.Transparent;
             DragRegion(head);
             var logo=Put(head,Row());logo.Margin=M(19);
@@ -155,6 +157,7 @@ namespace Rossi
                 btn.Height=32;btn.Width=LiquidTabs.Pitch;buttons.Children.Add(btn);
             }
             var utilities=Put(head,Place(Row(),HorizontalAlignment.Right,VerticalAlignment.Center),2);utilities.Margin=M(0,0,14);
+            if(installed)utilities.Children.Add(RecorderButton(recorder));
             utilities.Children.Add(Tool("prefs","设置","gear",()=>Request(()=>{ClosePanel();command(DeskAction.Settings);}),sub,32,17));
             var pin=Tool("pin",pinned?"取消置顶":"置顶",pinned?"unpin":"pin",()=>{pinned=!pinned;Topmost=pinned;UpdatePin();},pinned?fg:sub,32,17,pinned?chosen:null);
             utilities.Children.Add(pin);
@@ -202,7 +205,7 @@ namespace Rossi
             ResetFeedback();light.Clear();body.Children.Clear();
             var remove=new List<string>();
             foreach(string k in actions.Keys)
-                if(k!="prefs" && k!="pin" && k!="close" && !k.StartsWith("tab",StringComparison.Ordinal))remove.Add(k);
+                if(k!="prefs" && k!="recorder" && k!="pin" && k!="close" && !k.StartsWith("tab",StringComparison.Ordinal))remove.Add(k);
             foreach(var k in remove)actions.Remove(k);
             editing=false;dirty=false;primary=abandon=null;search=null;list=null;results=null;notesGrid=null;matches=null;shown=0;cards=null;editorFooter=null;
         }

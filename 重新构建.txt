@@ -1,4 +1,4 @@
-﻿洛茜 · Rossi 2.5.2
+﻿洛茜 · Rossi 2.6.4
 Windows 桌面增强版
 
 构建环境
@@ -11,20 +11,44 @@ Windows 桌面增强版
   .\Build.ps1
   .\Build.ps1 -Test
 
-  首条命令只编译，第二条编译后运行事件解析、动作、资料、计时与提醒等检查。build 目录包含 Rossi.exe、Rossi.sha256、Install.ps1、使用说明.txt 和用于核对构建输入的 Rossi.inputs.json。构建不会安装程序。
+  首条命令只编译，第二条编译后运行事件解析、动作、资料、计时、截图与中英日识字等检查。build 目录包含 Rossi.exe、Rossi.sha256、Install.ps1、使用说明.txt、OCR-NOTICE.txt 和用于核对构建输入的 Rossi.inputs.json。构建不会安装程序。
+  截图和识字直接编入同一个程序。assets\OCR 含两份 PP-OCRv6 small 模型和许可，编译前会校验模型摘要。程序按需使用 Windows 自带的 onnxruntime.dll。识字模型测试需要支持 OrtApi v12 和这两份模型的 Windows 运行时。日常使用会尝试退回 Windows 自带识字引擎，取决于系统已安装的语言。
   本地开发树使用 bin 下的说明和安装脚本。解压的完整包使用 Windows 下的同名文件。更改代码、清单、图标、素材包、安装脚本或说明后请重新构建。传统编译器会给程序集分配新标识，独立重建的 EXE 摘要可以不同。
+
+录屏与集成版
+
+  .\Recorder\Build.ps1 -WithRossi -Test -Cases unit,host,ui,cpu,cpureplay,cpusession
+  .\Recorder\CheckRelease.ps1 -Pair .\build\Recorder\Together
+
+  桌宠和录屏分别构建。集成版复制同一份桌宠，检测到同目录的 Rossi.Recorder.exe 才显示入口。详见 Recorder\README.md。运行实际捕获测试需要可交互的 Windows 桌面。
 
 版本验收
 
   .\Build.ps1 -Test -WindowTests | Tee-Object -FilePath build\local-tests.txt
   .\Build.ps1 -RealTimeTest
   .\Build.ps1 -ProfileTests
+  .\Build.ps1 -CaptureLiveTests
+  .\Build.ps1 -SystemReaderTest
 
   每次执行 Build.ps1 都会重新编译。要在同一轮执行所有项目，可合并以上开关。窗口测试需要交互式桌面、Windows 合成服务，样例窗口放在真实屏幕之外。测试使用独立文件夹中的模拟资料、会话和链接接收器。
+  -Test 包含截图像素、图形、序号、首帧和撤销检查。ShotTargetTest 检查合成控件、纯纹理、密集文字和多种 DPI 布局，还在同一张 4K 图上对照有缓存和无缓存的边界结果。
+  -WindowTests 验证首帧选区、连续换行、精细滚轮、跨进程控件、固定表头和行缝、文字输入、样式、端点、圆角菜单和贴图删除。ShotLayersTest 验证六层选区、键盘与滚轮、按钮和图标、细窄留白、段落和单行、动画中途点击及节能设置。ShotListTest 检查 6 档比例的窄目录、带换行的列表和 5,280 张正文样图。ShotControlTest 包含双面板、变高行和卡住的控件。ShotFolderTest 使用离屏的系统文件夹视图和 52 个临时文件。ShotSurfaceTest 使用 QA 中的九张洛茜界面样图，未带 QA 的精简开发树会提示跳过。
+  ShotMaskTest 在两种画布尺寸下逐像素核对局部与完整重绘，检查 256 次切换后的区域大小、跨屏清理和 11 档缩放下的放大镜。ShotMotionPerf 的 sustained 模式在离屏 4K 位图上绘制 24,576 次。paced 模式按每秒 144 个位置走同一路线，按关、开、开、关的顺序对照。两者都核对裁剪目标和鼠标是否处于亮区。程序计时不包含桌面合成，不修改 Windows 剪贴板。
+  -WebView2Kit 是可选的离线网页控件测试，日常运行和构建都无需 SDK。使用 Microsoft.Web.WebView2 NuGet 包里的 lib\net462\Microsoft.Web.WebView2.Core.dll、lib\net462\Microsoft.Web.WebView2.WinForms.dll 和 runtimes\win-x64\native\WebView2Loader.dll。将这三个微软签名的文件放到同一目录，例如 .\build\WebTest，运行 .\Build.ps1 -WebView2Kit .\build\WebTest。当前验收使用 1.0.4402.50 和本机已有的 WebView2 Runtime。测试用独立资料目录打开两张程序生成的页面，比较浏览器排版坐标、画面和编辑器选区。不会打开用户的浏览器标签。
   -RepackArt 从 Art 生成素材包和图标。透明部件使用已确认的裁剪坐标。替换原画时需要复核遮罩、视线和关节位置。
   -WindowTests 检查对话卡片从事件写入到像素更新的耗时、长列表滚动、已读收起、按需历史、前台遮挡识别、全屏完成提醒与视频延后、桌面卡、工具窗、设置、退出保护、自动轮换、窗口层级、资源和动效，还会生成按钮与标签栏的原始画面。默认测试在随机临时目录运行，完成后仅清理本次测试的临时文件。若需查看截图或逐帧比对，追加 -KeepTestOutput 开关，脚本会打印保留目录。常规测试不更新仓库里的参考图。
   -RealTimeTest 用实际桌宠主循环运行四个 1 分钟阶段，核对时长、自动切换、轮数、每段保存和结束状态。测试时请保持会话解锁。
-  -ProfileTests 使用独立资料，依次测试 1,200 条提示词与 160 个会话、首次绘制、180 秒离屏切换，以及普通与节能模式。结果受电脑负载影响。
+  -SystemReaderTest 仅检查 Windows 备用识字路径，使用系统当前可用的语言和合成文字。识别质量随语言包和 Windows 版本而变化。没有系统语言包时会报告跳过。
+  -CaptureLiveTests 单独启用交互测试。请使用已解锁的本地 Windows 桌面，留出约一分钟，测试时不要操作鼠标或遮挡测试窗口。会短暂显示合成页面和全屏色卡，使用三个临时功能键组合，验证真实取图、自动和手动长图、贴图、锁屏状态处理、桌面延迟、原图选字响应及资源回收。还会测按钮和列表行定位、连续标注、修改序号和圆角的延迟，并将局部刷新与完整重绘做像素比对。主屏为 3840 × 2160 时，ShotMotionPerf 另以 200% 界面尺度回放 144 Hz 移动和 1,000 Hz 合成输入，记录程序处理耗时与可见框位置。其余分辨率跳过此基准。翻译测试只使用 127.0.0.1 上的临时服务、测试密钥和独立目录，不向外部服务发请求。截图测试不改系统剪贴板。
+  -ProfileTests 额外测试中英日识字与混排代码的 120 张排版测试卡、另 36 张独立文本卡、截图复制准备耗时和识别模型释放，再用独立资料测试 1,200 条提示词与 160 个会话、首次绘制、180 秒离屏切换，以及普通与节能模式。结果受电脑负载影响。
+
+截图图解与演示
+
+  .\tools\RenderCaptureDemo.ps1
+  .\tools\RenderCaptureDemo.ps1 -Encoder 'C:\Tools\ffmpeg.exe'
+
+  第一条命令分别生成列表选取和标注演示的 PNG 序列。第二条会同时编码为每秒 50 帧的无损 WebP，文件名为 rows.webp 和 selection.webp。两条都只写入新建的 build\Guide-随机编号 目录。演示使用内置列表、卡片与实际编辑器，添加讲解字幕和指针，选框过渡按半速展示，不读取桌面。编码需要支持 libwebp_anim 的本地 FFmpeg。此步骤不影响日常程序构建。
+  静态图来自 CaptureWindowTest.cs 的离屏测试页。需要重新导出时请运行 .\Build.ps1 -WindowTests -KeepTestOutput，在保留目录的 build 中查找 shot-*.png。请先人工核对，再更新 Guide 和 Guide\SHA256SUMS.txt。示例图与动图有独立的发布白名单，旧的预览媒体清单不包含它们。
 
 预览与素材
 
@@ -52,8 +76,8 @@ Windows 桌面增强版
   .\tools\InstallTest.ps1
   .\tools\InstallTest.ps1 -Previous '上一版 Rossi.exe 的路径'
   python -B .\tools\ReleaseTest.py
-  python -B .\tools\PackRelease.py
+  python -B .\tools\PackRelease.py --recorder
 
   如果没有旧版，可省略带 -Previous 的命令。该参数指向用于演练的旧程序副本，不会启动或替换该程序。演练在 build 内使用模拟进程列表，拦截退出指令，检查缺失和错误校验码、全新安装、重复安装、运行中旧版的草稿保护，以及便携副本冲突。提供旧版时还会实际恢复旧程序和五份模拟资料。不会创建快捷方式。
-  打包需要完整的 Art、Preview 和验收资料。发布新版本前请更新 QA 记录，确保说明与实测的二进制相符。打包器只从 build 取四个运行文件，核对构建输入、程序摘要、安装模板及说明。源码和正式附件按允许列表收录，逐项检查链接、隐私路径、重名、压缩包完整性和文件内容。请使用普通 Python 模式，勿使用 -O。
-  工程目录同级的 Rossi-Releases\版本号 下生成 Rossi-Windows.zip、Rossi-Full.zip 和 SHA256SUMS.txt。完整包内部也有一份逐文件摘要。只分享正式发布文件。build、个人资料和本地迁移备份应保留在本机。
+  打包需要完整的 Art、Preview、Guide 和验收资料。发布新版本前请更新 QA 记录，确保说明与实测的二进制相符。打包器从程序集文件版本提取发布目录名。media.json 仍指向上次审核的预览素材版本。桌宠便携包从 build 取五个文件并附上更新指南，核对构建输入、程序摘要、安装模板、使用说明和模型许可。源码和正式附件按允许列表收录，逐项检查链接、隐私路径、重名、压缩包完整性和文件内容。请使用普通 Python 模式，勿使用 -O。
+  工程目录同级的 Rossi-Releases\版本号 下生成 Rossi-Windows.zip、Rossi-Full.zip 和 SHA256SUMS.txt。加 --recorder 时会核对录屏输入和两个配套 EXE，另生成 Rossi-Recorder-Windows.zip 和 Rossi-Suite-Windows.zip，完整包也会包含录屏程序。完整包内部也有一份逐文件摘要。只分享正式发布文件。build、个人资料和本地迁移备份应保留在本机。

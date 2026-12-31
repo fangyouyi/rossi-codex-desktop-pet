@@ -1,0 +1,143 @@
+Rossi 2.6.2 / 2026-12-30 / Windows 11 x64 / 3840 x 2160 / 200% / synthetic fixtures
+Rossi.exe SHA256 6f3585264d382f6c8229ced5186ad5a7bfee64c39472514cabf4147e1fac493a
+Selected local test output. Results vary with desktop load, timing and software. No user content or clipboard data was used.
+
+Replayed mouse movement on the same synthetic list in an off-screen 4K editor window
+ShotMotionPerf.cs, argument burst. Separate runs. Same motion paths and fixture for both versions.
+Rows is a continuous 144 Hz trace. Crop and border count matching target bounds.
+Burst generates 1000 positions over one second and coalesces pending messages. Painted counts WM_PAINT completions.
+Gaps and Update are application timings, not physical refresh or end-to-end device latency.
+
+2.6.1 baseline
+3840x2160 @200%, ms P50/P95/P99/max. Live=False initial={X=420,Y=222,Width=2340,Height=64}
+Burst rows 1000Hz sent=975 received=975 painted=806 correct=13 gaps_ms=0.988/2.340/4.366/59.198
+Across n=144 crop=0 border=0 whole=144 over6.94=0 input_ms=0.487/0.864/1.209/1.218 update_ms=0.582/1.183/1.505/1.669 elapsed=96
+Rows n=192 crop=0 border=0 whole=192 over6.94=0 input_ms=0.908/1.740/2.636/3.106 update_ms=1.191/2.319/3.361/3.587 elapsed=1334
+Rows-reverse n=192 crop=0 border=0 whole=192 over6.94=0 input_ms=0.505/0.964/1.286/3.019 update_ms=0.607/1.183/1.525/4.362 elapsed=134
+Panes n=90 crop=0 border=0 whole=90 over6.94=0 input_ms=0.460/0.782/2.713/2.713 update_ms=0.559/0.900/3.071/3.071 elapsed=56
+Window and back n=72 crop=36 border=36 whole=72 over6.94=0 input_ms=0.462/0.730/0.888/0.888 update_ms=0.557/0.886/0.998/0.998 elapsed=43
+Excluded other mouse moves on test window=0
+Burst text 1000Hz sent=986 received=986 painted=845 correct=802 gaps_ms=0.993/2.369/4.441/17.237
+Excluded other mouse moves on test window=0
+
+2.6.2 release
+3840x2160 @200%, ms P50/P95/P99/max. Live=False initial={X=420,Y=222,Width=2340,Height=64}
+Burst rows 1000Hz sent=979 received=979 painted=933 correct=933 gaps_ms=0.998/1.952/3.671/5.481
+Across n=144 crop=144 border=144 whole=0 over6.94=0 input_ms=0.010/0.221/0.422/0.498 update_ms=0.079/0.757/1.006/1.778 elapsed=33
+Rows n=192 crop=192 border=192 whole=0 over6.94=0 input_ms=0.036/0.328/0.730/0.766 update_ms=0.154/0.997/1.678/1.859 elapsed=1334
+Rows-reverse n=192 crop=192 border=192 whole=0 over6.94=0 input_ms=0.005/0.013/0.044/0.100 update_ms=0.035/0.090/0.270/0.599 elapsed=8
+Panes n=90 crop=90 border=90 whole=0 over6.94=0 input_ms=0.125/0.332/3.112/3.112 update_ms=0.168/0.437/3.232/3.232 elapsed=18
+Window and back n=72 crop=72 border=72 whole=36 over6.94=0 input_ms=0.118/0.185/0.298/0.298 update_ms=0.157/0.247/0.561/0.561 elapsed=8
+Excluded other mouse moves on test window=0
+Burst text 1000Hz sent=919 received=919 painted=647 correct=647 gaps_ms=1.063/4.333/6.327/46.970
+Excluded other mouse moves on test window=0
+
+Build.ps1 -Test -WindowTests -ProfileTests -RealTimeTest -SystemReaderTest
+Reader layout checks=30 failures=0
+Rounded control on a nested card: 1188/1188 exact chains, 97 ms
+Capture checks=100 failures=0
+PASS Background dense text probes=80 false=0 median=0.457 p95=0.837ms
+PASS Background 4K noise probes=80 false=0 median=0.468 p95=0.714ms
+Shot target checks=37 failures=0
+PASS system reader available
+PASS system reader available
+PASS stationary panel
+PASS four precision wheel deltas select one outer layer
+PASS reverse precision wheel selects one inner layer
+PASS continuous movement on rows (separators) 72/72 window flashes=0 last={X=180,Y=704,Width=928,Height=54}
+PASS continuous movement on rows (no separators) 72/72 window flashes=0 last={X=180,Y=704,Width=928,Height=54}
+PASS alternating fills distinguish all 12 rows, hits=12
+PASS alternating fills share one panel {X=180,Y=110,Width=928,Height=648}
+PASS Conversations separators=True timestamps=True moving 48/48 last {X=0,Y=74,Width=338,Height=76}
+PASS Conversations separators=False timestamps=True moving 48/48 last {X=0,Y=74,Width=338,Height=76}
+PASS Conversations separators=False timestamps=False moving 48/48 last {X=0,Y=74,Width=338,Height=76}
+PASS a single-column article stays a panel, hits=17
+PASS no invalidation of empty area between two windows, pixels=1153644
+PASS first synchronous paint already follows the row {X=180,Y=272,Width=928,Height=54}
+PASS Ctrl+C without clicking, layer 0 RGB mismatches=0
+PASS Ctrl+C without clicking, layer 1 RGB mismatches=0
+PASS Ctrl+C without clicking, layer 2 RGB mismatches=0
+PASS title bar directly selects window {X=11,Y=0,Width=1248,Height=805} vs {X=11,Y=0,Width=1248,Height=805}
+PASS native list while moving 60/60 painted=60 got {X=196,Y=517,Width=936,Height=30} expected {X=196,Y=517,Width=936,Height=30}
+Motion checks=49 failures=0
+Compact color rows=4320/4320 panes=72/72
+Compact gray rows=4320/4320 panes=72/72
+Wrapped rows=72/72 panes=2/2
+Prose probes=5280 false rows=0
+List checks=293 failures=0
+PASS Win32 details a late reply keeps the chosen parent
+PASS Win32 details late row available without moving the pointer
+Win32 details initial 15 ms, got={X=114,Y=128,Width=974,Height=34}, source={X=114,Y=128,Width=974,Height=34}
+Win32 details: moving 60/60, border 60, window flashes 0, median=0.426 P95=0.724 ms, got={X=114,Y=638,Width=974,Height=34}, want={X=114,Y=638,Width=974,Height=34}
+Win32 scrolled 969 initial 14 ms, got={X=114,Y=128,Width=974,Height=34}, source={X=114,Y=128,Width=974,Height=34}
+Win32 scrolled 969: moving 60/60, border 60, window flashes 0, median=0.573 P95=1.129 ms, got={X=114,Y=638,Width=974,Height=34}, want={X=114,Y=638,Width=974,Height=34}
+Win32 tree initial 15 ms, got={X=114,Y=90,Width=478,Height=40}, source={X=114,Y=90,Width=478,Height=40}
+Win32 tree: moving 52/52, border 52, window flashes 0, median=0.596 P95=1.140 ms, got={X=114,Y=610,Width=478,Height=40}, want={X=114,Y=610,Width=478,Height=40}
+Win32 tree 461 initial 14 ms, got={X=114,Y=90,Width=478,Height=40}, source={X=114,Y=90,Width=478,Height=40}
+Win32 tree 461: moving 52/52, border 52, window flashes 0, median=0.522 P95=0.852 ms, got={X=114,Y=610,Width=478,Height=40}, want={X=114,Y=610,Width=478,Height=40}
+WPF variable initial 0 ms, got={X=128,Y=76,Width=1180,Height=54}, source={X=128,Y=76,Width=1180,Height=54}
+WPF variable: moving 40/40, border 40, window flashes 0, median=0.602 P95=1.322 ms, got={X=128,Y=724,Width=1180,Height=66}, want={X=128,Y=724,Width=1180,Height=66}
+PASS stopped in second pane after fast crossing 27 ms {X=788,Y=62,Width=618,Height=60}
+PASS second pane available on first wheel step
+PASS returned to first pane 29 ms {X=48,Y=62,Width=618,Height=52}
+PASS repeated fast panel crossings 18/18
+PASS background in indexed window needs no more provider calls
+PASS bounded sibling walk finds the same row
+PASS provider entered WM_GETOBJECT
+PASS pointer while provider is blocked 96/96, 3.5 ms
+PASS leave stalled control and lock another target
+PASS editor closed without waiting for provider
+Control checks=43 failures=0
+PASS isolated Windows folder contains 52 files
+PASS shell file rows=13
+PASS first shell row 21 ms {X=168,Y=164,Width=1272,Height=48} expected {X=168,Y=164,Width=1272,Height=48}
+PASS moving across files 65/65
+PASS file separators tested=96 wrong=0 pane flashes=0
+PASS partial file rows do not capture the fixed header, overlaps=0
+Shell after scrolling to item 52
+PASS shell file rows=13
+PASS first shell row 15 ms {X=168,Y=166,Width=1272,Height=48} expected {X=168,Y=166,Width=1272,Height=48}
+PASS moving across files 65/65
+PASS file separators tested=96 wrong=0 pane flashes=0
+PASS partial file rows do not capture the fixed header, overlaps=0
+Shell checks=17 failures=0
+3840x2160 full RGB comparison n=36 P50=4.818 P95=8.985 max=10.673 ms failures=0
+PASS repeated 4K row/window switches=256 active mask bytes after 8/256=176/176, P50=5.246 P95=7.158 ms
+PASS moving across displays clears old tip, loupe and size tag
+1730x975 full RGB comparison n=36 P50=1.902 P95=3.252 max=3.503 ms failures=0
+Mask failures=0
+Motion batch 1 private=157.4MiB heap=0.4MiB handles=297 GDI=27 USER=9
+Motion batch 16 private=158.5MiB heap=0.7MiB handles=296 GDI=27 USER=9
+Sustained rows n=18432 ms=0.452/1.024/1.350/5.640
+Sustained panes n=3840 ms=0.665/2.573/3.411/5.453
+Sustained window transitions n=368 ms=5.052/6.869/8.304/14.916
+Sustained between transitions n=1936 ms=0.546/0.971/1.286/2.457
+PASS sustained 4K matched 24576/24576 painted 24576
+PASS ink tasks task rows 20/20 {X=305,Y=513,Width=841,Height=104} / {X=305,Y=513,Width=841,Height=104} {X=305,Y=86,Width=841,Height=742} {X=0,Y=0,Width=1146,Height=828}
+PASS ink library sidebar rows 20/20
+PASS ink library cards 40/40 {X=710,Y=650,Width=399,Height=138} / {X=710,Y=650,Width=399,Height=138} {X=263,Y=86,Width=883,Height=742} {X=0,Y=0,Width=1146,Height=828}
+PASS ink library no edge movement inside a card, changes=0
+PASS mist tasks task rows 20/20 {X=305,Y=513,Width=841,Height=104} / {X=305,Y=513,Width=841,Height=104} {X=305,Y=86,Width=841,Height=742} {X=0,Y=0,Width=1146,Height=828}
+PASS mist library sidebar rows 20/20
+PASS mist library cards 40/40 {X=710,Y=650,Width=399,Height=139} / {X=710,Y=650,Width=399,Height=139} {X=263,Y=86,Width=883,Height=742} {X=0,Y=0,Width=1146,Height=828}
+PASS mist library no edge movement inside a card, changes=0
+PASS individual stacked cards 84/84 {X=33,Y=767,Width=526,Height=105} / {X=33,Y=767,Width=526,Height=105} {X=0,Y=0,Width=592,Height=892}
+PASS no crops combining adjacent cards 84/84
+Surface checks=33 failures=0
+Capture window checks=200 failures=0
+PASS full real-time cycle, saved transitions and clean stop
+Chinese n=30 exact=24 raw=98.86% noSpaces=99.17% p50=45.0ms p95=77.2ms max=90.7
+English n=30 exact=26 raw=99.77% noSpaces=99.73% p50=38.5ms p95=72.7ms max=89.6
+Japanese n=30 exact=21 raw=98.77% noSpaces=98.77% p50=57.5ms p95=79.8ms max=87.3
+Mixed & code n=30 exact=21 raw=99.37% noSpaces=99.34% p50=59.4ms p95=96.8ms max=103.0
+Independent Chinese n=12 exact=9 errors=5/369 raw=98.64% p50=42.2ms
+Independent English n=12 exact=9 errors=5/943 raw=99.47% p50=50.1ms
+Independent Japanese n=12 exact=9 errors=5/422 raw=98.82% p50=43.8ms
+Three lines via service      first  176.12 ms | warm n= 25 median   28.04 p95   30.46 max   30.93
+Reader warm private=72.8 MiB WS=107.3 managed=5.6 handles=421 GDI=17 USER=6
+Reader retired private=40.0 MiB WS=76.5 managed=1.1 handles=313 GDI=17 USER=6
+Frames 10626. State changes 386. Checks 8. Failures 0.
+
+Demo RGB equality after lossless WebP decoding, 1250 x 828 @25 fps
+rows.webp 217 frames, 66 encoded intervals, 8680 ms
+selection.webp 304 frames, 122 encoded intervals, 12160 ms

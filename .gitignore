@@ -31,6 +31,8 @@ __pycache__/
 desk.json*
 desk-view.json*
 preferences.json*
+recorder.json*
+translation.dat
 errors.txt
 *.jsonl
 *.lnk

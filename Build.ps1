@@ -1,5 +1,5 @@
 ﻿[CmdletBinding()]
-param([switch]$RepackArt, [switch]$Test, [switch]$WindowTests, [switch]$ProfileTests, [switch]$RealTimeTest, [string]$ExportWith = '', [switch]$KeepTestOutput)
+param([switch]$RepackArt, [switch]$Test, [switch]$WindowTests, [switch]$ProfileTests, [switch]$RealTimeTest, [string]$ExportWith = '', [switch]$KeepTestOutput, [switch]$CaptureLiveTests, [switch]$SystemReaderTest, [string]$WebView2Kit = '')
 $ErrorActionPreference = 'Stop'
 $scratch = $null
 $oldCodeHome = $env:CODEX_HOME
@@ -10,7 +10,7 @@ try {
     foreach ($folder in @('build','assets')) {
         if (-not (Test-Path -LiteralPath $folder)) { New-Item -Path $folder -ItemType Directory | Out-Null }
     }
-    $runChecks = $Test -or $WindowTests -or $ProfileTests -or $RealTimeTest -or $ExportWith
+    $runChecks = $Test -or $WindowTests -or $ProfileTests -or $RealTimeTest -or $ExportWith -or $CaptureLiveTests -or $SystemReaderTest -or $WebView2Kit
     if ($runChecks -or $RepackArt) {
         $tempRoot = (Get-Item -LiteralPath ([IO.Path]::GetTempPath()) -Force).FullName.TrimEnd('\')
         # .NET Framework still enforces MAX_PATH for some test fixtures.
@@ -24,9 +24,12 @@ try {
     $wm=Join-Path $env:windir 'System32\WinMetadata'
     $refs=@('/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.InteropServices.WindowsRuntime.dll','/r:System.Numerics.dll','/r:System.Numerics.Vectors.dll','/r:System.Runtime.dll',"/r:$wm\Windows.UI.winmd","/r:$wm\Windows.Foundation.winmd","/r:$wm\Windows.Graphics.winmd","/r:$wm\Windows.System.winmd","/r:$wm\Windows.Media.winmd")
     $common+=$refs
+    $common+=@('/unsafe+','/r:Accessibility.dll','/r:System.Security.dll','/r:System.Net.Http.dll',"/r:$wm\Windows.Globalization.winmd","/r:$wm\Windows.Storage.winmd")
     $wpf=Join-Path (Split-Path -Parent $compiler) 'WPF'
+    $common+=@("/r:$wpf\UIAutomationClient.dll","/r:$wpf\UIAutomationTypes.dll")
     $common+=@("/r:$wpf\WindowsBase.dll","/r:$wpf\PresentationFramework.dll","/r:$wpf\PresentationCore.dll",'/r:System.Xaml.dll')
     $resources=@('/win32manifest:src\Rossi.manifest','/win32icon:assets\Rossi.ico','/res:assets\rossi.sprites,rossi.sprites')
+    $reader=@('/res:assets\OCR\det.onnx,rossi.det.onnx','/res:assets\OCR\rec.onnx,rossi.rec.onnx','/res:assets\OCR\NOTICE.txt,rossi.ocr.notice')
     if ($RepackArt) {
         $baker = Join-Path $scratch 'Bake.exe'
         & $compiler @common ('/out:'+$baker) 'tools\Bake.cs' 'tools\LapBake.cs' 'tools\ComfortBake.cs' 'tools\GestureBake.cs'
@@ -37,14 +40,20 @@ try {
     # A previously compiled binary must never be paired with changed source.
     $inputs = [ordered]@{}
     $files = @('Build.ps1','src/Rossi.manifest','assets/Rossi.ico','assets/rossi.sprites')
+    $files += @('assets/OCR/rec.onnx','assets/OCR/det.onnx','assets/OCR/NOTICE.txt')
     $files += Get-ChildItem -LiteralPath src -Filter '*.cs' -File | ForEach-Object { 'src/'+$_.Name }
     foreach ($file in $files) { $inputs[$file]=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
-    & $compiler @common @resources '/target:winexe' '/main:Rossi.Single' '/out:build\Rossi.exe' 'src\*.cs'
+    if ($inputs['assets/OCR/rec.onnx'] -ne '68a3b32c7b9d2466935e5c0a8376d4d54cea3f1806517d84f708d85267cbad7d' -or
+        $inputs['assets/OCR/det.onnx'] -ne '03ffba770a76a048299e29b4b4dde11f3dfe27f44bb580397076575cb773db9c') {
+        throw 'OCR assets do not match the reviewed models.'
+    }
+    & $compiler @common @resources @reader '/target:winexe' '/main:Rossi.Single' '/out:build\Rossi.exe' 'src\*.cs'
     if($LASTEXITCODE){throw 'Rossi build failed.'}
     $hash=(Get-FileHash -Algorithm SHA256 -LiteralPath 'build\Rossi.exe').Hash
     [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'build\Rossi.sha256'),$hash+"  Rossi.exe"+[Environment]::NewLine,[Text.Encoding]::ASCII)
     $package=if(Test-Path -LiteralPath 'Windows\Install.ps1'){'Windows'}else{'bin'}
     Copy-Item -LiteralPath (Join-Path $package 'Install.ps1'),(Join-Path $package '使用说明.txt') -Destination 'build' -Force
+    Copy-Item -LiteralPath 'assets\OCR\NOTICE.txt' -Destination 'build\OCR-NOTICE.txt' -Force
     $inputs['build/Rossi.exe']=$hash
     [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'build\Rossi.inputs.json'),($inputs | ConvertTo-Json),[Text.UTF8Encoding]::new($false))
     Write-Output ('Built build\Rossi.exe    '+$hash)
@@ -66,16 +75,39 @@ try {
     }
     Copy-Item -LiteralPath 'src\Rossi.manifest' -Destination (Join-Path $scratch 'src')
     Copy-Item -LiteralPath 'assets\Rossi.ico','assets\rossi.sprites' -Destination (Join-Path $scratch 'assets')
+    Copy-Item -LiteralPath 'assets\OCR' -Recurse -Destination (Join-Path $scratch 'assets')
+    $surfaces = @('ink-tasks.png','mist-tasks.png','ink-library.png','mist-library.png',
+        'ink-notes.png','mist-notes.png','ink-calendar.png','mist-calendar.png')
+    $hasSurfaces = $WindowTests -and (Test-Path -LiteralPath 'QA\ink-tasks.png' -PathType Leaf)
+    if ($hasSurfaces) {
+        Copy-Item -LiteralPath 'QA\Buttons\chat-scroll.png' -Destination (Join-Path $scratch 'QA\Buttons')
+        foreach ($sample in $surfaces) {
+            Copy-Item -LiteralPath (Join-Path 'QA' $sample) -Destination (Join-Path $scratch 'QA')
+        }
+    }
+    # Optional, offline browser-control fixture. No WebView2 dependency
+    # is added to the product or to the ordinary regression suite.
+    if ($WebView2Kit) {
+        foreach ($name in @('Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll')) {
+            $copy=Join-Path (Join-Path $scratch 'build') $name
+            Copy-Item -LiteralPath (Join-Path $WebView2Kit $name) -Destination $copy
+            $sig=Get-AuthenticodeSignature -LiteralPath $copy
+            if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation,') {
+                throw "Expected a Microsoft-signed WebView2 SDK file ($name)."
+            }
+        }
+    }
     $env:CODEX_HOME = Join-Path $scratch 'MockHome'
     Set-Location -LiteralPath $scratch
     function Invoke-RossiDiagnostic {
         param([string]$TaskName,[string[]]$Arguments=@(),[string[]]$AdditionalSources=@())
         $out='build\'+$TaskName+'.exe'
         $source='tools\'+$TaskName+'.cs'
-        & $compiler @common @resources ('/main:Rossi.'+$TaskName) ('/out:'+$out) 'src\*.cs' $source @AdditionalSources
+        $ocr=if($TaskName -in @('ReaderTest','ReaderLayoutTest','ReaderQuality','CaptureWindowTest','CapturePerf')){$reader}else{@()}
+        & $compiler @common @resources @ocr ('/main:Rossi.'+$TaskName) ('/out:'+$out) 'src\*.cs' $source @AdditionalSources
         if($LASTEXITCODE){throw ('Compilation failed for '+$TaskName)}
         & (Join-Path $scratch $out) @Arguments
-        if($LASTEXITCODE){throw ('Check failed for '+$TaskName)}
+        if($LASTEXITCODE){throw ('Check failed for '+$TaskName+' (exit '+$LASTEXITCODE+')')}
         if ($TaskName -ne 'Export') { Remove-Item -LiteralPath $out }
     }
     if($Test) {
@@ -90,10 +122,46 @@ try {
         Invoke-RossiDiagnostic -TaskName 'CycleTest'
         Invoke-RossiDiagnostic -TaskName 'HandTest'
         Invoke-RossiDiagnostic -TaskName 'ComfortTest'
+        Invoke-RossiDiagnostic -TaskName 'ReaderTest'
+        Invoke-RossiDiagnostic -TaskName 'ReaderLayoutTest'
+        Invoke-RossiDiagnostic -TaskName 'CaptureTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotTargetTest'
+    }
+    if($SystemReaderTest) {
+        Invoke-RossiDiagnostic -TaskName 'ReaderTest' -Arguments @('system')
+    }
+    if($CaptureLiveTests) {
+        # Explicit opt-in only. These tests exercise global shortcut registration,
+        # a one-shot local HTTP test server and temporary visible synthetic cards.
+        Invoke-RossiDiagnostic -TaskName 'CaptureWindowTest' -Arguments @('native')
+        Invoke-RossiDiagnostic -TaskName 'TranslationTest' -Arguments @('native')
+        Invoke-RossiDiagnostic -TaskName 'ScrollWindowTest'
+        Invoke-RossiDiagnostic -TaskName 'CaptureHostTest' -Arguments @('native')
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('display')
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('select')
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('select','auto')
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('long')
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('annotate')
+        Invoke-RossiDiagnostic -TaskName 'ShotMotionPerf' -Arguments @('live','burst')
+    }
+    if($WebView2Kit) {
+        Invoke-RossiDiagnostic -TaskName 'ShotWebTest' -AdditionalSources @('/r:build\Microsoft.Web.WebView2.Core.dll','/r:build\Microsoft.Web.WebView2.WinForms.dll')
     }
     if($WindowTests) {
+        Invoke-RossiDiagnostic -TaskName 'ShotMotionTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotLayersTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotListTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotControlTest' -Arguments @('separate')
+        Invoke-RossiDiagnostic -TaskName 'ShotFolderTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotMaskTest'
+        Invoke-RossiDiagnostic -TaskName 'ShotMotionPerf' -Arguments @('sustained')
+        Invoke-RossiDiagnostic -TaskName 'ShotMotionPerf' -Arguments @('paced')
+        if($hasSurfaces){ Invoke-RossiDiagnostic -TaskName 'ShotSurfaceTest' }
+        else { Write-Output 'SKIP ShotSurfaceTest requires the application screenshots from QA.' }
         Invoke-RossiDiagnostic -TaskName 'CoverageTest'
+        if(!$CaptureLiveTests) { Invoke-RossiDiagnostic -TaskName 'CaptureWindowTest' }
         Invoke-RossiDiagnostic -TaskName 'ConversationTest'
+        Invoke-RossiDiagnostic -TaskName 'StatusTest'
         Invoke-RossiDiagnostic -TaskName 'ResultTest'
         Invoke-RossiDiagnostic -TaskName 'CardRefreshTest'
         Invoke-RossiDiagnostic -TaskName 'DispatchTest'
@@ -112,6 +180,8 @@ try {
         Invoke-RossiDiagnostic -TaskName 'TimerRealtime'
     }
     if($ProfileTests) {
+        Invoke-RossiDiagnostic -TaskName 'ReaderQuality'
+        Invoke-RossiDiagnostic -TaskName 'CapturePerf' -Arguments @('retire')
         Invoke-RossiDiagnostic -TaskName 'RuntimeCheck'
         Invoke-RossiDiagnostic -TaskName 'StartCost'
         Invoke-RossiDiagnostic -TaskName 'StateStress' -Arguments @('180')

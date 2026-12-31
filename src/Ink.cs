@@ -24,6 +24,9 @@ namespace Rossi
             {
                 p.StartCap=p.EndCap=LineCap.Round;p.LineJoin=LineJoin.Round;
                 switch(name){
+                    case "camera":
+                        g.DrawLines(p,new[]{new Point(-8,-3),new Point(-5,-3),new Point(-3,-6),new Point(3,-6),new Point(5,-3),new Point(8,-3),new Point(8,6),new Point(-8,6),new Point(-8,-3)});
+                        g.DrawEllipse(p,-3,-1.8f,6,6);break;
                     case "pin":case "pinned":
                         g.RotateTransform(name=="pin"?36:0);
                         var ps=new[]{new PointF(-4,-7),new PointF(4,-7),new PointF(3,-6),new PointF(3,-1),new PointF(6,2),new PointF(-6,2),new PointF(-3,-1),new PointF(-3,-6)};

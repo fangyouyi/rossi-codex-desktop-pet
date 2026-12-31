@@ -472,7 +472,8 @@ namespace Rossi
             if(scale!=dpi){dpi=scale;Dirty=true;}
             float open=motion.Reached;
             if(!Presenting){compact.Snap(glass.Width);foldHeight.Snap(glass.ClosedHeight);}
-            if(glass.Hint && !prefs.Eco && open<.35 && now>=nextBreathe){Dirty=true;nextBreathe=now+.072;}
+            if(glass.Hint && !prefs.Eco && open<.35 && now>=nextBreathe &&
+                glass.Lead!=null && glass.Lead.Mode==ActionKind.Working){Dirty=true;nextBreathe=now+.072;}
             foldHeight.Goal=glass.ClosedHeight;
             if(foldHeight.Advance(dt))Dirty=true;
             compact.Goal=glass.Width;

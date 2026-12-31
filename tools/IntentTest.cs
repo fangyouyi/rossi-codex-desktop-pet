@@ -64,12 +64,12 @@ namespace Rossi
             using(var glass=new Glass(prefs,inbox,clock)){
                 Check(!glass.ShowClosed,"no idle billboard");
                 inbox.Update(new WorkInfo{Online=true,Mode=ActionKind.Working,Entries=new[]{w},Active=1});
-                Check(glass.ShowClosed && glass.Hint && glass.Width==32,"single quiet hint");
+                Check(glass.ShowClosed && glass.Hint && glass.Width==40,"single quiet hint");
                 prefs.ActivityDisplay=1;
                 Check(glass.ShowClosed && glass.Head=="编辑文件" && Glass.Details(w).Contains("2 次改动"),"opt-in progress uses step, title, counts");
                 prefs.ActivityDisplay=0;
                 inbox.Update(new WorkInfo{Online=true,Mode=ActionKind.Reviewing,Entries=new[]{w,new Entry{Mode=ActionKind.Reviewing,Id="x"}},Active=2});
-                Check(glass.Hint && glass.Width==44 && glass.ClosedHeight==16,"count for multiple background tasks");
+                Check(glass.Hint && glass.Width==52 && glass.ClosedHeight==24,"count for multiple background tasks");
                 inbox.Update(new WorkInfo{Online=true,Mode=ActionKind.Waiting,Entries=new[]{w,b,c,a},Waiting=1,Active=2});
                 Check(glass.ShowClosed && glass.Lead==a && glass.Head=="需要批准" && inbox.AttentionCount==3,"approval first, simultaneous results counted");
                 Check(glass.FirstHeight==62 && !glass.HasPreview,"message content opt-in");
@@ -154,13 +154,13 @@ namespace Rossi
                 Action<int,Point> step=(frames,cursor)=>{
                     for(int i=0;i<frames;i++){ui.Update(t,.016,cursor,area,foot,272,2,false,false);t+=.016;Application.DoEvents();}
                 };
-                step(40,far);Check(ui.Presenting && ui.Hint && !ui.Open && ui.Face.ActualBounds.Width==104,"32 dp quiet glass hint");
+                step(40,far);Check(ui.Presenting && ui.Hint && !ui.Open && ui.Face.ActualBounds.Width==120,"40 dp quiet glass hint");
                 step(60,head);Check(ui.Presenting && ui.Open && !ui.Held && area.Contains(ui.Face.ActualBounds),"pet hover expands at display edge");
                 var f=ui.Face.ActualBounds;
                 Point route=new Point(f.Left+44,f.Bottom-24);
                 step(130,route);Check(ui.Open,"empty bottom margin will not dismiss");
                 step(6,far);Check(ui.Open,"brief accidental leave will not dismiss");
-                step(45,far);Check(!ui.Open && ui.Presenting && ui.Hint,"unattended task returns to dot");
+                step(45,far);Check(!ui.Open && ui.Presenting && ui.Hint,"unattended task returns to activity hint");
                 ui.Pin(true);step(130,far);Check(ui.Open && ui.Held,"fixed by user");
                 ui.Pin(false);step(150,head);Check(!ui.Open,"close is respected over pet");
                 step(10,far);

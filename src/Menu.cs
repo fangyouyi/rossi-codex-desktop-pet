@@ -144,7 +144,7 @@ namespace Rossi
         {
             switch(key){
                 case Key.Close:Dismiss();break;
-                case Key.Codex:case Key.Style:case Key.Companion:
+                case Key.Codex:case Key.Style:case Key.Companion:case Key.Screenshot:
                     View.SetTab((int)key-(int)Key.Codex,false);View.Hot=Key.None;break;
                 case Key.Last:case Key.Next:
                     View.Option=(View.Option+(key==Key.Next?1:-1)+SettingsView.Choices)%SettingsView.Choices;break;
@@ -219,6 +219,7 @@ namespace Rossi
         {
             if(closing)return;
             if(menu==null)menu=new SettingsFlyout(prefs,inbox,timer,artist,Wake,PickSetting,testing);
+            RefreshShotMenu();
             if(menu.Enabled){menu.Dismiss();return;}
             // A deliberate tray command must still let the user turn avoidance off.
             settingsOverFull=full;
@@ -236,6 +237,17 @@ namespace Rossi
             if(menu==null || closing)return;
             switch(key){
                 case Key.Exit:RequestQuit();return;
+                case Key.CaptureNow:StartCapture();return;
+                case Key.CaptureLater:DelayCapture();return;
+                case Key.CaptureShortcut:EditShortcut();return;
+                case Key.Loupe:prefs.ShotLoupe=!prefs.ShotLoupe;break;
+                case Key.OmitPet:prefs.ShotHide=!prefs.ShotHide;break;
+                case Key.AutoRead:prefs.ShotAutoRead=!prefs.ShotAutoRead;break;
+                case Key.ShotMotion:prefs.ShotMotion=!prefs.ShotMotion;break;
+                case Key.Square:case Key.Soft:case Key.Rounded:case Key.Rounder:
+                    prefs.ShotRadius=8*((int)key-(int)Key.Square);break;
+                case Key.Translate:menu.CloseNow();Translation(null);return;
+                case Key.ClosePins:ClosePins();return;
                 case Key.Library:menu.CloseNow();Desk(0);return;
                 case Key.New:case Key.NewWeb:menu.CloseNow();panel.OpenNew(key==Key.NewWeb);return;
                 case Key.Inbox:

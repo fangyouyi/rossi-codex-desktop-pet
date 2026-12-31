@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>洛茜录屏 1.2.0 · 使用指南</title>
+<style>
+:root{--ink:#302926;--muted:#6d615c;--accent:#b33a31;--line:#926b562d;--paper:#faf7f4;--wash:#fffcfaac;--bar:#e7ddd5b3;--chip:#fffdfa;--bg1:#fad9c4;--bg2:#f6e8d4;--bg3:#fff1e7;--glint:#ffffffc9;--shade:#75361c17}
+*{box-sizing:border-box}
+html{scroll-padding-top:26px}
+body{background:radial-gradient(ellipse 48% 36rem at 88% 17rem,var(--bg1),transparent),radial-gradient(ellipse 60% 35rem at 12% 35rem,var(--bg2),transparent),var(--paper);color:var(--ink);font:16px/1.8 "Segoe UI Variable Text","Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1136px;margin:auto;padding:22px 42px 70px}
+header,nav,.brand,.keys dl div,.switch,.intro,.pair,.gallery{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 18px}
+.brand{font-weight:700;font-size:19px;gap:10px}.brand img{width:50px;height:50px;object-fit:contain}.brand small{letter-spacing:.8px;font-size:12px;color:var(--muted);font-weight:500;margin-top:3px}
+nav{gap:12px 24px;font-size:14px;flex-wrap:wrap}nav a{white-space:nowrap}
+a{color:var(--accent);text-underline-offset:.25em}nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--accent);text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{line-height:1.3;font-weight:700}
+h1{font-size:clamp(36px,4vw,53px);margin:14px 0 20px;letter-spacing:-.04em}
+h2{font-size:30px;margin:0 0 22px;letter-spacing:-.02em}
+h3{font-size:20px;margin:0 0 10px}
+p{color:var(--muted);margin:10px 0}
+strong{color:var(--ink)}
+.intro{justify-content:space-between;gap:40px;padding:46px 18px 60px}
+.intro article{width:52%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--accent);font-size:14px;font-weight:600}
+.dot{height:16px;width:16px;border:2px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;color:var(--accent);vertical-align:-2px}
+.dot:after{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.keys{margin-top:24px;max-width:460px}
+.keys dl div{justify-content:space-between;border-bottom:1px solid var(--line);gap:16px;min-height:52px}
+.keys dl div:last-child{border-bottom:none}
+.keys dt{font-weight:600;font-size:15px}
+.keys dd{font-size:13px;white-space:nowrap;color:var(--muted)}
+kbd{display:inline-block;font:600 14px/1.7 "Segoe UI",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:8px;min-width:28px;padding:1px 9px;text-align:center;background:linear-gradient(var(--glint),transparent),var(--chip);box-shadow:0 2px 0 var(--line)}
+.note,figcaption,footer{font-size:14px;color:var(--muted)}
+.showcase{position:relative;width:40%;max-width:398px;flex-shrink:0}
+.showcase img,.scene img{display:block;width:100%;height:auto;border-radius:21px;box-shadow:0 24px 46px -19px #612e253f,0 2px 8px var(--shade);outline:1px solid var(--glint)}
+.showcase img{display:none}
+.showcase input{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
+.switch{padding:4px;background:var(--bar);border-radius:24px;margin:0 auto 18px;width:fit-content}
+.switch label{padding:5px 17px;font-size:14px;border-radius:20px;cursor:pointer;color:var(--muted);white-space:nowrap}
+#day:checked~.switch label[for=day],#night:checked~.switch label[for=night],#clip:checked~.switch label[for=clip]{color:var(--ink);background:var(--chip);box-shadow:0 1px 6px var(--shade);font-weight:600}
+#day:focus-visible~.switch label[for=day],#night:focus-visible~.switch label[for=night],#clip:focus-visible~.switch label[for=clip]{outline:2px solid var(--accent)}
+#day:checked~.light,#night:checked~.dark,#clip:checked~.replay{display:block}
+.sheet{border-radius:28px;background:var(--wash);border:1px solid var(--glint);box-shadow:0 14px 36px -15px var(--shade),inset 0 1px 1px var(--glint);backdrop-filter:blur(18px);padding:32px 36px}
+.pair{align-items:flex-start;gap:32px}.pair article{width:50%}.pair article+article{padding-left:32px;border-left:1px solid var(--line)}
+.meta{font-size:14px;color:var(--accent);letter-spacing:.015em;font-weight:600}
+section+section{margin-top:54px}
+.gallery{align-items:center;gap:46px;padding:0 16px}
+.gallery .scene{width:46%;flex-shrink:0}
+.gallery p{font-size:15px}
+.scenarios .note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+#codec{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.steps{padding-left:1.5em;margin:0;color:var(--muted)}.steps li+li{margin-top:10px}.steps li::marker{color:var(--accent);font-weight:600}
+.use{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:0 16px}
+.use .scene img{border-radius:15px}
+.use article{align-self:center}
+code{font:500 .92em/1.45 Consolas,"Microsoft YaHei UI",monospace;background:var(--bar);padding:.15em .4em;border-radius:5px;overflow-wrap:anywhere}
+.faq details{border-bottom:1px solid var(--line);padding:16px 3px}
+.faq details:last-child{border:0;padding-bottom:0}
+summary{cursor:pointer;font-size:17px;font-weight:600}
+summary::marker{color:var(--accent)}
+.faq details p{font-size:15px;max-width:90ch;margin:12px 0 4px 20px}
+footer{display:flex;justify-content:space-between;margin-top:36px;padding:0 10px;gap:22px}
+@media(prefers-color-scheme:dark){:root{--ink:#f6efec;--muted:#d0bfba;--accent:#ff9c8e;--line:#f7c7ad36;--paper:#211f1e;--wash:#383331a8;--bar:#ffffff15;--chip:#514642;--bg1:#663e38;--bg2:#433630;--bg3:#463731;--glint:#ffffff1a;--shade:#0c080553}}
+@media(max-width:860px){main{padding:18px 25px 55px}.intro{padding:38px 0 46px;gap:26px}.intro article{width:55%}.showcase{width:42%}.switch label{padding:5px 12px}.gallery{padding:0;gap:28px}.sheet{padding:26px}.use{padding:0}h2{font-size:26px}}
+@media(max-width:710px){main{padding:14px 18px 34px}header{display:block}.brand{justify-content:center}.brand img{width:40px;height:40px}nav{margin-top:12px;justify-content:center;gap:22px}.intro,.pair,.gallery,.use{display:block}.intro article,.showcase,.pair article,.gallery .scene{width:100%}h1{font-size:34px}.intro{padding:30px 2px 36px}.showcase{margin:28px auto 0}.pair article+article{padding:24px 0 0;border:0;border-top:1px solid var(--line);margin-top:18px}.gallery .scene,.use .scene{margin-bottom:24px}.sheet{padding:22px 18px;border-radius:21px}section+section{margin-top:36px}.keys dt{font-size:14px}kbd{padding:1px 7px}footer{display:block}.faq details p{margin-left:0}body{font-size:15px}}
+@media print{body{background:white;color:black;font-size:12px}nav,.switch,footer{display:none}section{break-inside:avoid}main{padding:0}.intro{padding:18px}.showcase{width:26%}.sheet{padding:12px}details:not([open])>p{display:block!important}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+  <div class="brand"><img src="预览/camera.png" alt="">洛茜录屏 <small>1.2.0</small></div>
+  <nav aria-label="使用指南"><a href="#modes">预设与编码</a><a href="#replay">游戏回录</a><a href="#host">集成版</a><a href="#update">更新方法</a><a href="#help">常见问题</a></nav>
+</header>
+<section class="intro">
+  <article>
+    <div class="eyebrow"><span class="dot"></span>Windows 11 · 64 位 · 本地录制</div>
+    <h1>开录，回到游戏。</h1>
+    <p>打开 <strong>洛茜 · 录屏</strong>，选全屏、窗口或区域。点文件夹右侧的「更换」选保存位置，然后点「开始录制」。面板会自动收到托盘。</p>
+    <p>无需 RTX 4060 Ti。先试默认的 <strong>H.264 自动</strong>。如果驱动报错，切到 <a href="#codec">CPU 兼容</a>，用 720p、30 fps 试录十秒，确认画面和声音。</p>
+    <div class="keys">
+      <dl>
+        <div><dt>开始或停止并保存</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd></dd></div>
+        <div><dt>暂停或继续</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>P</kbd></dd></div>
+        <div><dt>回录开启后保存片段</dt><dd><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>G</kbd></dd></div>
+      </dl>
+    </div>
+    <p class="note">点右上角「−」保留快捷键，点托盘图标找回面板。空闲时点「×」会退出并释放快捷键。录制时点「×」只会隐藏面板。</p>
+  </article>
+  <figure class="showcase" aria-label="切换面板预览">
+    <input type="radio" name="panel" id="day" checked>
+    <input type="radio" name="panel" id="night">
+    <input type="radio" name="panel" id="clip">
+    <div class="switch"><label for="day">浅雾白</label><label for="night">暖炭灰</label><label for="clip">游戏回录</label></div>
+    <img src="预览/game.png" alt="游戏流畅预设，1080p、60 fps 和高清画质" class="light" width="1000" height="1240">
+    <img src="预览/night.png" alt="高清视频预设，原画、30 fps 和超清画质" class="dark" width="1000" height="1240">
+    <img src="预览/replay.png" alt="回录控制页，可以选择最近 15 秒、30 秒或 60 秒" class="replay" width="1000" height="1240">
+  </figure>
+</section>
+<section class="sheet scenarios" id="modes">
+  <h2>给两种常用场景各存一套设置</h2>
+  <div class="pair">
+    <article>
+      <h3>游戏流畅</h3>
+      <div class="meta">1080p　·　60 fps　·　高清</div>
+      <p>先试无边框游戏窗口。想把聊天提示音留在录像之外，选「窗口」和「仅应用声」。4K 屏幕也可以直接输出 1080p。如果游戏和录屏一起运行时卡顿，先把录制降到 720p、30 fps。</p>
+    </article>
+    <article>
+      <h3>高清视频</h3>
+      <div class="meta">原画　·　30 fps　·　超清</div>
+      <p>先把要录的画面放大，再选窗口或框定播放区域。24 帧影片可选 24 fps，运动比赛等高帧率内容再选 50 或 60 fps。此预设默认隐藏鼠标。长录可设置定时停止，并按需打开「录制时保持亮屏」。</p>
+    </article>
+  </div>
+  <h3 id="codec">我的电脑适合哪种编码？</h3>
+  <p>选好预设，点「开始录制」下方的编码栏。初次使用时这里显示「MP4 · H.264 自动」。如果升级前选过 H.265，可在同一位置改回 H.264。</p>
+  <p><strong>H.264 · 自动（硬件优先）</strong>　优先用显卡编码。硬件编码启动失败时，会尝试 Windows 自带的 H.264 软件编码器。</p>
+  <p><strong>H.264 · CPU 兼容</strong>　直接用处理器编码。显卡没有硬件编码器、遇到驱动问题，或录制中途报错时，可以选它重新开录。建议先试 720p、30 fps。</p>
+  <p><strong>H.265 · 需硬件编码和 HEVC 播放</strong>　需要显卡支持 H.265 硬件编码，播放器也要支持 HEVC。此模式无法启动时，请手动改选 H.264。</p>
+  <p class="note">两套预设独立记住分辨率、帧率、画质、码率、编码和指针。音源、保存位置、倒计时和定时停止共用。进入下一局前，留意定时停止是否已改回「不限时」。</p>
+</section>
+<section class="gallery" id="replay">
+  <figure class="scene"><img src="预览/scene.png" width="1920" height="1080" alt="带逐帧编号的暮色列车测试画面"><figcaption>用于检查横向运动和小字的自制测试场景</figcaption></figure>
+  <article>
+    <h2>保存刚才的精彩瞬间</h2>
+    <p>先选好来源与声音，再进「游戏回录」点<strong>开启游戏回录</strong>。选最近 15、30 或 60 秒。出现精彩操作时按 <strong>Ctrl + Alt + G</strong>，保存完还能继续回录。按 <strong>Ctrl + Alt + R</strong> 结束并清空未保存的缓存。</p>
+    <p>回录默认关闭。开启期间会持续采集和编码，按保存才写入 MP4。循环缓存最多 64 MiB，写盘期间可能暂时保留上一段。高码率会缩短可回录的时间，起点对齐关键帧也可能略长。面板会显示实际已缓存秒数。</p>
+  </article>
+</section>
+<section class="use" id="host">
+  <figure class="scene"><img src="预览/host.png" alt="洛茜提示词面板，录屏按钮位于设置齿轮左侧"><figcaption>提示词、便签、日历和每日任务共用右上角的录屏键</figcaption></figure>
+  <article>
+    <h2>在洛茜里打开录屏</h2>
+    <p>只用录屏时，双击 <code>Rossi.Recorder.exe</code> 即可。也可以从桌宠 2.6.4 启动。把两个程序放在同一文件夹，启动 <code>Rossi.exe</code>，右键点洛茜，在提示词窗口点设置齿轮左边的 <span class="dot" aria-label="红色录屏键"></span>。</p>
+    <p>看不到录屏键？请确认两个文件名和位置，先从托盘退出旧桌宠，再打开新文件夹里的桌宠。重复启动只会唤醒已运行的版本。</p>
+    <p class="note">两个入口共用一个录屏实例。退出桌宠不会中断录像，退出录屏也不会关闭桌宠。</p>
+  </article>
+</section>
+<section id="update" class="sheet scenarios">
+  <h2>如何更新并保留设置</h2>
+  <ol class="steps">
+    <li><strong>保存并退出。</strong>先保存需要的回录片段，再结束回录。普通录制请点「停止并保存」，等保存完成后右键点托盘图标选「退出录屏」。同时更新桌宠时，先保存草稿和贴图，再从托盘退出桌宠。</li>
+    <li><strong>备份旧版。</strong>保留旧程序，按 Win + R 输入 <code>%LOCALAPPDATA%\RossiCompanion</code>，把文件夹内容备份到其他位置。录屏设置在 <code>recorder.json</code>。已保存的录像在录屏首页所选的目录，请保留该目录。</li>
+    <li><strong>选择下载包。</strong>打开 <a href="https://github.com/fangyouyi/rossi-codex-desktop-pet/releases/latest">GitHub 最新发行版</a>，在 Assets 中找到所需的文件。只用录屏选 <code>Rossi-Recorder-Windows.zip</code>，两个都用选 <code>Rossi-Suite-Windows.zip</code>，只用桌宠选 <code>Rossi-Windows.zip</code>。</li>
+    <li><strong>解压并试录。</strong>将 ZIP 完整解压到新文件夹，用新程序启动，并把快捷方式改指向新版。同一 Windows 账户会沿用原来的设置。请重新选择要录的窗口或区域，录十秒后播放，核对画面、声音和保存位置。</li>
+  </ol>
+  <p class="note">右键点程序文件，在「属性 → 详细信息」中查看文件版本。需要回退时先退出新版，再打开保留的旧程序。使用过桌宠安装脚本的用户，可查阅<a href="https://github.com/fangyouyi/rossi-codex-desktop-pet/blob/main/更新指南.md">更新指南</a>中的说明。</p>
+</section>
+<section id="help" class="sheet faq">
+  <h2>录得清楚，也放得流畅</h2>
+  <details open><summary>录像在哪里？我如何确认录到了？</summary>
+    <p>默认保存在 Windows 的「视频」文件夹下的 <strong>洛茜录屏</strong> 子目录。点首页的小文件夹箭头打开目录，或点顶部的历史图标回看当前目录最近 30 段录像。停止后，点托盘图标即可播放或定位文件。文件自动按日期和时间命名，同一秒的录像会编号，已有文件会保留。</p>
+    <p>按快捷键后注意右上角提示和托盘状态。可以在设置中选短暂提示、持续计时或仅托盘。录制中为红色，暂停时为橙色。快捷键冲突时可以修改或停用。录屏程序退出后全局快捷键不再生效。</p>
+  </details>
+  <details><summary>如何避免录进去其他窗口和聊天声音？</summary>
+    <p>选「窗口」，再选「仅应用声」。这个选项会包含该应用的子进程，同一浏览器的其他标签页也可能被录到。全屏和区域的「系统声」会采集默认播放设备的输出。区域里出现的其他窗口也会录入。麦克风默认关闭，可按需打开。录制音量只影响文件。</p>
+    <p>所选窗口最小化时会暂停，还原以后按暂停键继续。窗口关闭时结束本次录制。重新启动录屏程序后，需重新选择窗口或区域，避免意外录到整块桌面。</p>
+  </details>
+  <details><summary>画质、帧率和编码怎么选？</summary>
+    <p>原画按来源输出，长边最多 4096 像素。其他选项按短边等比缩小，不放大低分辨率视频。极窄的区域会补边。帧率可选 24、25、30、48、50、60、90 或 120 fps。把 24 fps 的影片录成 120 fps 不会增加动作细节。</p>
+    <p>「省空间」「高清」「超清」会自动算目标码率，也可以在画质菜单自定义 2 至 160 Mbps。默认 H.264 适合通用回放。H.265 的自动目标码率低约 30%。三种<a href="#codec">编码选项</a>都输出 MP4，有声音时使用 AAC 立体声。</p>
+  </details>
+  <details><summary>长录视频需要多少空间？</summary>
+    <p>以面板估算为准，文件大小会随运动量和画面复杂度变化。游戏预设的 1080p60 目标约 20 Mbps，开启声音约 8.46 GiB 每小时。4K30 超清的 H.264 目标约 59 Mbps，约 24.81 GiB 每小时。选择高速本地磁盘，录制前先留出足够空间。</p>
+    <p>可选立即开录或倒数 3、5、10 秒。定时停止支持 1 至 1440 分钟，也可以不限时，暂停不计入有效录制时长。普通录制会定期检查可用空间，低于 768 MiB 时尝试收尾。FAT32 盘会接近单文件限制时提前保存，长录建议用 NTFS 或 exFAT。</p>
+    <p>「录制时保持亮屏」默认关闭，只在采集时请求系统保持唤醒。手动锁屏或休眠会结束录制。屏保和组织的锁屏规则仍可生效。正常停止会写入完整索引。异常中断可能保留已写完的片段，最后几秒、刚开始的短片及突然断电时的数据无法保证。</p>
+  </details>
+  <details><summary>游戏运行很流畅，录像为什么还会卡？</summary>
+    <p>录制时把鼠标悬停在面板帧数上，检查跳过的输出时刻。静止画面或低帧率片源本来就会重复显示上一帧。若跳过时刻持续增加，请先关闭其他录屏或游戏后台回放，试 720p、30 fps。如果只有回放卡顿，用支持硬件解码的播放器试同一文件，或改录 H.264。</p>
+    <p>CPU 兼容模式会占用更多处理器资源。请按实际回放效果逐步提高分辨率和帧率。4K 或高帧率能否流畅录制取决于处理器、显卡、驱动、当前负载和写盘速度。</p>
+  </details>
+  <details><summary>遇到黑屏、无声或无法开启怎么办？</summary>
+    <p>请使用 Windows 11 x64，确认 Windows Graphics Capture（Windows 图形捕获）和系统媒体组件可用。CPU 兼容模式也需要这些组件。检查显卡驱动和捕获权限，游戏可先切换到无边框窗口。</p>
+    <p>需要录人声时，请在面板中打开麦克风，并允许应用访问麦克风。切换耳机后先录一个短片检查声音。仅应用声不可用时不会自动采集其他应用，请检查所选窗口及权限。</p>
+    <p>当前版本面向 SDR。HDR 画面可能出现色差。某些独占全屏游戏、带防录制保护的播放器或受保护内容可能黑屏或无声。请录制你有权保存的内容。</p>
+  </details>
+</section>
+<footer><span>洛茜录屏 1.2.0　·　可离线使用　·　不需要账号</span><a href="#top">回到顶部 ↑</a></footer>
+</main></body></html>

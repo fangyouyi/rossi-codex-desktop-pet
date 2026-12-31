@@ -1,0 +1,109 @@
+Rossi 2.6.0   /   Windows 11 x64   /   3840x2160   /   200%
+Synthetic content only. Short samples, hardware-dependent figures.
+
+Build.ps1 -Test -WindowTests -SystemReaderTest -RealTimeTest -ProfileTests
+Load 117.50 ms
+Read 64.01 ms | 洛茜截图 文字识别 快速复制 / Rossi Screen Capture 2026 / 日本語のテキストをコピーします
+Read 29.64 ms | 洛茜截图 文字识别 快速复制 / Rossi Screen Capture 2026 / 日本語のテキストをコピーします
+Read 27.69 ms | 洛茜截图 文字识别 快速复制 / Rossi Screen Capture 2026 / 日本語のテキストをコピーします
+Vertical 1 | 今日は良い天気です
+Vertical 2 | 今日は良い天気です / 明日は京都に行きます
+Vertical 3 | 今日は良い天気です / 明日は京都に行きます / 駅まで歩きましょう
+Reader layout checks=30 failures=0
+Capture checks=81 failures=0
+PASS system reader available
+PASS system reader sample at 16 px
+PASS system reader available
+PASS system reader sample at 32 px
+PASS system reader on long image with text crossing tile boundary
+Capture window checks=123 failures=0
+Cold recognition graph 126.6ms
+Chinese n=30 exact=24 raw=98.86% noSpaces=99.17% p50=50.1ms p95=97.2ms max=103.9
+English n=30 exact=26 raw=99.77% noSpaces=99.73% p50=34.6ms p95=62.5ms max=62.7
+Japanese n=30 exact=21 raw=98.77% noSpaces=98.77% p50=45.2ms p95=74.8ms max=80.9
+Mixed & code n=30 exact=21 raw=99.37% noSpaces=99.34% p50=51.2ms p95=75.8ms max=89.7
+Independent Chinese n=12 exact=9 errors=5/369 raw=98.64% p50=38.6ms
+Independent English n=12 exact=9 errors=5/943 raw=99.47% p50=44.8ms
+Independent Japanese n=12 exact=9 errors=5/422 raw=98.82% p50=41.3ms
+805x411 render + DIB         first    5.43 ms | warm n= 11 median    0.64 p95    1.02 max    1.02
+805x411 rounded + encode     first   13.33 ms | warm n= 11 median    3.44 p95    5.35 max    5.35
+1920x1080 render + DIB       first    3.07 ms | warm n= 11 median    3.13 p95    3.82 max    3.82
+1920x1080 rounded + encode   first   17.78 ms | warm n= 11 median   13.23 p95   18.52 max   18.52
+3840x2160 render + DIB       first   14.38 ms | warm n= 11 median   13.67 p95   18.18 max   18.18
+3840x2160 rounded + encode   first   51.03 ms | warm n= 11 median   47.31 p95   51.29 max   51.29
+After 3840 private=27.6 MiB WS=40.9 managed=1.1 handles=368 GDI=17 USER=6
+Three lines via service      first  210.07 ms | warm n= 25 median   32.06 p95   37.82 max   38.49
+Reader warm private=71.5 MiB WS=106.3 managed=5.5 handles=410 GDI=17 USER=6
+Reader retired private=40.4 MiB WS=75.7 managed=1.1 handles=317 GDI=17 USER=6
+Completed simulated timer groups=39
+first_gdi=63 max_gdi=63 final_gdi=63 max_handles=364 peak_private_mib=103.5 final_private_mib=101.7
+Frames 10561. State changes 386. Checks 8. Failures 0.
+Narrow list 145x420 39ms 9 regions
+Columns 2770x120 89ms 9 regions
+Wide 2770x360 301ms 3 regions
+Scrolled 820x5820 1131ms 27 regions
+Redacted 560x135 93ms 2 regions
+Paragraph 870x1300 425ms 44 regions
+
+Build.ps1 -CaptureLiveTests
+Capture window checks=129 failures=0
+Translation checks=14 failures=0
+PASS automatic stops after one non-moving step (wheel count 4) focus=True active=True auto=False state=Added reason=页面未移动，已暂停 current=True modifiers=None
+PASS focus loss explains the pause and blocks the next wheel focus=False active=False auto=False state=Same reason=焦点已切换，点自动继续 current=True modifiers=None
+PASS a late page update preserves the focus hint
+PASS focus alone never restarts automatic scrolling
+PASS an explicit press resumes scrolling
+PASS a changed target cannot receive a wheel message
+PASS modal editor restores after bottom, steps=4
+PASS modal stitch matches document pixels
+Live scroll checks=41 failures=0
+Idle private=56.4 MiB working=71.0 MiB managed=4.6MiB handles=350 GDI=47 USER=34
+First trigger through desktop flush 112.8ms
+Warmed private=59.8 MiB working=80.7 MiB managed=4.5MiB handles=397 GDI=56 USER=42
+After 32 cycles private=61.3 MiB working=82.1 MiB managed=4.5MiB handles=397 GDI=56 USER=42
+Warm 3840x2160 through desktop flush n=32 median=82.31ms p95=93.86ms max=95.10ms
+PASS ordinary screenshots and pins do not load the inference runtime
+Host capture checks=24 failures=0
+3840x2160 display
+Screen BitBlt                first   50.32 ms | warm n= 12 median   48.04 p95   65.03 max   65.03
+Open to Update               first   90.06 ms | warm n= 12 median   68.73 p95   90.44 max   90.44
+Open through DwmFlush        first   96.43 ms | warm n= 12 median   75.46 p95   97.30 max   97.30
+Move magnifier               first   11.56 ms | warm n=100 median    0.95 p95    1.78 max    4.45
+Drag big region              first   10.21 ms | warm n=100 median    2.31 p95    3.09 max    3.87
+Toolbar hover                first    8.35 ms | warm n= 50 median    2.44 p95    3.62 max    5.13
+OCR command through editable pane 274.7ms
+Drag to select text          first    3.98 ms | warm n=120 median    0.01 p95    1.66 max    2.33
+Release after 180 ms drag through editable pane 158.5ms
+Drag to select text          first    4.02 ms | warm n=120 median    0.01 p95    1.82 max    3.73
+Long zoom                    first   35.76 ms | warm n= 15 median   27.44 p95   30.92 max   30.92
+Long pan                     first   10.18 ms | warm n= 35 median    9.10 p95   12.05 max   13.23
+Long mark                    first   13.02 ms | warm n= 35 median    0.20 p95    1.92 max    2.81
+Long pin zoom                first   31.14 ms | warm n= 15 median   24.51 p95   30.81 max   30.81
+Long pin paint               first   18.43 ms | warm n= 14 median   21.89 p95   26.44 max   26.44
+
+Five independent interactive runs including focus changes
+Live scroll checks=41 failures=0
+Live scroll checks=41 failures=0
+Live scroll checks=41 failures=0
+Live scroll checks=41 failures=0
+Live scroll checks=41 failures=0
+
+Selected before/after measurements for the same 4K selection fixture
+Drag to select text          first   11.11 ms | warm n=120 median    9.77 p95   11.98 max   13.92
+Drag to select text          first    2.61 ms | warm n=120 median    0.01 p95    1.12 max    1.60
+
+Separate local comparison. Baseline is the pre-feature workspace.
+Six paired starts. start in ms, pvt, WS and managed in MiB. Short CPU samples are noisy.
+Diagnostic hosts only. No real personal data, tray or Codex sessions. Current binds Ctrl + Shift + F23.
+0 baseline start=147.8 pvt=55.86 WS=67.83 managed=4.67 handles=325 gdi=33 user=20 oneCpu=1.25 model=False hotkey=False
+0 current start=173.6 pvt=56.05 WS=68.05 managed=4.68 handles=325 gdi=33 user=21 oneCpu=1.88 model=False hotkey=True
+1 current start=169.6 pvt=56.29 WS=67.87 managed=4.67 handles=325 gdi=33 user=21 oneCpu=1.88 model=False hotkey=True
+1 baseline start=144.3 pvt=56.08 WS=67.69 managed=4.69 handles=325 gdi=33 user=20 oneCpu=1.87 model=False hotkey=False
+2 baseline start=177.7 pvt=55.75 WS=67.68 managed=4.67 handles=325 gdi=33 user=20 oneCpu=1.25 model=False hotkey=False
+2 current start=138.3 pvt=55.94 WS=67.93 managed=4.67 handles=325 gdi=33 user=21 oneCpu=19.38 model=False hotkey=True
+3 current start=150.6 pvt=56.22 WS=67.95 managed=4.67 handles=325 gdi=33 user=21 oneCpu=1.25 model=False hotkey=True
+3 baseline start=143.3 pvt=55.84 WS=67.75 managed=4.67 handles=325 gdi=33 user=20 oneCpu=1.25 model=False hotkey=False
+4 baseline start=146.1 pvt=55.71 WS=67.63 managed=4.67 handles=325 gdi=33 user=20 oneCpu=8.77 model=False hotkey=False
+4 current start=132.5 pvt=56.18 WS=67.93 managed=4.67 handles=325 gdi=33 user=21 oneCpu=0.63 model=False hotkey=True
+5 current start=133.5 pvt=56.16 WS=67.89 managed=4.67 handles=325 gdi=33 user=21 oneCpu=1.25 model=False hotkey=True
+5 baseline start=139.1 pvt=55.74 WS=67.67 managed=4.67 handles=325 gdi=33 user=20 oneCpu=0.63 model=False hotkey=False

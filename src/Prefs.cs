@@ -16,9 +16,13 @@ namespace Rossi
         public int LongBreakLength=ClockState.DefaultLongBreak, LongBreakEvery=ClockState.DefaultEvery;
         public int TimerLength,CompletedFocus;
         public bool AutoCycle,LongBreak;
-        // 0: discreet dots during work and surface decisions and outcomes, 1: always show task context, 2: on demand only.
+        // 0: compact activity symbol, expand for decisions and results, 1: always show task context, 2: on demand only.
         public int ActivityDisplay=0;
         public int StandMinutes=45;
+        public int ShotKey=ShotHotkey.Default,ShotRadius=0;
+        // Temporary tool choices live with the running companion only.
+        internal ShotStyles LastShotStyles;
+        public bool ShotLoupe=true,ShotHide=true,ShotAutoRead=false,ShotMotion=true;
         public bool RevealResults=true,AutoOpen=true,Dim=false,ShowPreviews=false,WatchCodex=true;
         public bool QuietMode {get {return ActivityDisplay==2;}}
         public long FocusUntil, FocusPausedMs, LastBreak;
@@ -53,6 +57,8 @@ namespace Rossi
                     if(p.ActivityDisplay<0 || p.ActivityDisplay>2)p.ActivityDisplay=0;
                     if(p.StandMinutes!=0 && p.StandMinutes!=30 && p.StandMinutes!=45 && p.StandMinutes!=60)p.StandMinutes=45;
                     if(p.FrameLimit!=30 && p.FrameLimit!=60) p.FrameLimit=60;
+                    if(!ShotHotkey.Valid((System.Windows.Forms.Keys)p.ShotKey))p.ShotKey=0;
+                    if(p.ShotRadius!=8 && p.ShotRadius!=16 && p.ShotRadius!=24)p.ShotRadius=0;
                     ClockState.Normalize(p,WorkTracker.Now);
                     if(p.LastBreak<0 || p.LastBreak>WorkTracker.Now) p.LastBreak=0;
                     return p;

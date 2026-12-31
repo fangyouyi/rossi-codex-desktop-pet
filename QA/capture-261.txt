@@ -1,0 +1,144 @@
+Rossi 2.6.1 / 2026-12-30 / Windows 11 x64 / 3840 x 2160 / 200% / synthetic fixtures
+Selected test output. Timing varies with hardware, desktop composition and load.
+Rossi.exe SHA256 b51f5228eb9b44c7ca3a78083e4bd219dd29e4bba50238b4802efa14e17c1025
+
+Build.ps1 -Test -WindowTests -ProfileTests -RealTimeTest -SystemReaderTest
+Reader layout checks=30 failures=0
+Rounded control on a nested card: 1188/1188 exact chains, 156 ms
+50 textured panel probes 9.58ms
+Capture checks=99 failures=0
+PASS Style placement cases=9000 clipped or overlapping controls=0
+PASS Nested normal radius=0 hits=432/432 missed-parents=0 extra=0 44.1ms
+PASS Nested normal radius=5 hits=432/432 missed-parents=0 extra=0 37.7ms
+PASS Nested normal radius=8 hits=432/432 missed-parents=0 extra=0 40.1ms
+PASS Nested normal radius=13 hits=432/432 missed-parents=0 extra=0 37.8ms
+PASS Nested normal radius=18 hits=432/432 missed-parents=0 extra=0 37.0ms
+PASS Nested dark radius=0 hits=432/432 missed-parents=0 extra=0 36.7ms
+PASS Nested dark radius=5 hits=432/432 missed-parents=0 extra=0 40.4ms
+PASS Nested dark radius=8 hits=432/432 missed-parents=0 extra=0 39.7ms
+PASS Nested dark radius=13 hits=432/432 missed-parents=0 extra=0 38.9ms
+PASS Nested dark radius=18 hits=432/432 missed-parents=0 extra=0 37.6ms
+PASS Nested border radius=0 hits=432/432 missed-parents=0 extra=0 39.8ms
+PASS Nested border radius=5 hits=432/432 missed-parents=0 extra=0 38.8ms
+PASS Nested border radius=8 hits=432/432 missed-parents=0 extra=0 38.1ms
+PASS Nested border radius=13 hits=432/432 missed-parents=0 extra=0 38.4ms
+PASS Nested border radius=18 hits=432/432 missed-parents=0 extra=0 38.5ms
+PASS Nested photo radius=0 hits=432/432 missed-parents=0 extra=0 46.0ms
+PASS Background dense text probes=80 false=0 median=0.836 p95=1.273ms
+PASS Background 4K noise probes=80 false=0 median=1.205 p95=1.504ms
+Shot target checks=19 failures=0
+PASS system reader available
+PASS system reader sample at 16 px
+PASS system reader available
+PASS system reader sample at 32 px
+PASS system reader on long image with text crossing tile boundary
+Capture window checks=200 failures=0
+Cold recognition graph 120.1ms
+Chinese n=30 exact=24 raw=98.86% noSpaces=99.17% p50=54.7ms p95=99.6ms max=100.6
+English n=30 exact=26 raw=99.77% noSpaces=99.73% p50=40.7ms p95=70.9ms max=74.1
+Japanese n=30 exact=21 raw=98.77% noSpaces=98.77% p50=50.4ms p95=80.0ms max=85.1
+Mixed & code n=30 exact=21 raw=99.37% noSpaces=99.34% p50=58.2ms p95=96.9ms max=103.4
+Independent Chinese n=12 exact=9 errors=5/369 raw=98.64% p50=41.9ms
+Independent English n=12 exact=9 errors=5/943 raw=99.47% p50=46.4ms
+Independent Japanese n=12 exact=9 errors=5/422 raw=98.82% p50=46.6ms
+805x411 render + DIB         first    4.39 ms | warm n= 11 median    0.58 p95    1.30 max    1.30
+805x411 rounded + encode     first   12.88 ms | warm n= 11 median    3.63 p95    7.30 max    7.30
+1920x1080 render + DIB       first    3.22 ms | warm n= 11 median    3.99 p95    5.92 max    5.92
+1920x1080 rounded + encode   first   13.87 ms | warm n= 11 median   14.23 p95   20.25 max   20.25
+3840x2160 render + DIB       first   16.08 ms | warm n= 11 median   14.51 p95   19.50 max   19.50
+3840x2160 rounded + encode   first   45.29 ms | warm n= 11 median   48.13 p95   55.00 max   55.00
+After 3840 private=27.7 MiB WS=41.4 managed=1.1 handles=378 GDI=17 USER=6
+Three lines via service      first  203.56 ms | warm n= 25 median   36.19 p95   39.99 max   40.46
+Reader warm private=71.5 MiB WS=106.8 managed=5.6 handles=422 GDI=17 USER=6
+Reader retired private=40.7 MiB WS=76.0 managed=1.1 handles=317 GDI=17 USER=6
+Completed simulated timer groups=39
+first_gdi=63 max_gdi=63 final_gdi=63 max_handles=364 peak_private_mib=103.2 final_private_mib=101.2
+Frames 10471. State changes 386. Checks 8. Failures 0.
+
+Build.ps1 -CaptureLiveTests
+PASS selected keyboard copy dispatch
+PASS live transparent glyphs match flattened image exactly, diff=0
+PASS Delete removes only the chosen mark
+PASS native text input on transparent annotation
+PASS Ctrl+C from label with no text selected commits and copies the picture
+PASS same session remembers text size and color across captures
+PASS upcoming number follows the cursor but stays out of the export
+PASS number near a curved edge stays on the image
+PASS retarget a tapered arrow with the head grip
+PASS a complete endpoint drag is one undo step
+PASS animation begins without deferring logical area
+PASS animation stops at the destination
+PASS wheel down selects the child under the pointer, never a previous sibling
+PASS click on 36 px pin exposes delete action
+PASS click on 480 px pin exposes delete action
+PASS Delete key dismisses an active pin
+Capture window checks=206 failures=0
+Translation checks=14 failures=0
+Live scroll checks=41 failures=0
+Idle private=56.4 MiB working=71.1 MiB managed=4.6MiB handles=350 GDI=47 USER=34
+First trigger through desktop flush 93.7ms
+PASS click on a live pin reveals its action strip
+PASS live delete keeps the other pin
+Warmed private=60.5 MiB working=114.1 MiB managed=4.5MiB handles=420 GDI=56 USER=44
+After 32 cycles private=61.9 MiB working=115.4 MiB managed=4.5MiB handles=420 GDI=56 USER=44
+Warm 3840x2160 through desktop flush n=32 median=71.14ms p95=78.27ms max=83.87ms
+PASS no stale overlays in repeated captures
+PASS window and GDI handles stable
+PASS no retained 4K frame
+PASS ordinary screenshots and pins do not load the inference runtime
+PASS smart selection finds nested native button {X=153,Y=150,Width=160,Height=55} expected {X=153,Y=150,Width=160,Height=55}
+PASS native list row {X=159,Y=280,Width=341,Height=24} expected {X=159,Y=280,Width=341,Height=24}
+Host capture checks=29 failures=0
+3840x2160 display
+Screen BitBlt                first   52.28 ms | warm n= 12 median   43.23 p95   46.41 max   46.41
+Open to Update               first   84.91 ms | warm n= 12 median   57.77 p95   68.64 max   68.64
+Open through DwmFlush        first   90.10 ms | warm n= 12 median   62.62 p95   69.51 max   69.51
+Move magnifier               first   14.19 ms | warm n=100 median    1.66 p95    2.59 max    4.68
+Drag big region              first    9.07 ms | warm n=100 median    2.28 p95    3.15 max    4.05
+Toolbar hover                first    8.36 ms | warm n= 50 median    2.92 p95    3.85 max    4.09
+OCR command through editable pane 258.2ms
+Drag to select text          first    3.00 ms | warm n=120 median    0.01 p95    1.49 max    2.23
+Release after 180 ms drag through editable pane 141.3ms
+Drag to select text          first    3.00 ms | warm n=120 median    0.01 p95    1.52 max    2.08
+Long zoom                    first   34.78 ms | warm n= 15 median   26.40 p95   32.03 max   32.03
+Long pan                     first   10.42 ms | warm n= 35 median    7.87 p95    9.99 max   10.23
+Long mark                    first   13.64 ms | warm n= 35 median    0.14 p95    0.69 max    0.77
+Long pin zoom                first   28.74 ms | warm n= 15 median   22.07 p95   28.67 max   28.67
+Long pin paint               first   22.70 ms | warm n= 14 median   20.58 p95   23.61 max   23.61
+Number press and release     first    7.75 ms | warm n= 47 median    0.53 p95    1.06 max    2.00
+Drag arrow after 48 badges   first    3.96 ms | warm n= 79 median    0.38 p95    0.57 max    1.23
+Thickness after 48 badges    first    2.70 ms | warm n= 29 median    1.09 p95    1.68 max    2.57
+Live markup samples=565722 differences=0
+Resize selected badge        first    2.67 ms | warm n= 29 median    1.70 p95    2.13 max    2.40
+Full repaint badge samples=8294400 differences=0
+Hover small corner presets   first   21.80 ms | warm n= 39 median    1.62 p95    2.19 max    2.38
+Full repaint corners samples=8294400 differences=0
+Full repaint square after circle samples=8294400 differences=0
+
+Before local repaint optimization, same development fixture (not a released version).
+Number press and release     first   23.48 ms | warm n= 47 median   24.70 p95   29.34 max   30.36
+Drag arrow after 48 badges   first    5.89 ms | warm n= 79 median    2.78 p95    3.15 max    4.78
+Thickness after 48 badges    first   16.11 ms | warm n= 29 median   14.30 p95   16.47 max   17.89
+
+Isolated application. Same main screen and solid test window. Diagnostics call StartCapture() and wait through DwmFlush().
+ABBA BAAB / A = released 2.6.0 source / B = 2.6.1 with overlapping first paint.
+Each batch is a new process with a fresh test profile. 16 calls, a 27 ms message pump between calls.
+Milliseconds. First sample is listed separately. P95 uses nearest rank. No manual key press or paste time.
+The old source came from the local 2.6.0 Rossi-Full.zip with SHA256 51b76b3f75d4d9d16b9d754fa0f5477cddcd0eb52a644fc01c780984d33ad759.
+1 A first=99.977, warm=69.685, 77.847, 68.388, 70.263, 69.773, 68.087, 69.154, 71.852, 69.312, 68.998, 71.290, 72.564, 71.774, 73.419, 66.426
+2 B first=95.155, warm=67.045, 68.000, 69.048, 60.855, 70.304, 57.653, 66.811, 74.668, 68.675, 62.645, 58.797, 67.556, 68.069, 60.763, 68.841
+3 B first=92.451, warm=70.633, 72.451, 65.646, 59.671, 61.502, 70.640, 64.252, 69.736, 68.676, 62.842, 63.974, 63.630, 58.822, 63.280, 71.333
+4 A first=91.465, warm=68.913, 69.002, 68.866, 68.818, 77.751, 67.376, 73.855, 67.252, 74.506, 68.321, 68.050, 69.142, 68.873, 71.156, 79.418
+5 B first=93.220, warm=59.727, 62.865, 71.484, 67.234, 67.852, 66.273, 62.719, 63.773, 70.845, 64.389, 58.707, 61.419, 69.132, 76.900, 67.126
+6 A first=96.052, warm=70.900, 86.377, 69.474, 70.155, 69.710, 69.567, 69.256, 70.302, 91.417, 94.420, 71.399, 78.976, 78.840, 80.652, 64.704
+7 A first=100.231, warm=75.660, 67.124, 68.815, 79.295, 72.309, 73.819, 78.898, 76.856, 75.476, 75.567, 76.110, 74.259, 72.674, 79.397, 71.848
+8 B first=101.534, warm=72.936, 67.276, 61.815, 61.973, 70.616, 65.001, 66.671, 62.106, 69.398, 64.324, 84.835, 69.350, 63.016, 65.281, 57.737
+A n=60 median=71.223 p95=80.652 max=94.420
+A capture / residual first paint preparation medians=42.139 / 6.637 ms
+B n=60 median=66.472 p95=72.936 max=84.835
+B capture / residual first paint preparation medians=41.893 / 0.016 ms
+
+Reviewed documentation clip: 309 source frames at 25 fps. Duration 12.36 s.
+All decoded RGB frames matched the test editor and its tutorial pointer and caption.
+Repeated demo generation yielded byte-identical lossless WebP on this system.
+Guide selection.webp SHA256 bae734f3933fb9446aae2a77eee907cea10115ea2286cb4db2d36740660b22ad

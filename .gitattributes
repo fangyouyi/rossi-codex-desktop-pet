@@ -1,6 +1,7 @@
 # Preserve the reviewed cross-platform files, including their line endings.
 * -text
 *.sprites binary
+*.onnx binary
 *.ico binary
 *.png binary
 *.webm binary

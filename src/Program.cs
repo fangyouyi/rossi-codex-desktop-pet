@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("洛茜 · Rossi")]
 [assembly:AssemblyDescription("A lightweight Windows companion for local Codex sessions")]
 [assembly:AssemblyProduct("Rossi Companion")]
-[assembly:AssemblyVersion("2.5.2.0")]
-[assembly:AssemblyFileVersion("2.5.2.0")]
+[assembly:AssemblyVersion("2.6.4.0")]
+[assembly:AssemblyFileVersion("2.6.4.0")]
 
 namespace Rossi
 {

@@ -52,7 +52,7 @@ namespace Rossi
         internal bool Timed {get{return !ResultOnly && (clock.Notice.Length>0 || clock.Active && (!Actionable || prefs.QuietMode));}}
         internal bool Solo {get{return !clock.Active && inbox.Rows.Count==1;}}
         internal bool Hint {get{return !ResultOnly && prefs.Island && prefs.ActivityDisplay==0 && inbox.Status.Active>0 && !Actionable && !Timed;}}
-        internal int ClosedHeight {get{return Hint?16:CompactHeight;}}
+        internal int ClosedHeight {get{return Hint?24:CompactHeight;}}
         internal bool ShowClosed
         {
             get{
@@ -101,40 +101,6 @@ namespace Rossi
             if(w<=0 || String.IsNullOrWhiteSpace(txt))return;
             using(var b=new SolidBrush(color))g.DrawString(txt,f,b,new RectangleF(x,y,w,h),align);
         }
-        internal static void Symbol(Graphics g,ActionKind action,float x,float y,Color color)
-        {
-            using(var pen=new Pen(color,1.85f))
-            {
-                pen.StartCap=pen.EndCap=LineCap.Round;pen.LineJoin=LineJoin.Round;
-                if(action==ActionKind.Working)
-                {
-                    int[] heights={5,11,16,8,4};
-                    for(int i=0;i<5;i++)Pill(g,color,x-9+i*4,y-heights[i]/2f,2.45f,heights[i],1.2f);
-                }
-                else if(action==ActionKind.Reviewing)
-                {
-                    g.DrawEllipse(pen,x-7,y-7,11,11);g.DrawLine(pen,x+3,y+3,x+7,y+7);
-                }
-                else if(action==ActionKind.Finished)
-                {
-                    g.DrawLines(pen,new[]{new PointF(x-6,y),new PointF(x-1.5f,y+4.5f),new PointF(x+6.5f,y-4.5f)});
-                }
-                else if(action==ActionKind.Failed || action==ActionKind.Disconnected)
-                {
-                    g.DrawEllipse(pen,x-7,y-7,14,14);g.DrawLine(pen,x,y-3.5f,x,y);Dot(g,color,x,y+3.3f,1);
-                }
-                else if(action==ActionKind.Waiting)
-                {
-                    g.DrawArc(pen,x-7,y-6.5f,14,12,143,305);
-                    g.DrawLine(pen,x-5.5f,y+3.4f,x-6.5f,y+7.2f);g.DrawLine(pen,x-6.5f,y+7.2f,x+.3f,y+5.6f);
-                    for(int i=-1;i<=1;i++) Dot(g,color,x+i*3.4f,y-.5f,.85f);
-                }
-                else
-                {
-                    g.DrawArc(pen,x-7,y-7,14,14,-5,273);g.DrawArc(pen,x-1,y-11,13,11,93,128);
-                }
-            }
-        }
         static string Elapsed(long when,bool age)
         {
             if(when<=0)return "";
@@ -147,11 +113,11 @@ namespace Rossi
         {
             switch(action)
             {
-                case ActionKind.Waiting:return "等你答复";
+                case ActionKind.Waiting:return "待答复";
                 case ActionKind.Finished:return "新回复";
-                case ActionKind.Failed:return "需检查";
+                case ActionKind.Failed:return "执行失败";
                 case ActionKind.Stopped:return "已停止";
-                case ActionKind.Reviewing:return "核对结果";
+                case ActionKind.Reviewing:return "核对中";
                 case ActionKind.Working:return "执行中";
                 case ActionKind.Disconnected:return "未找到本地会话";
                 default:return "最近对话";
@@ -199,10 +165,10 @@ namespace Rossi
         internal int Width
         {
             get{
-                if(Hint)return inbox.Status.Active<=1?32:inbox.Status.Active<10?44:inbox.Status.Active<100?51:57;
+                if(Hint)return inbox.Status.Active<=1?40:inbox.Status.Active<10?52:inbox.Status.Active<100?59:67;
                 int text=0;foreach(char ch in CompactName)text+=ch<128?8:14;
                 int more=!Timed && (Actionable?inbox.AttentionCount:inbox.Rows.Count)>1?36:0;
-                return Math.Min(269,Math.Max(105,53+text+Head.Length*13+more));
+                return Math.Min(269,Math.Max(105,57+text+Head.Length*14+more));
             }
         }
         internal int Capacity=MaxRows;
@@ -294,50 +260,39 @@ namespace Rossi
                 }
             }
         }
-        void Badge(Graphics g,Entry e,float x,float y,Color ink)
-        {
-            string key=e==null?"plus":e.Historical?"history":e.Mode==ActionKind.Working?(e.Step=="已更新文件"?"file":"terminal"):
-                e.Mode==ActionKind.Waiting?(e.Approval?"shield":"chat"):e.Mode==ActionKind.Finished?"reply":null;
-            if(key!=null)Ink.Icon(g,key,x,y,ink,18);else Symbol(g,e.Mode,x,y,ink);
-        }
-        static bool Needs(Entry e){return e!=null && !e.Historical && (e.Mode==ActionKind.Waiting || Inbox.Terminal(e));}
-        // A barely moving ellipsis is enough during ordinary work. Its
-        // footprint never depends on the conversation title or its contents.
-        void HintDots(Graphics g,float w,float h,float opacity,float phase)
+        void ActivityHint(Graphics g,float w,float h,float opacity,float phase)
         {
             int count=inbox.Status.Active;
-            float cx=count>1?14.75f:w*.5f;
-            for(int i=0;i<3;i++){
-                float wave=prefs.Eco?.52f:(float)(.5+.5*Math.Cos(phase-i*.93));
-                Dot(g,Ink.Alpha(Fore,opacity*(.30f+.55f*wave)),cx+(i-1)*5.9f,h/2+.45f-wave*.9f,1.32f+wave*.31f);
-            }
-            if(count>1 && w>=40)
-                Label(g,count>99?"99+":count.ToString(),tiny,Ink.Alpha(Fore,opacity*.82f),26,h/2-9.5f,w-31,19,middle);
+            float x=count>1?17:w*.5f;
+            var ink=Ink.Alpha(Fore,opacity);
+            if(Lead!=null && Lead.Mode==ActionKind.Reviewing)
+                ConversationMark.Magnifier(g,ink,x,h*.5f);
+            else ConversationMark.Wave(g,ink,x,h*.5f,prefs.Eco?0:phase);
+            if(count>1 && w>=48)
+                Label(g,count>99?"99+":count.ToString(),digits,ink,29,h*.5f-11,w-36,22,middle);
         }
-        void Chip(Graphics g,float w,float opacity,float pulse)
+        void Chip(Graphics g,float w,float opacity)
         {
-            var state=g.Save();g.TranslateTransform(0,-3);
             string head=Head,name=CompactName;
-            bool alert=Actionable && !Timed;
-            Color main=Ink.Alpha(Fore,opacity),secondary=Ink.Alpha(Muted,opacity),ink=Ink.Alpha(Signal,opacity);
-            if(Timed)Ink.Icon(g,clock.Standing?"stand":"focus",20,19,clock.Standing?ink:main,18);
-            else if(alert){
-                Dot(g,Ink.Alpha(ink,.12f+(float)Math.Cos(pulse)*.035f),18,19,6.4f);
-                Dot(g,ink,18,19,3.35f);
-            }else Badge(g,Lead,21,19,main);
-            int other=(alert?inbox.AttentionCount:inbox.Rows.Count)-1;
+            var main=Ink.Alpha(Fore,opacity);
+            var secondary=Ink.Alpha(Muted,opacity);
+            var label=main;
+            if(Timed)Ink.Icon(g,clock.Standing?"stand":"focus",20,16,clock.Standing?Ink.Alpha(Signal,opacity):main,18);
+            else if(Lead!=null){
+                ConversationMark.Draw(g,lenses,Lead,prefs.Dark,17,16,24,opacity);
+                label=Ink.Alpha(ConversationMark.Label(Lead,prefs.Dark),opacity);
+            }
+            int other=(Actionable?inbox.AttentionCount:inbox.Rows.Count)-1;
             float end=w-14;
             if(!Timed && other>0){
-                Pill(g,Ink.Alpha(main,.075f),w-39,9,30,20,10);
-                Label(g,other>99?"99+":"+"+other,tiny,main,w-39,8,30,21,middle);end=w-44;
+                Pill(g,Ink.Alpha(main,.075f),w-39,6,30,20,10);
+                Label(g,other>99?"99+":"+"+other,tiny,main,w-39,5,30,21,middle);end=w-44;
             }
-            float start=alert?30:35;
+            float start=35;
             float chip=head.Length*14f+5;
-            Label(g,head,summary,main,start,4,chip,29,left);
-            if(name.Length>0 && end>start+chip+11){
-                Label(g,name,Timed && !clock.TaskDue?digits:small,secondary,start+chip+3,4,end-start-chip-1,29,right);
-            }
-            g.Restore(state);
+            Label(g,head,summary,label,start,1,chip,29,left);
+            if(name.Length>0 && end>start+chip+11)
+                Label(g,name,Timed && !clock.TaskDue?digits:small,secondary,start+chip+3,1,end-start-chip-1,29,right);
         }
         void Control(Graphics g,int index,string glyph,float x,float y,int hot,float opacity,bool active)
         {
@@ -355,21 +310,23 @@ namespace Rossi
         internal string Caption(Entry e)
         {
             if(prefs.Titles && prefs.ShowPreviews && !String.IsNullOrWhiteSpace(e.Preview))return e.Preview;
+            if(e.Mode==ActionKind.Working){
+                string step=e.Step??"";
+                if(e.Commands>0 && step=="已执行命令")
+                    return "已执行 "+e.Commands+" 条命令"+(e.Changes>0?"  改动 "+e.Changes:"");
+                if(e.Changes>0)step+=(step.Length>0?"  ":"")+"改动 "+e.Changes;
+                if(e.Commands>0)step+=(step.Length>0?"  ":"")+"命令 "+e.Commands;
+                return step;
+            }
             string more="";
             if(e.Changes>0)more="改动 "+e.Changes+" 次";
-            if(e.Commands>0 && e.Changes==0)more="执行 "+e.Commands+" 次命令";
-            if(e.Mode==ActionKind.Working){
-                string changes=e.Changes>0?"  ·  改动 "+e.Changes:"";
-                if(e.Commands>0 && Status(e)=="已执行命令")return "已执行 "+e.Commands+" 条命令"+changes;
-                string commands=e.Commands>0?"  ·  命令 "+e.Commands:"";
-                return Status(e)+changes+commands;
-            }
+            else if(e.Commands>0)more="执行 "+e.Commands+" 次命令";
             if(e.Started>0 && e.Changed>e.Started && Inbox.Terminal(e)){
                 var sec=(e.Changed-e.Started)/1000;
                 string span=sec<60?Math.Max(1,sec)+" 秒":(sec/60)+" 分钟";
                 more=(more==""?"":" "+more+"   ·   ")+"用时 "+span;
             }
-            return Status(e)+(more==""?"":"   ·   "+more);
+            return more;
         }
         void WriteCard(Graphics g,RectangleF r,int pos,int scroll,int hot,float alpha,bool first)
         {
@@ -393,16 +350,11 @@ namespace Rossi
                     Label(g,i==0?"Codex":"ChatGPT",digits,c,x,28,wide,25,middle);
                 }
             }else{
-                bool alert=Needs(e),showMark=Notice(e) && (hot==pos || hot==ClearRow-pos || first);
-                float start=r.Left+23;
+                bool showMark=Notice(e) && (hot==pos || hot==ClearRow-pos || first);
+                float start=r.Left+50;
                 bool notice=first && !ResultOnly && clock.Notice.Length>0;
                 float room=notice?(hasButtons?138:91):(hasButtons?(ResultOnly?39:66):55);
-                if(alert){
-                    float cx=r.Left+13;
-                    if(e.Mode==ActionKind.Waiting){
-                        Dot(g,Ink.Alpha(accent,.14f),cx,y,5.3f);Dot(g,accent,cx,y,2.95f);
-                    }else Dot(g,accent,cx,y,2.8f);
-                }
+                ConversationMark.Draw(g,lenses,e,prefs.Dark,r.Left+26,(y+second)*.5f,32,alpha);
                 Label(g,Inbox.ShortName(e,prefs.Titles),first?title:regular,c,start,y-13,r.Right-start-room,26,left);
                 if(notice)
                     Label(g,clock.Notice,small,accent,r.Right-room+2,y-11,79,22,right);
@@ -410,16 +362,13 @@ namespace Rossi
                     Label(g,TimeLabel(e),tiny,sub,r.Right-55,y-11,40,22,right);
                 float end=showMark?40:15;
                 if(!history.IsEmpty)end=r.Right-history.Left+5;
-                string caption=Caption(e);
-                bool snippet=prefs.Titles && prefs.ShowPreviews && !String.IsNullOrEmpty(e.Preview);
-                if(snippet){
-                    string state=Status(e);
-                    float labelW=state.Length*11.3f+5;
-                    Label(g,state,small,alert?accent:sub,start,second-11,labelW,22,left);
-                    Label(g,caption,small,sub,start+labelW+3,second-11,r.Right-start-end-labelW-3,22,left);
-                }else{
-                    Label(g,caption,small,alert && e.Mode!=ActionKind.Finished?accent:sub,start,second-11,r.Right-start-end,22,left);
-                }
+                string state=e.Mode==ActionKind.Working?Describe(e.Mode):Status(e);
+                float labelW=state.Length*13f+5;
+                float available=r.Right-start-end;
+                Label(g,state,bold,Ink.Alpha(ConversationMark.Label(e,prefs.Dark),alpha),
+                    start,second-11,Math.Min(labelW,available),22,left);
+                if(available>labelW+22)
+                    Label(g,Caption(e),small,sub,start+labelW+2,second-11,available-labelW-2,22,left);
                 if(showMark)Control(g,ClearRow-pos,"tick",r.Right-21,second,hot,alpha,false);
             }
             if(!history.IsEmpty){
@@ -444,8 +393,8 @@ namespace Rossi
             Frost(g,top,Corner,prefs.Dark,acrylic,hot==scroll,micro?.83f+.17f*Ease(open/.55f):1);
             float folded=1-Ease((open-.06f)/.36f);
             if(folded>0 && ShowClosed){
-                if(micro)HintDots(g,w,top.Height,folded,pulse);
-                else if(w>84 && h>24)Chip(g,w,folded*Ease((w-84)/30),pulse);
+                if(micro)ActivityHint(g,w,top.Height,folded,pulse);
+                else if(w>84 && h>24)Chip(g,w,folded*Ease((w-84)/30));
             }
             float a=Ease((open-.40f)/.48f);
             if(a>.001f){

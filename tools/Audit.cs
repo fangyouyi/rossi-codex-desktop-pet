@@ -83,7 +83,7 @@ namespace Rossi
             using(var sample=new Glass(prefs,compact,timer))
             {
                 compact.Update(new WorkInfo{Online=true,Active=1,Mode=ActionKind.Working,Entries=new[]{rows.Entries[0]}});
-                Check(sample.Solo && sample.ShowClosed && sample.Hint && sample.Width==32 && sample.ClosedHeight==16,"quiet activity dot only");
+                Check(sample.Solo && sample.ShowClosed && sample.Hint && sample.Width==40 && sample.ClosedHeight==24,"quiet waveform without a title");
                 compact.Update(new WorkInfo{Online=true,Mode=ActionKind.Finished,Entries=new[]{rows.Entries[3]}});
                 Check(sample.Solo && sample.Head=="新回复" && compact.Fresh==1,"single reply with badge");
                 compact.Update(rows);

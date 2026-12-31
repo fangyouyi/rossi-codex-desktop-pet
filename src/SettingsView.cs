@@ -11,10 +11,12 @@ namespace Rossi
     internal enum Key
     {
         None, Close, New, NewWeb, Inbox, Acknowledge, Reveal, StandOff, Stand30, Stand45, Stand60,
-        Codex, Style, Companion, Alerts, Progress, Quiet, AutoLook, Pointer, NoLook,
+        Codex, Style, Companion, Screenshot, Alerts, Progress, Quiet, AutoLook, Pointer, NoLook,
         Hover, Titles, Preview, White, Black, Size, Fast, Normal, Economy, Top, Full, Dim,
         Focus25, Focus45, Focus50, Break, CustomTimer, PauseTimer, Stop, SkipBreak, Reminder, Roam, Nap, Last, Next, Play, Live,
-        Locate, Pass, Hide, Exit, Library
+        Locate, Pass, Hide, Exit, Library,
+        CaptureNow, CaptureLater, CaptureShortcut, Loupe, OmitPet, AutoRead, ShotMotion,
+        Square, Soft, Rounded, Rounder, Translate, ClosePins
     }
     internal sealed class SettingsView : IDisposable
     {
@@ -43,6 +45,8 @@ namespace Rossi
         internal Key Hot,Down;
         internal int Tab,Option;
         internal bool Through,Dimmed,Hidden;
+        internal bool ShortcutBusy;
+        internal int PinCount;
         internal readonly Spring Indicator=new Spring(26,.86,.001);
         readonly Spring slide=new Spring(23,.93,.002);
         internal bool Moving
@@ -144,10 +148,10 @@ namespace Rossi
                 Mid(labels[i],active?bold:button,active || on?main:sub,l,y+height/2-.75f,dx);
             }
         }
-        void Toggle(Key key,string text,float y,bool value,bool enabled)
+        void Toggle(Key key,string text,float y,bool value,bool enabled,float height=38)
         {
-            bool on=enabled && Register(key,16,y-19,W-32,38);
-            Lens(key,LensKind.Quiet,14,y-18,W-28,36,18);
+            bool on=enabled && Register(key,16,y-height/2,W-32,height);
+            Lens(key,LensKind.Quiet,14,y-height/2+1,W-28,height-2,height/2-1);
             T(text,label,enabled?main:Ink.Alpha(sub,.63f),23,y-.75f,254);
             Spring state;
             if(!toggles.TryGetValue(key,out state)){
@@ -189,7 +193,7 @@ namespace Rossi
             Mid("Codex",medium,main,173,36.3f,56);
             Mid("ChatGPT",medium,main,234,36.3f,77);
             IconBtn(Key.Close,"close",335,37,18);
-            Segments(20,73,W-40,36,Key.Codex,Tab,"Codex","外观","陪伴");
+            Segments(20,73,W-40,36,Key.Codex,Tab,"Codex","外观","陪伴","截图");
         }
         void Footer(Key key,string icon,string text,float x,bool active)
         {
@@ -203,17 +207,18 @@ namespace Rossi
         void FocusRow()
         {
             int n=inbox.Rows.Count;
-            bool notice=inbox.AttentionCount>0;
             float width=inbox.HasNotice?241:W-34;
             Register(Key.Inbox,17,126,width,62);
             Lens(Key.Inbox,LensKind.Quiet,16,127,width,60,17);
-            var color=notice?accent:main;
-            Glass.Dot(g,Ink.Alpha(color,.074f),41,157,17.5f);
-            Ink.Icon(g,notice?"chat":n>0?"stack":"history",41,157,color,18);
+            if(n>0)ConversationMark.Draw(g,lenses,inbox.Rows[0],p.Dark,41,157,32,1);
+            else{
+                Glass.Dot(g,Ink.Alpha(main,.074f),41,157,17.5f);
+                Ink.Icon(g,"history",41,157,main,18);
+            }
             string headline=n==0?"开始一段对话":Inbox.ShortName(inbox.Rows[0],p.Titles);
             string detail=n==0?"从桌面打开 Codex":Glass.Status(inbox.Rows[0])+"  ·  查看对话";
             T(headline,bold,main,66,145,width-88);
-            T(detail,hint,notice?accent:sub,66,167,width-85);
+            T(detail,hint,n==0?sub:ConversationMark.Label(inbox.Rows[0],p.Dark),66,167,width-85);
             Ink.Icon(g,"next",width-4,157,sub,16);
             if(inbox.HasNotice)Button(Key.Acknowledge,"清除提醒",null,266,141,74,31,false);
         }
@@ -318,6 +323,25 @@ namespace Rossi
             Toggle(Key.Roam,"空闲时偶尔散步",416,!p.Stay,true);
             Toggle(Key.Nap,"空闲时打盹",454,p.AutoNap,true);
         }
+        void CapturePage()
+        {
+            Button(Key.CaptureNow,"立即截图","camera",22,128,192,43,true);
+            Button(Key.CaptureLater,"3 秒后截图","clock",222,128,120,43,false);
+            T("全局快捷键",label,main,23,201,115);
+            Button(Key.CaptureShortcut,ShotHotkey.Name((System.Windows.Forms.Keys)p.ShotKey),null,137,183,205,36,false);
+            T(ShortcutBusy?"快捷键已被占用，点上方按键更换":"按住 Shift 右键点洛茜，也能截图",hint,ShortcutBusy?accent:sub,23,235,314);
+            Rule(249);
+            Toggle(Key.Loupe,"放大镜与像素色值",267,p.ShotLoupe,true,32);
+            Toggle(Key.ShotMotion,"选框过渡动画",299,p.ShotMotion,true,32);
+            Toggle(Key.OmitPet,"截图时隐藏洛茜",331,p.ShotHide,true,32);
+            Toggle(Key.AutoRead,"选好区域后直接识字",363,p.ShotAutoRead,true,32);
+            T("默认圆角",label,main,23,399,88);
+            Segments(108,382,233,34,Key.Square,p.ShotRadius/8,"直角","8 px","16 px","24 px");
+            Rule(424);
+            Button(Key.Translate,"翻译设置","gear",22,434,148,34,false);
+            if(PinCount>0)Button(Key.ClosePins,"关闭贴图 ("+PinCount+")","pin",177,434,165,34,false);
+            else Mid("本地识别  中 · 英 · 日",hint,sub,177,450,165);
+        }
         internal void Paint(Graphics canvas,float scale,bool native)
         {
             Targets.Clear();g=canvas;lenses.Dpi=scale;
@@ -332,7 +356,7 @@ namespace Rossi
             TopBar();
             var page=g.Save();
             g.TranslateTransform(0,5*(1-(float)slide.Value));
-            if(Tab==0)Work();else if(Tab==1)Appearance();else Company();
+            if(Tab==0)Work();else if(Tab==1)Appearance();else if(Tab==2)Company();else CapturePage();
             g.Restore(page);
             Rule(477);
             Footer(Key.Locate,"locate","移到此屏",16,false);
